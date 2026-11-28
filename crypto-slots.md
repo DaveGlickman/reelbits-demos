@@ -2,7 +2,7 @@
 
 Last updated: 28 November 2026
 
-A crypto slot is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes six slots built for fiat and crypto play, all with free demos.
+A crypto slot, often called a Bitcoin slot, is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes six slots built for fiat and crypto play, all with free demos.
 
 ## What is a crypto slot?
 A crypto slot is a normal online slot with a crypto balance. The game, its RTP and its max win are set by the studio. What changes is the cashier: deposits and withdrawals move over a blockchain instead of a card network.
@@ -36,6 +36,12 @@ Felony Beach has the highest max win at 20,000x the play amount. Harbour Haul go
 
 ### Can I play Reelbit slots for free?
 Yes. Every slot on this page has a free play-money demo that runs in your browser. No sign-up, no deposit and no crypto wallet needed.
+
+### Are Bitcoin slots and crypto slots the same thing?
+Yes. Bitcoin slots is the older name, from when Bitcoin was the only coin casinos accepted. Crypto slots covers the same games played with any cryptocurrency, including Ethereum, Litecoin and stablecoins such as USDT.
+
+### What is a provably fair slot?
+Provably fair is a system some crypto casinos use for their own in-house games, where each result can be checked against a cryptographic hash published before the round. Most studio-built slots, including Reelbit's, use a fixed maths model with a published RTP instead.
 
 ### Are crypto slots legal?
 It depends on where you live. Gambling laws and rules on crypto payments differ by country, so check your local law and the casino's licence before you play.

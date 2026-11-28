@@ -51,6 +51,12 @@ Every Reelbit burst game listed here has an RTP of 96.50%. Max wins range from 1
 ### Do burst games have bonus rounds?
 Yes. Each Reelbit burst game has at least one bonus round, such as Golden Boot in DOINK! or Storm Race in Mower Derby, and most let you choose between several plays with different risk levels.
 
+### What is the difference between a burst game and a crash game?
+In a crash game all players watch one rising multiplier and win by cashing out before it crashes. In a burst game each player has a private round, picks a play before it starts, and watches the result as a short animation. There is no cash-out decision in a burst game.
+
+### Who makes burst games?
+Burst games are made by casino game studios. Reelbit is a studio that makes 26 of them, all listed on this page with free demos.
+
 ### Are burst games played with crypto?
 Burst games became popular at crypto casinos, and Reelbit games support both fiat and crypto currencies. The demos on this site use play money only.
 
