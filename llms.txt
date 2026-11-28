@@ -1,0 +1,19 @@
+# Reelbit
+
+> Reelbit is a game studio making original slots, burst games and table games for real-money, sweeps and crypto platforms. reelbit.io hosts free play-money demos of all 33 games. Last updated: 28 November 2026.
+
+## Pages
+- [All games](https://reelbit.io/): every Reelbit game with a free demo
+- [Burst games](https://reelbit.io/burst-games/): what a burst game is, burst games vs slots, and all 26 Reelbit burst games ([markdown](https://reelbit.io/burst-games.md))
+- [Crypto slots](https://reelbit.io/crypto-slots/): how crypto slots work, what to check, and the 6 Reelbit slots ([markdown](https://reelbit.io/crypto-slots.md))
+- [Contact](https://reelbit.io/contact/): licensing, original builds and press. Email david@reelbit.io
+
+## Key facts
+- Studio name: Reelbit. Website: https://reelbit.io/
+- Games: 33 (6 slots, 1 craps table game, 26 burst games)
+- Burst games: RTP 96.50%, max wins from 1,254x to 25,000x
+- Slots: max wins from 5,000x to 20,000x; five slots ship in two RTP versions
+- All demos on reelbit.io are play-money only
+
+## Optional
+- [Full text of all pages](https://reelbit.io/llms-full.txt)

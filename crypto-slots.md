@@ -1,0 +1,41 @@
+# Crypto slots
+
+Last updated: 28 November 2026
+
+A crypto slot is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes six slots built for fiat and crypto play, all with free demos.
+
+## What is a crypto slot?
+A crypto slot is a normal online slot with a crypto balance. The game, its RTP and its max win are set by the studio. What changes is the cashier: deposits and withdrawals move over a blockchain instead of a card network.
+
+## Reelbit slots
+- [Storm Wheel](https://reelbit.io/storm-wheel/): Celtic storm gods and a wheel of lightning. Any spin can turn up to five reels wild, and repeat visits to the Circle of Storms unlock four different free-spin modes. (5x3 · 243 ways; Wild reels; 4 unlockable free-spin modes; Max win 8,000x; RTP 94.00% / 96.65%)
+- [Book of Sekhara](https://reelbit.io/book-of-sekhara/): A torchlit tomb guarded by the lioness Sekhara. The Book is wild and scatter, and in free spins a chosen symbol expands across whole reels and pays on every line. (5x3 · 10 lines; Expanding symbol; Gamble feature; Max win 5,000x; RTP 94.25% / 96.21%)
+- [Zoonatics](https://reelbit.io/zoonatics/): A glowing deep-sea reef full of cheeky creatures. Clusters explode and cascade, filling the Pressure Gauge to trigger Bubble Bursts and the Leviathan, who turns into nine double-paying wilds. (7x7 · cluster pays; Cascades; Charge meter; Max win 5,000x; RTP 94.00% / 96.00%)
+- [Harbour Haul](https://reelbit.io/harbour-haul/): A sunny Caribbean fishing harbour. Fish land with cash prizes and Rosa, the wild, nets every one on screen, even in normal spins. In Feeding Time every Rosa adds +1 to a multiplier that lasts the whole feature. (5x3 · 10 lines; Cash fish collect; Growing multiplier free spins; Max win 10,000x; RTP 94.00% / 96.00%)
+- [Comet Charmers](https://reelbit.io/comet-charmers/): A night-sky festival above the clouds. Gems cascade on a 5x5 grid while Kiko, Saffi and Mira step in with their powers. Light up all 25 cells for Comet Spins, where your chosen heroine's multiplier never resets. (5x5 · line wins; Cascades; Heroine powers; Max win 5,000x; RTP 94.00% / 96.00%)
+- [Felony Beach](https://reelbit.io/felony-beach/): A beach-heist slot with an alligator on the towel. Symbols cascade as winners get knocked out of the grid, the heat rises with every win, and bust-outs lead into three bonus chases. (Cascading slot; Rising heat; 3 bonus chases; Max win 20,000x; RTP 96.50%)
+
+## FAQ
+### What are crypto slots?
+Crypto slots are online slot games you play using cryptocurrency, such as Bitcoin, Ethereum, Litecoin or USDT, as the balance. The reels, features and maths are the same as any other online slot. The difference is the payment method the casino uses.
+
+### Are crypto slots different games from normal slots?
+Usually not. Most slots are built once and run in many currencies, so the same game can be played in dollars at one casino and in Bitcoin at another. Some casinos also carry titles that are exclusive to them.
+
+### Which coins can you play slots with?
+That depends on the casino, not the game. Bitcoin, Ethereum, Litecoin and stablecoins such as USDT are the most common. Reelbit games are built to run in both fiat and crypto currencies.
+
+### Are crypto slots fair?
+A slot's fairness comes from its maths model and its published RTP, not from the currency. Check the RTP in the game's rules page and check that the casino holds a gambling licence before you play.
+
+### What RTP do Reelbit slots have?
+Storm Wheel, Book of Sekhara, Zoonatics, Harbour Haul and Comet Charmers each come in two RTP versions, from 94.00% to 96.65% depending on the game and the version the operator picks. Felony Beach has an RTP of 96.50%.
+
+### What is the biggest max win on a Reelbit slot?
+Felony Beach has the highest max win at 20,000x the play amount. Harbour Haul goes up to 10,000x, Storm Wheel to 8,000x, and Book of Sekhara, Zoonatics and Comet Charmers to 5,000x.
+
+### Can I play Reelbit slots for free?
+Yes. Every slot on this page has a free play-money demo that runs in your browser. No sign-up, no deposit and no crypto wallet needed.
+
+### Are crypto slots legal?
+It depends on where you live. Gambling laws and rules on crypto payments differ by country, so check your local law and the casino's licence before you play.

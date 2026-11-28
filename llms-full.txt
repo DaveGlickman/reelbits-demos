@@ -1,0 +1,126 @@
+# Reelbit
+
+> Reelbit is a game studio making original slots, burst games and table games for real-money, sweeps and crypto platforms. reelbit.io hosts free play-money demos of all 33 games. Last updated: 28 November 2026.
+
+## Pages
+- [All games](https://reelbit.io/): every Reelbit game with a free demo
+- [Burst games](https://reelbit.io/burst-games/): what a burst game is, burst games vs slots, and all 26 Reelbit burst games ([markdown](https://reelbit.io/burst-games.md))
+- [Crypto slots](https://reelbit.io/crypto-slots/): how crypto slots work, what to check, and the 6 Reelbit slots ([markdown](https://reelbit.io/crypto-slots.md))
+- [Contact](https://reelbit.io/contact/): licensing, original builds and press. Email david@reelbit.io
+
+## Key facts
+- Studio name: Reelbit. Website: https://reelbit.io/
+- Games: 33 (6 slots, 1 craps table game, 26 burst games)
+- Burst games: RTP 96.50%, max wins from 1,254x to 25,000x
+- Slots: max wins from 5,000x to 20,000x; five slots ship in two RTP versions
+- All demos on reelbit.io are play-money only
+
+---
+
+# Burst games
+
+Last updated: 28 November 2026
+
+A burst game is a fast, arcade-style casino game with no reels. You pick a play, tap once, and one short animated round (a kick, a throw, a race) decides the win in seconds. Reelbit makes 26 burst games, each with bonus rounds, a 96.50% RTP and max wins from 1,254x to 25,000x.
+
+## What is a burst game?
+A burst game is a casino game that plays like a quick arcade game. There are no reels, paylines or symbols. Each round is one short event, such as a field-goal kick, a parcel bouncing down a street or a mower race. You choose a play, start the round and watch it resolve. What the ball hits and where it lands sets the win.
+
+## All 26 Reelbit burst games
+- [DOINK!](https://reelbit.io/doink/): A stadium field-goal show. Pick your distance, boot the ball through the posts and chase the bounces off the uprights, with the crowd and the Doink Meter reacting to every kick. Golden Boot is a 100x bonus round. (Burst game; 30 / 45 / 60 yard kicks; Golden Boot bonus; Max win 25,000x; RTP 96.50%)
+- [Six Sixes](https://reelbit.io/six-sixes/): Six balls under the floodlights. Pick your batter, from the steady Anchor to the big-hitting Slogger, and swing for six sixes as the camera chases every boundary. The Super Over is a 100x bonus with a guaranteed Powerplay. (Burst game; 3 batters; Super Over bonus; Max win 25,000x; RTP 96.50%)
+- [The Big Smelt](https://reelbit.io/the-big-smelt/): A gold smelter's furnace. Tip a crate of rings, coins and nuggets into the fire and fuse the pieces up the heat ladder, all the way to The Brick. Night Shift and Double Shift are bonus runs. (Burst game; 3 crates; Heat ladder up to x100; Max win 25,000x; RTP 96.50%)
+- [Sofa So Good](https://reelbit.io/sofa-so-good/): Gaz has fallen asleep on his sofa, right on top of a lost fortune. Gloves, coat hangers, a vacuum nozzle, a crowbar and the dog dig down through foam, crumbs, lost socks and springs to five biscuit tins, while every cleared row doubles the TV. Find three remotes for Match Day, four for the Cup Final night with Gaz's mates, five for The Big Win. (Burst game; 3 sofas to choose; Match Day bonus; Max win 25,000x; RTP 96.50%)
+- [Greedy Claw](https://reelbit.io/greedy-claw/): A velvet-and-brass claw machine. Aim the claw, survive the wobble and crack open the capsules you lift. The capsule heap and the swinging claw run on real physics, so no two grabs look the same. Four machines up to the 100x Golden Claw. (Burst game; Aim-and-drop claw; 4 machines; Golden Claw bonus; Max win 20,000x; RTP 96.50%)
+- [Lights Out](https://reelbit.io/lights-out/): A comic boxing bout. Pick your opponent, land punches to build the combo from x2 to x10, and go for the knockout. Title Fight, Main Event and One Punch are bought bonus bouts. (Burst game; 3 opponents; Combo multipliers; 3 bonus bouts; Max win 20,000x; RTP 96.50%)
+- [Late Night Loot](https://reelbit.io/late-night-loot/): A sleazy 2am game show. The contestant grabs cash slips in the wind booth, hunts the Golden Ticket and cracks bonus shows: the Wall of Safes, the High Striker and the Big Wheel. (Burst game; Wind-booth grabs; 5 bonus shows; Max win 20,000x; RTP 96.50%)
+- [Mower Derby](https://reelbit.io/mower-derby/): A ride-on mower race at a village fete. Back one of five racers from the favourite to the rust bucket, then watch them barge through mud, ramps and sheep. A Golden Lap multiplies the prize, and the Storm Race is a bonus run under lightning. (Burst game; 5 racers to back; Golden Lap multipliers; Storm Race bonus; Max win 15,000x; RTP 96.50%)
+- [Lucky Fuse](https://reelbit.io/lucky-fuse/): A night street lit with lanterns. Light the fuse and chase the sparks through the firework sets, from Sparkler to the Dragon Rocket. Grand Finale is a 100x bonus show. (Burst game; 3 firework sets; Grand Finale bonus; Max win 15,000x; RTP 96.50%)
+- [Snagged!](https://reelbit.io/snagged/): A harbour fishing game with a fishmonger's scale for a collector. Five hooks drop into water stocked with priced fish and junk; fish ride up to the scale, junk snags the line, and lure chests on the seabed open three escalating night-time bonuses. (Burst game; 3 fishing spots; Night Shift bonus; Max win 9,874x; RTP 96.50%)
+- [Big Top Blast](https://reelbit.io/big-top-blast/): A circus cannon act. Fire the Great Gusto low, mid or high and tuck him mid-flight; elephants, trapezes and flaming hoops stack his multiplier before he lands in a net, a pie, a top hat or a bullseye, and golden tickets open the night-time Grand Finale. (Burst game; 3 cannons; Grand Finale bonus; Max win 5,000x; RTP 96.50%)
+- [The Breakfast Machine](https://reelbit.io/the-breakfast-machine/): Granny's chain-reaction machine races across the kitchen to Grandad's breakfast table. Dominoes, marbles, balloons and a toy train add to the total, tea, toast and eggs multiply it, and three party poppers start Birthday Bash, where the machine grows every run. (Burst game; 3 machines; Birthday Bash bonus; Max win 5,000x; RTP 96.50%)
+- [Handle With Care](https://reelbit.io/handle-with-care/): A pelican postman drops a parcel off a clifftop and it bounces down a seaside town, off awnings, washing lines and roofs, to a door on the harbour street that multiplies everything it collected. Three golden stamps start Night Post, three parcels through the town at night with triple-value pickups. (Burst game; Letter, Parcel or Piano Crate; Night Post bonus; Max win 5,000x; RTP 96.50%)
+- [Cornhole Kings](https://reelbit.io/cornhole-kings/): Earl throws a floppy bean bag down a game-day car park, bouncing off tailgates and bonnets and through grill smoke and coolers for multipliers, then lands on the board or in the hole for 10x. Three golden bags start the Night Game at one floodlit board, 40x in the hole. (Burst game; 3 car parks; Night Game bonus; Max win 5,000x; RTP 96.50%)
+- [Junk Jumbo](https://reelbit.io/junk-jumbo/): A scrapyard crane game: pick a magnet, tap a bay, and whatever metal sticks goes into the crusher, which stamps a cube with the load's value, while the guard dog and power cuts spoil lifts. Three batteries start Crusher Night, where every new cube multiplies the stack below it. (Burst game; 2 magnets; Crusher Night bonus; Max win 5,000x; RTP 96.50%)
+- [Ball & Chain](https://reelbit.io/ball-and-chain/): A tower crane swings a wrecking ball three times into a seven-storey candy tower that comes apart under real physics, and whatever lands in the two skips is your win. Safes and pianos multiply it, and three hard hats unlock Night Demolition, where every floor brought down raises the multiplier. (Physics burst game; 3 floor heights; Night Demolition bonus; Max win 5,000x; RTP 96.50%)
+- [Swish!](https://reelbit.io/swish/): Jaylen throws a basketball off his garage roof and it bounces down a suburban street, picking up multipliers off trampolines, car roofs and the ice-cream van until it drops into a hoop. Three golden basketballs start the Block Party, five HORSE shots at twin hoops worth 10x to 50x. (Burst game; 3 balls; Block Party bonus; Max win 5,000x; RTP 96.50%)
+- [Hold On, Dolly!](https://reelbit.io/hold-on-dolly/): Pete and his mule Dolly ride a runaway mine cart through a Wild West canyon, and at every fork you pick the high line or the low line, scooping nuggets and multiplier seams while dodging bandits, bats and rockfalls. Three golden dynamite sticks start the Night Shift. (Burst game; 3 carts; Night Shift bonus; Max win 5,000x; RTP 96.50%)
+- [Rebound Ricky](https://reelbit.io/rebound-ricky/): One ping-pong ball's trick shot down a three-storey house party: pick a throw and Ricky's arc, and the guests paddle it on while cups catch it and trick shots multiply the win. Three golden balls start Pool Party, throws across a night pool where lit cups keep doubling. (Burst game; 3 throws; Pool Party bonus; Max win 5,000x; RTP 96.50%)
+- [Sweep Dreams](https://reelbit.io/sweep-dreams/): Comic curling on a village rink. The walrus slides the stone and two penguins sweep like mad over coins and frozen fish, past cracks, snowdrifts and a cheeky seal, and three golden stones open the night-time Northern Final where every stone in the house counts. (Burst game; 3 ends to choose; Northern Final bonus; Max win 4,000x; RTP 96.50%)
+- [Chimney Run](https://reelbit.io/chimney-run/): Santa's sleigh flies over a sleeping street and you tap DROP to throw each present, which bounces off roofs, aerials and chimney rims until it drops down a chimney, lights the house and adds its stocking to the Nice List multiplier. Three golden bells start the Midnight Run, where the multiplier never resets. (Burst game; 3 sacks; Midnight Run bonus; Max win 3,811x; RTP 96.50%)
+- [Tiers of Joy](https://reelbit.io/tiers-of-joy/): A nervous pastry chef stacks wobbling cake layers on a stand, and the dowelled tiers bank their value as the measuring stick climbs towards the Cake Topper. Watch out for the cat, the oven and slipping glaze; three golden cherries open Wedding Rush, where every iced tier multiplies the win. (Burst game; 3 recipes; Wedding Rush bonus; Max win 3,467x; RTP 96.50%)
+- [Swivel!](https://reelbit.io/swivel/): Nina rides an office chair down through the whole building, from the open-plan floor and the stairwell to the car park, with Theo pushing and then riding on the back. Props burst and throw their prizes into her lap, ramps and swivels lift the multiplier, and the boss, the wet floor and the photocopier wait to stop her. Catch three golden staplers for After Hours: three night heats at the office party. (Burst game; 3 chairs to choose; After Hours bonus; Max win 2,625x; RTP 96.50%)
+- [Beanstalk Bounce](https://reelbit.io/beanstalk-bounce/): Pick one of three beanstalks and bounce Jack from leaf to springy leaf: leaves add to his total, golden leaves bank it, and pods, balloons and rainbows multiply it until a crow or a snapping leaf drops him. Reach the Giant's castle to start the Giant's Kitchen, where golden eggs build a multiplier that stays. (Burst game; 3 beanstalks; Giant's Kitchen bonus; Max win 2,107x; RTP 96.50%)
+- [Sink & Drink](https://reelbit.io/sink-and-drink/): A bar-room coin flick with a giant pint at the end of the table. Bounce the coin off the stool, the darts and the regular's bald head to build the trick, sink it in his pint, or ring the bell for Last Orders and five shots at pints worth up to 100x. (Burst game; 3 drinks; Last Orders bonus; Max win 2,050x; RTP 96.50%)
+- [Pip Pip Hooray!](https://reelbit.io/pip-pip-hooray/): A wind-up tin robot toddles along a toy-shop shelf, picking up coins, dice multipliers and spring jumps until his key runs down or a marble, mousetrap or the shop cat ends the walk. Reach the jack-in-the-box and he rides the Top Shelf Express, a toy train that collects carriages and multipliers. (Burst game; 3 wind-ups; Top Shelf Express bonus; Max win 1,254x; RTP 96.50%)
+
+## FAQ
+### What is a burst game?
+A burst game is a quick casino game built like an arcade game instead of a slot. There are no reels or paylines. You choose a play, start the round, and a short animation such as a kick, a throw or a race shows the result and the win, usually within a few seconds.
+
+### How is a burst game different from a slot?
+A slot spins reels and pays on lines, ways or clusters. A burst game plays out one physical-looking event, such as a ball bouncing down a street, and pays on where it lands and what it collects. Both use a fixed maths model and a published RTP, so the look is different but the fairness works the same way.
+
+### Are burst games skill games?
+No. You make choices, such as which kick, racer or throw to back, and each choice has its own risk and prize range. The result of every round is decided by the game's maths, not by timing or reflexes.
+
+### What is the RTP of Reelbit burst games?
+Every Reelbit burst game listed here has an RTP of 96.50%. Max wins range from 1,254x to 25,000x the play amount depending on the game.
+
+### Do burst games have bonus rounds?
+Yes. Each Reelbit burst game has at least one bonus round, such as Golden Boot in DOINK! or Storm Race in Mower Derby, and most let you choose between several plays with different risk levels.
+
+### Are burst games played with crypto?
+Burst games became popular at crypto casinos, and Reelbit games support both fiat and crypto currencies. The demos on this site use play money only.
+
+### Can I play Reelbit burst games for free?
+Yes. Every game on this page has a free play-money demo that runs in the browser on phone or desktop. No sign-up and no real money.
+
+---
+
+# Crypto slots
+
+Last updated: 28 November 2026
+
+A crypto slot is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes six slots built for fiat and crypto play, all with free demos.
+
+## What is a crypto slot?
+A crypto slot is a normal online slot with a crypto balance. The game, its RTP and its max win are set by the studio. What changes is the cashier: deposits and withdrawals move over a blockchain instead of a card network.
+
+## Reelbit slots
+- [Storm Wheel](https://reelbit.io/storm-wheel/): Celtic storm gods and a wheel of lightning. Any spin can turn up to five reels wild, and repeat visits to the Circle of Storms unlock four different free-spin modes. (5x3 · 243 ways; Wild reels; 4 unlockable free-spin modes; Max win 8,000x; RTP 94.00% / 96.65%)
+- [Book of Sekhara](https://reelbit.io/book-of-sekhara/): A torchlit tomb guarded by the lioness Sekhara. The Book is wild and scatter, and in free spins a chosen symbol expands across whole reels and pays on every line. (5x3 · 10 lines; Expanding symbol; Gamble feature; Max win 5,000x; RTP 94.25% / 96.21%)
+- [Zoonatics](https://reelbit.io/zoonatics/): A glowing deep-sea reef full of cheeky creatures. Clusters explode and cascade, filling the Pressure Gauge to trigger Bubble Bursts and the Leviathan, who turns into nine double-paying wilds. (7x7 · cluster pays; Cascades; Charge meter; Max win 5,000x; RTP 94.00% / 96.00%)
+- [Harbour Haul](https://reelbit.io/harbour-haul/): A sunny Caribbean fishing harbour. Fish land with cash prizes and Rosa, the wild, nets every one on screen, even in normal spins. In Feeding Time every Rosa adds +1 to a multiplier that lasts the whole feature. (5x3 · 10 lines; Cash fish collect; Growing multiplier free spins; Max win 10,000x; RTP 94.00% / 96.00%)
+- [Comet Charmers](https://reelbit.io/comet-charmers/): A night-sky festival above the clouds. Gems cascade on a 5x5 grid while Kiko, Saffi and Mira step in with their powers. Light up all 25 cells for Comet Spins, where your chosen heroine's multiplier never resets. (5x5 · line wins; Cascades; Heroine powers; Max win 5,000x; RTP 94.00% / 96.00%)
+- [Felony Beach](https://reelbit.io/felony-beach/): A beach-heist slot with an alligator on the towel. Symbols cascade as winners get knocked out of the grid, the heat rises with every win, and bust-outs lead into three bonus chases. (Cascading slot; Rising heat; 3 bonus chases; Max win 20,000x; RTP 96.50%)
+
+## FAQ
+### What are crypto slots?
+Crypto slots are online slot games you play using cryptocurrency, such as Bitcoin, Ethereum, Litecoin or USDT, as the balance. The reels, features and maths are the same as any other online slot. The difference is the payment method the casino uses.
+
+### Are crypto slots different games from normal slots?
+Usually not. Most slots are built once and run in many currencies, so the same game can be played in dollars at one casino and in Bitcoin at another. Some casinos also carry titles that are exclusive to them.
+
+### Which coins can you play slots with?
+That depends on the casino, not the game. Bitcoin, Ethereum, Litecoin and stablecoins such as USDT are the most common. Reelbit games are built to run in both fiat and crypto currencies.
+
+### Are crypto slots fair?
+A slot's fairness comes from its maths model and its published RTP, not from the currency. Check the RTP in the game's rules page and check that the casino holds a gambling licence before you play.
+
+### What RTP do Reelbit slots have?
+Storm Wheel, Book of Sekhara, Zoonatics, Harbour Haul and Comet Charmers each come in two RTP versions, from 94.00% to 96.65% depending on the game and the version the operator picks. Felony Beach has an RTP of 96.50%.
+
+### What is the biggest max win on a Reelbit slot?
+Felony Beach has the highest max win at 20,000x the play amount. Harbour Haul goes up to 10,000x, Storm Wheel to 8,000x, and Book of Sekhara, Zoonatics and Comet Charmers to 5,000x.
+
+### Can I play Reelbit slots for free?
+Yes. Every slot on this page has a free play-money demo that runs in your browser. No sign-up, no deposit and no crypto wallet needed.
+
+### Are crypto slots legal?
+It depends on where you live. Gambling laws and rules on crypto payments differ by country, so check your local law and the casino's licence before you play.
+
+---
+
+# Table games
+- [Rattlesnake Roll](https://reelbit.io/rattlesnake-roll/): Neon craps in a midnight saloon. Quick Draw gives new players five big targets, and the Full Table has every standard bet. A rattler can strike the Snake Pit and multiply a one-roll spot, and the Long Ride side bet pays up to 1,000x for a hand that keeps rolling. (Two-dice craps; Quick Draw + Full Table; Rattler Strike up to 1,450x; Long Ride side bet; Snake Pit RTP 92.00% / 95.00%)
