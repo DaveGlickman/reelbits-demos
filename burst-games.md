@@ -1,8 +1,8 @@
 # Burst games
 
-Last updated: 28 November 2026
+Last updated: 29 November 2026
 
-A burst game is a fast, arcade-style casino game with no reels. You pick a play, tap once, and one short animated round (a kick, a throw, a race) decides the win in seconds. Reelbit makes 26 burst games, each with bonus rounds, a 96.50% RTP and max wins from 1,254x to 25,000x.
+A burst game is a fast, arcade-style casino game with no reels. You pick a play, tap once, and one short animated round (a kick, a throw, a race) decides the win in seconds. Reelbit makes 27 burst games, each with bonus rounds, a 96.50% RTP and max wins from 1,254x to 25,000x.
 
 ## What is a burst game?
 A burst game is a casino game that plays like a quick arcade game. There are no reels, paylines or symbols. Each round is one short event, such as a field-goal kick, a parcel bouncing down a street or a mower race. You choose a play, start the round and watch it resolve. What the ball hits and where it lands sets the win.
@@ -12,6 +12,7 @@ A burst game is a casino game that plays like a quick arcade game. There are no 
 - [Six Sixes](https://reelbit.io/six-sixes/): Six balls under the floodlights. Pick your batter, from the steady Anchor to the big-hitting Slogger, and swing for six sixes as the camera chases every boundary. The Super Over is a 100x bonus with a guaranteed Powerplay. (Burst game; 3 batters; Super Over bonus; Max win 25,000x; RTP 96.50%)
 - [The Big Smelt](https://reelbit.io/the-big-smelt/): A gold smelter's furnace. Tip a crate of rings, coins and nuggets into the fire and fuse the pieces up the heat ladder, all the way to The Brick. Night Shift and Double Shift are bonus runs. (Burst game; 3 crates; Heat ladder up to x100; Max win 25,000x; RTP 96.50%)
 - [Sofa So Good](https://reelbit.io/sofa-so-good/): Gaz has fallen asleep on his sofa, right on top of a lost fortune. Gloves, coat hangers, a vacuum nozzle, a crowbar and the dog dig down through foam, crumbs, lost socks and springs to five biscuit tins, while every cleared row doubles the TV. Find three remotes for Match Day, four for the Cup Final night with Gaz's mates, five for The Big Win. (Burst game; 3 sofas to choose; Match Day bonus; Max win 25,000x; RTP 96.50%)
+- [Armored & Dangerous](https://reelbit.io/armored-and-dangerous/): Buck, a tough old armadillo, curls into an armoured ball and smashes down a neon desert strip, bursting slot machines and signs to build the pot. Then he hits the ramp and flies over the casino fountains: where he lands multiplies the pot, from the fountain at x2 to the helipad at x25, and three golden horseshoes light up the Penthouse. Land on the trampoline truck for the Encore: a pinball chain across the casino rooftops. (Burst game; 3 stunts to choose; Encore bonus; Max win 25,000x; RTP 96.50%)
 - [Greedy Claw](https://reelbit.io/greedy-claw/): A velvet-and-brass claw machine. Aim the claw, survive the wobble and crack open the capsules you lift. The capsule heap and the swinging claw run on real physics, so no two grabs look the same. Four machines up to the 100x Golden Claw. (Burst game; Aim-and-drop claw; 4 machines; Golden Claw bonus; Max win 20,000x; RTP 96.50%)
 - [Lights Out](https://reelbit.io/lights-out/): A comic boxing bout. Pick your opponent, land punches to build the combo from x2 to x10, and go for the knockout. Title Fight, Main Event and One Punch are bought bonus bouts. (Burst game; 3 opponents; Combo multipliers; 3 bonus bouts; Max win 20,000x; RTP 96.50%)
 - [Late Night Loot](https://reelbit.io/late-night-loot/): A sleazy 2am game show. The contestant grabs cash slips in the wind booth, hunts the Golden Ticket and cracks bonus shows: the Wall of Safes, the High Striker and the Big Wheel. (Burst game; Wind-booth grabs; 5 bonus shows; Max win 20,000x; RTP 96.50%)
@@ -55,7 +56,7 @@ Yes. Each Reelbit burst game has at least one bonus round, such as Golden Boot i
 In a crash game all players watch one rising multiplier and win by cashing out before it crashes. In a burst game each player has a private round, picks a play before it starts, and watches the result as a short animation. There is no cash-out decision in a burst game.
 
 ### Who makes burst games?
-Burst games are made by casino game studios. Reelbit is a studio that makes 26 of them, all listed on this page with free demos.
+Burst games are made by casino game studios. Reelbit is a studio that makes 27 of them, all listed on this page with free demos.
 
 ### Are burst games played with crypto?
 Burst games became popular at crypto casinos, and Reelbit games support both fiat and crypto currencies. The demos on this site use play money only.

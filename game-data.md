@@ -1,8 +1,8 @@
 # Reelbit game data: RTP and max win for every game
 
-Last updated: 28 November 2026
+Last updated: 29 November 2026
 
-Reelbit publishes 33 casino games: 6 slots, 26 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach is 96.50%. Slot and burst max wins run from 1,254x to 25,000x the play amount. The full table is below and free to cite.
+Reelbit publishes 34 casino games: 6 slots, 27 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach is 96.50%. Slot and burst max wins run from 1,254x to 25,000x the play amount. The full table is below and free to cite.
 
 | Game | Type | RTP | Max win | Features |
 |---|---|---|---|---|
@@ -10,6 +10,7 @@ Reelbit publishes 33 casino games: 6 slots, 26 burst games and 1 craps table gam
 | [Six Sixes](https://reelbit.io/six-sixes/) | Burst game | 96.50% | 25,000x | 3 batters; Super Over bonus |
 | [The Big Smelt](https://reelbit.io/the-big-smelt/) | Burst game | 96.50% | 25,000x | 3 crates; Heat ladder up to x100 |
 | [Sofa So Good](https://reelbit.io/sofa-so-good/) | Burst game | 96.50% | 25,000x | 3 sofas to choose; Match Day bonus |
+| [Armored & Dangerous](https://reelbit.io/armored-and-dangerous/) | Burst game | 96.50% | 25,000x | 3 stunts to choose; Encore bonus |
 | [Greedy Claw](https://reelbit.io/greedy-claw/) | Burst game | 96.50% | 20,000x | Aim-and-drop claw; 4 machines; Golden Claw bonus |
 | [Lights Out](https://reelbit.io/lights-out/) | Burst game | 96.50% | 20,000x | 3 opponents; Combo multipliers; 3 bonus bouts |
 | [Felony Beach](https://reelbit.io/felony-beach/) | Slot | 96.50% | 20,000x | Cascading slot; Rising heat; 3 bonus chases |
