@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:,">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<script src="./demo-rgs.js"></script>
+<title>Boxcars</title>
+  <script type="module" crossorigin src="./assets/index-BlIPDp9c.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CJUzr6Iu.css">
+</head>
+<body>
+<div id="stage"></div>
+<div id="hud">
+  <div id="train"><img class="loco" src="./ui/loco.webp" alt=""><div id="cars"></div><span id="tcount"></span><div id="board"><img class="bd" src="./ui/board.webp" alt=""><div class="bdin"><img class="bw" src="./ui/w_max.webp" alt="JACKPOT"><span id="topx"></span></div></div></div>
+  <div id="heats">
+    <div class="shelf">
+      <button data-m="WARM" class="sl"><img class="lit" src="./ui/heat_1.webp" alt=""><img class="unlit" src="./ui/lantern_off.webp" alt=""><img class="nm" src="./ui/n_warm.webp" alt="WARM"></button>
+      <button data-m="HOT" class="sl on"><img class="lit" src="./ui/heat_2.webp" alt=""><img class="unlit" src="./ui/lantern_off.webp" alt=""><img class="nm" src="./ui/n_hot.webp" alt="HOT"></button>
+      <button data-m="SCORCHING" class="sl"><img class="lit" src="./ui/heat_3.webp" alt=""><img class="unlit" src="./ui/lantern_off.webp" alt=""><img class="nm" src="./ui/n_scorching.webp" alt="SCORCHING"></button>
+      <button data-m="INFERNO" class="sl"><img class="lit" src="./ui/heat_4.webp" alt=""><img class="unlit" src="./ui/lantern_off.webp" alt=""><img class="nm" src="./ui/n_inferno.webp" alt="INFERNO"></button>
+    </div>
+    <div id="heatmax"></div>
+  </div>
+  <div id="corner">
+    <button id="menu" class="ico"><img src="./ui/ui_menu.webp" alt=""><span id="t_menu">MENU</span></button>
+    <button id="snd" class="ico"><img id="sndi" src="./ui/ui_sound.webp" alt=""><span id="t_sound">SOUND</span></button>
+  </div>
+  <div id="meters">
+    <div id="potTag" class="tag"><span class="lab" id="t_pot">POT</span><span id="pot">—</span></div>
+    <div id="goldTag" class="tag"><span class="lab" id="t_gold">GOLD</span><span id="gold">x1</span></div>
+  </div>
+  <div id="pops"></div>
+  <div id="bar">
+    <div class="grp left">
+      <div class="val balv"><span class="lab" id="t_balance">BALANCE</span><span id="bal">—</span></div>
+      <div class="val bet">
+        <span class="lab" id="t_bet">BET</span>
+        <div class="betrow"><button id="minus" class="rb" aria-label="lower"><img src="./ui/ui_minus.webp" alt=""></button><span id="bet">—</span><button id="plus" class="rb" aria-label="raise"><img src="./ui/ui_plus.webp" alt=""></button></div>
+      </div>
+      <button id="buy" class="ico"><img src="./ui/ui_bonus.webp" alt=""><span id="t_bonus">BUY BONUS</span></button>
+    </div>
+    <div class="val win"><span class="lab" id="t_win">WIN</span><span id="win">0.00</span></div>
+    <div class="grp right">
+      <button id="turbo" class="ico"><img src="./ui/ui_turbo.webp" alt=""><span id="t_turbo">TURBO</span></button>
+      <button id="play" aria-label="roll"><img class="up" src="./ui/ui_play.webp" alt=""><img class="down" src="./ui/ui_play_down.webp" alt=""><span id="t_play">ROLL</span></button>
+      <button id="auto" class="ico"><img src="./ui/ui_auto.webp" alt=""><span id="t_auto">AUTO</span></button>
+    </div>
+  </div>
+  <div id="replaytag"></div>
+  <div id="banner" class="hide"><img id="bannerImg" alt=""><span id="bannerAmt"></span></div>
+</div>
+<div id="pop" class="hide">
+  <div class="panel">
+    <button class="x" id="popx" aria-label="close"><img src="./ui/ui_close.webp" alt=""></button>
+    <h2 id="poph"></h2>
+    <div id="popb"></div>
+  </div>
+</div>
+<div id="splash"><img id="logo" src="./ui/logo.webp" alt="Boxcars"><div id="loadbar"><i></i></div><button id="start" class="hide">TAP TO START</button></div>
+</body>
+</html>

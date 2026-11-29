@@ -2,12 +2,13 @@
 
 Last updated: 29 November 2026
 
-A burst game is a fast, arcade-style casino game with no reels. You pick a play, tap once, and one short animated round (a kick, a throw, a race) decides the win in seconds. Reelbit makes 27 burst games, each with bonus rounds, a 96.50% RTP and max wins from 1,254x to 25,000x.
+A burst game is a fast, arcade-style casino game with no reels. You pick a play, tap once, and one short animated round (a kick, a throw, a race) decides the win in seconds. Reelbit makes 28 burst games, each with bonus rounds, a 96.50% RTP and max wins from 1,254x to 50,000x.
 
 ## What is a burst game?
 A burst game is a casino game that plays like a quick arcade game. There are no reels, paylines or symbols. Each round is one short event, such as a field-goal kick, a parcel bouncing down a street or a mower race. You choose a play, start the round and watch it resolve. What the ball hits and where it lands sets the win.
 
 ## All 26 Reelbit burst games
+- [Boxcars](https://reelbit.io/boxcars/): A dice game on a wool blanket in a rolling freight boxcar at golden hour. Two dice are thrown again and again until the second seven, while doubles and boxcars (double six) multiply a pot of gold and the gold die fills the GOLD meter. Pick your heat first, from Warm to Inferno: the hotter the stove, the bigger the swings. Every double six couples a boxcar to the train at the top: fill the train and the JACKPOT pays at once. (Burst game; 4 heats to choose; Jackpot train; Max win 50,000x; RTP 96.50%)
 - [DOINK!](https://reelbit.io/doink/): A stadium field-goal show. Pick your distance, boot the ball through the posts and chase the bounces off the uprights, with the crowd and the Doink Meter reacting to every kick. Golden Boot is a 100x bonus round. (Burst game; 30 / 45 / 60 yard kicks; Golden Boot bonus; Max win 25,000x; RTP 96.50%)
 - [Six Sixes](https://reelbit.io/six-sixes/): Six balls under the floodlights. Pick your batter, from the steady Anchor to the big-hitting Slogger, and swing for six sixes as the camera chases every boundary. The Super Over is a 100x bonus with a guaranteed Powerplay. (Burst game; 3 batters; Super Over bonus; Max win 25,000x; RTP 96.50%)
 - [The Big Smelt](https://reelbit.io/the-big-smelt/): A gold smelter's furnace. Tip a crate of rings, coins and nuggets into the fire and fuse the pieces up the heat ladder, all the way to The Brick. Night Shift and Double Shift are bonus runs. (Burst game; 3 crates; Heat ladder up to x100; Max win 25,000x; RTP 96.50%)
@@ -47,7 +48,7 @@ A slot spins reels and pays on lines, ways or clusters. A burst game plays out o
 No. You make choices, such as which kick, racer or throw to back, and each choice has its own risk and prize range. The result of every round is decided by the game's maths, not by timing or reflexes.
 
 ### What is the RTP of Reelbit burst games?
-Every Reelbit burst game listed here has an RTP of 96.50%. Max wins range from 1,254x to 25,000x the play amount depending on the game.
+Every Reelbit burst game listed here has an RTP of 96.50%. Max wins range from 1,254x to 50,000x the play amount depending on the game.
 
 ### Do burst games have bonus rounds?
 Yes. Each Reelbit burst game has at least one bonus round, such as Golden Boot in DOINK! or Storm Race in Mower Derby, and most let you choose between several plays with different risk levels.
@@ -56,7 +57,7 @@ Yes. Each Reelbit burst game has at least one bonus round, such as Golden Boot i
 In a crash game all players watch one rising multiplier and win by cashing out before it crashes. In a burst game each player has a private round, picks a play before it starts, and watches the result as a short animation. There is no cash-out decision in a burst game.
 
 ### Who makes burst games?
-Burst games are made by casino game studios. Reelbit is a studio that makes 27 of them, all listed on this page with free demos.
+Burst games are made by casino game studios. Reelbit is a studio that makes 28 of them, all listed on this page with free demos.
 
 ### Are burst games played with crypto?
 Burst games became popular at crypto casinos, and Reelbit games support both fiat and crypto currencies. The demos on this site use play money only.

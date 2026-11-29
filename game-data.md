@@ -2,10 +2,11 @@
 
 Last updated: 29 November 2026
 
-Reelbit publishes 34 casino games: 6 slots, 27 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach is 96.50%. Slot and burst max wins run from 1,254x to 25,000x the play amount. The full table is below and free to cite.
+Reelbit publishes 35 casino games: 6 slots, 28 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach is 96.50%. Slot and burst max wins run from 1,254x to 50,000x the play amount. The full table is below and free to cite.
 
 | Game | Type | RTP | Max win | Features |
 |---|---|---|---|---|
+| [Boxcars](https://reelbit.io/boxcars/) | Burst game | 96.50% | 50,000x | 4 heats to choose; Jackpot train |
 | [DOINK!](https://reelbit.io/doink/) | Burst game | 96.50% | 25,000x | 30 / 45 / 60 yard kicks; Golden Boot bonus |
 | [Six Sixes](https://reelbit.io/six-sixes/) | Burst game | 96.50% | 25,000x | 3 batters; Super Over bonus |
 | [The Big Smelt](https://reelbit.io/the-big-smelt/) | Burst game | 96.50% | 25,000x | 3 crates; Heat ladder up to x100 |
