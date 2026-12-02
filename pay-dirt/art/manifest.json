@@ -1,0 +1,765 @@
+{
+ "images": {
+  "bg": {
+   "file": "bg.webp",
+   "w": 1672,
+   "h": 941
+  },
+  "base": {
+   "file": "base.webp",
+   "w": 1745,
+   "h": 887,
+   "ax": 872.5,
+   "ay": 887
+  },
+  "mast": {
+   "file": "mast.webp",
+   "w": 501,
+   "h": 1533,
+   "ax": 272,
+   "ay": 1533
+  },
+  "ham0": {
+   "file": "ham0.webp",
+   "w": 215,
+   "h": 506,
+   "ax": 107.5,
+   "ay": 506
+  },
+  "ham1": {
+   "file": "ham1.webp",
+   "w": 239,
+   "h": 477,
+   "ax": 119.5,
+   "ay": 477
+  },
+  "ham2": {
+   "file": "ham2.webp",
+   "w": 211,
+   "h": 512,
+   "ax": 105.5,
+   "ay": 512
+  },
+  "ham3": {
+   "file": "ham3.webp",
+   "w": 358,
+   "h": 411,
+   "ax": 179.0,
+   "ay": 411
+  },
+  "ham4": {
+   "file": "ham4.webp",
+   "w": 231,
+   "h": 494,
+   "ax": 115.5,
+   "ay": 494
+  },
+  "hamheavy": {
+   "file": "hamheavy.webp",
+   "w": 345,
+   "h": 511,
+   "ax": 172.5,
+   "ay": 511
+  },
+  "hamtip": {
+   "file": "hamtip.webp",
+   "w": 225,
+   "h": 509,
+   "ax": 112.5,
+   "ay": 509
+  },
+  "g12": {
+   "file": "g12.webp",
+   "w": 1536,
+   "h": 1017
+  },
+  "g34": {
+   "file": "g34.webp",
+   "w": 1536,
+   "h": 1021
+  },
+  "g56": {
+   "file": "g56.webp",
+   "w": 1536,
+   "h": 1021
+  },
+  "g7": {
+   "file": "g7.webp",
+   "w": 1536,
+   "h": 1021
+  },
+  "shaft1": {
+   "file": "shaft1.webp",
+   "w": 235,
+   "h": 1008
+  },
+  "shaft2": {
+   "file": "shaft2.webp",
+   "w": 233,
+   "h": 1009
+  },
+  "shaft3": {
+   "file": "shaft3.webp",
+   "w": 233,
+   "h": 1009
+  },
+  "shaft4": {
+   "file": "shaft4.webp",
+   "w": 235,
+   "h": 1008
+  },
+  "shaft5": {
+   "file": "shaft5.webp",
+   "w": 233,
+   "h": 1009
+  },
+  "shaft6": {
+   "file": "shaft6.webp",
+   "w": 237,
+   "h": 1008
+  },
+  "dirt": {
+   "file": "dirt.webp",
+   "w": 504,
+   "h": 216
+  },
+  "find1": {
+   "file": "find1.webp",
+   "w": 504,
+   "h": 233
+  },
+  "find2": {
+   "file": "find2.webp",
+   "w": 499,
+   "h": 385
+  },
+  "find3": {
+   "file": "find3.webp",
+   "w": 503,
+   "h": 360
+  },
+  "find4": {
+   "file": "find4.webp",
+   "w": 504,
+   "h": 402
+  },
+  "seam": {
+   "file": "seam.webp",
+   "w": 489,
+   "h": 456
+  },
+  "bedrock": {
+   "file": "bedrock.webp",
+   "w": 496,
+   "h": 468
+  },
+  "gas": {
+   "file": "gas.webp",
+   "w": 525,
+   "h": 465
+  },
+  "flood": {
+   "file": "flood.webp",
+   "w": 496,
+   "h": 490
+  },
+  "cavein": {
+   "file": "cavein.webp",
+   "w": 499,
+   "h": 504
+  },
+  "cavern": {
+   "file": "cavern.webp",
+   "w": 1672,
+   "h": 941
+  },
+  "oilrise0": {
+   "file": "oilrise0.webp",
+   "w": 279,
+   "h": 719,
+   "ax": 136.0,
+   "ay": 719,
+   "bodyW": 234
+  },
+  "oilrise1": {
+   "file": "oilrise1.webp",
+   "w": 307,
+   "h": 719,
+   "ax": 154.0,
+   "ay": 719,
+   "bodyW": 222
+  },
+  "oilrise2": {
+   "file": "oilrise2.webp",
+   "w": 318,
+   "h": 719,
+   "ax": 159.5,
+   "ay": 719,
+   "bodyW": 223
+  },
+  "oilrise3": {
+   "file": "oilrise3.webp",
+   "w": 352,
+   "h": 719,
+   "ax": 171.5,
+   "ay": 719,
+   "bodyW": 221
+  },
+  "oilrise4": {
+   "file": "oilrise4.webp",
+   "w": 351,
+   "h": 719,
+   "ax": 176.5,
+   "ay": 719,
+   "bodyW": 229
+  },
+  "oilrise5": {
+   "file": "oilrise5.webp",
+   "w": 333,
+   "h": 719,
+   "ax": 164.5,
+   "ay": 719,
+   "bodyW": 239
+  },
+  "gush0": {
+   "file": "gush0.webp",
+   "w": 240,
+   "h": 705,
+   "ax": 118.0,
+   "ay": 705,
+   "bodyW": 208
+  },
+  "gush1": {
+   "file": "gush1.webp",
+   "w": 242,
+   "h": 705,
+   "ax": 106.0,
+   "ay": 705,
+   "bodyW": 182
+  },
+  "gush2": {
+   "file": "gush2.webp",
+   "w": 317,
+   "h": 705,
+   "ax": 165.5,
+   "ay": 705,
+   "bodyW": 175
+  },
+  "gush3": {
+   "file": "gush3.webp",
+   "w": 400,
+   "h": 705,
+   "ax": 203.0,
+   "ay": 705,
+   "bodyW": 182
+  },
+  "gush4": {
+   "file": "gush4.webp",
+   "w": 356,
+   "h": 705,
+   "ax": 158.5,
+   "ay": 705,
+   "bodyW": 181
+  },
+  "gush5": {
+   "file": "gush5.webp",
+   "w": 345,
+   "h": 705,
+   "ax": 164.0,
+   "ay": 705,
+   "bodyW": 176
+  },
+  "dust0": {
+   "file": "dust0.webp",
+   "w": 138,
+   "h": 129,
+   "ax": 69.0,
+   "ay": 116
+  },
+  "dust1": {
+   "file": "dust1.webp",
+   "w": 249,
+   "h": 220,
+   "ax": 124.5,
+   "ay": 198
+  },
+  "dust2": {
+   "file": "dust2.webp",
+   "w": 338,
+   "h": 319,
+   "ax": 169.0,
+   "ay": 287
+  },
+  "dust3": {
+   "file": "dust3.webp",
+   "w": 295,
+   "h": 265,
+   "ax": 147.5,
+   "ay": 238
+  },
+  "dust4": {
+   "file": "dust4.webp",
+   "w": 172,
+   "h": 197,
+   "ax": 86.0,
+   "ay": 177
+  },
+  "chunk0": {
+   "file": "chunk0.webp",
+   "w": 271,
+   "h": 213
+  },
+  "chunk1": {
+   "file": "chunk1.webp",
+   "w": 236,
+   "h": 192
+  },
+  "chunk2": {
+   "file": "chunk2.webp",
+   "w": 207,
+   "h": 191
+  },
+  "chunk3": {
+   "file": "chunk3.webp",
+   "w": 216,
+   "h": 125
+  },
+  "chunk4": {
+   "file": "chunk4.webp",
+   "w": 134,
+   "h": 123
+  },
+  "chunk5": {
+   "file": "chunk5.webp",
+   "w": 148,
+   "h": 119
+  },
+  "chunk6": {
+   "file": "chunk6.webp",
+   "w": 110,
+   "h": 91
+  },
+  "chunk7": {
+   "file": "chunk7.webp",
+   "w": 77,
+   "h": 61
+  },
+  "smoke0": {
+   "file": "smoke0.webp",
+   "w": 151,
+   "h": 402,
+   "ax": 25.0,
+   "ay": 402
+  },
+  "smoke1": {
+   "file": "smoke1.webp",
+   "w": 224,
+   "h": 402,
+   "ax": 43.5,
+   "ay": 402
+  },
+  "smoke2": {
+   "file": "smoke2.webp",
+   "w": 358,
+   "h": 402,
+   "ax": 66.5,
+   "ay": 402
+  },
+  "smoke3": {
+   "file": "smoke3.webp",
+   "w": 375,
+   "h": 402,
+   "ax": 37.5,
+   "ay": 402
+  },
+  "drum": {
+   "file": "drum.webp",
+   "w": 488,
+   "h": 470,
+   "ax": 244.0,
+   "ay": 244.0
+  },
+  "pw_heavy": {
+   "file": "pw_heavy.webp",
+   "w": 507,
+   "h": 407
+  },
+  "pw_tip": {
+   "file": "pw_tip.webp",
+   "w": 477,
+   "h": 472
+  },
+  "pw_extra": {
+   "file": "pw_extra.webp",
+   "w": 514,
+   "h": 496
+  },
+  "token": {
+   "file": "token.webp",
+   "w": 362,
+   "h": 490
+  },
+  "token_off": {
+   "file": "token_off.webp",
+   "w": 363,
+   "h": 491
+  },
+  "plaque_haul": {
+   "file": "plaque_haul.webp",
+   "w": 1038,
+   "h": 370
+  },
+  "plaque_blows": {
+   "file": "plaque_blows.webp",
+   "w": 1042,
+   "h": 341
+  },
+  "gauge": {
+   "file": "gauge.webp",
+   "w": 254,
+   "h": 1019
+  },
+  "banner": {
+   "file": "banner.webp",
+   "w": 1121,
+   "h": 262
+  },
+  "b_play": {
+   "file": "b_play.webp",
+   "w": 359,
+   "h": 371
+  },
+  "b_play_dn": {
+   "file": "b_play_dn.webp",
+   "w": 360,
+   "h": 371
+  },
+  "b_bolt": {
+   "file": "b_bolt.webp",
+   "w": 200,
+   "h": 208
+  },
+  "b_board": {
+   "file": "b_board.webp",
+   "w": 503,
+   "h": 240
+  },
+  "i_turbo": {
+   "file": "i_turbo.webp",
+   "w": 330,
+   "h": 342
+  },
+  "i_auto": {
+   "file": "i_auto.webp",
+   "w": 335,
+   "h": 338
+  },
+  "i_rigs": {
+   "file": "i_rigs.webp",
+   "w": 338,
+   "h": 340
+  },
+  "i_rules": {
+   "file": "i_rules.webp",
+   "w": 339,
+   "h": 341
+  },
+  "i_snd": {
+   "file": "i_snd.webp",
+   "w": 335,
+   "h": 339
+  },
+  "i_mute": {
+   "file": "i_mute.webp",
+   "w": 339,
+   "h": 340
+  },
+  "i_turbo_on": {
+   "file": "i_turbo_on.webp",
+   "w": 333,
+   "h": 342
+  },
+  "i_stop": {
+   "file": "i_stop.webp",
+   "w": 340,
+   "h": 343
+  },
+  "card_steady": {
+   "file": "card_steady.webp",
+   "w": 424,
+   "h": 453
+  },
+  "card_mixed": {
+   "file": "card_mixed.webp",
+   "w": 427,
+   "h": 453
+  },
+  "card_wild": {
+   "file": "card_wild.webp",
+   "w": 425,
+   "h": 453
+  },
+  "card_safe": {
+   "file": "card_safe.webp",
+   "w": 425,
+   "h": 453
+  },
+  "card_boom": {
+   "file": "card_boom.webp",
+   "w": 424,
+   "h": 453
+  },
+  "find5": {
+   "file": "find5.webp",
+   "w": 502,
+   "h": 446
+  },
+  "oilicon": {
+   "file": "oilicon.webp",
+   "w": 400,
+   "h": 705,
+   "ax": 0,
+   "ay": 0
+  },
+  "b_value": {
+   "file": "b_value.webp",
+   "w": 1004,
+   "h": 317
+  },
+  "b_panel": {
+   "file": "b_panel.webp",
+   "w": 1011,
+   "h": 666
+  },
+  "b_card": {
+   "file": "b_card.webp",
+   "w": 419,
+   "h": 580
+  },
+  "b_btn": {
+   "file": "b_btn.webp",
+   "w": 460,
+   "h": 196
+  },
+  "b_btn_dark": {
+   "file": "b_btn_dark.webp",
+   "w": 460,
+   "h": 197
+  },
+  "pw_dynamite": {
+   "file": "pw_dynamite.webp",
+   "w": 283,
+   "h": 307
+  },
+  "blast0": {
+   "file": "blast0.webp",
+   "w": 214,
+   "h": 307
+  },
+  "blast1": {
+   "file": "blast1.webp",
+   "w": 307,
+   "h": 307
+  },
+  "blast2": {
+   "file": "blast2.webp",
+   "w": 336,
+   "h": 307
+  },
+  "blast3": {
+   "file": "blast3.webp",
+   "w": 303,
+   "h": 307
+  },
+  "op0": {
+   "file": "op0.webp",
+   "w": 350,
+   "h": 366
+  },
+  "op1": {
+   "file": "op1.webp",
+   "w": 350,
+   "h": 366
+  },
+  "op2": {
+   "file": "op2.webp",
+   "w": 350,
+   "h": 366
+  },
+  "op3": {
+   "file": "op3.webp",
+   "w": 351,
+   "h": 366
+  },
+  "op4": {
+   "file": "op4.webp",
+   "w": 350,
+   "h": 366
+  },
+  "op5": {
+   "file": "op5.webp",
+   "w": 351,
+   "h": 366
+  },
+  "gpuff0": {
+   "file": "gpuff0.webp",
+   "w": 137,
+   "h": 94
+  },
+  "gpuff1": {
+   "file": "gpuff1.webp",
+   "w": 190,
+   "h": 140
+  },
+  "gpuff2": {
+   "file": "gpuff2.webp",
+   "w": 217,
+   "h": 209
+  },
+  "gpuff3": {
+   "file": "gpuff3.webp",
+   "w": 242,
+   "h": 155
+  },
+  "gpuff4": {
+   "file": "gpuff4.webp",
+   "w": 178,
+   "h": 232
+  },
+  "gpuff5": {
+   "file": "gpuff5.webp",
+   "w": 221,
+   "h": 214
+  },
+  "gpuff6": {
+   "file": "gpuff6.webp",
+   "w": 250,
+   "h": 141
+  },
+  "gpuff7": {
+   "file": "gpuff7.webp",
+   "w": 193,
+   "h": 173
+  },
+  "gwisp0": {
+   "file": "gwisp0.webp",
+   "w": 108,
+   "h": 234
+  },
+  "gwisp1": {
+   "file": "gwisp1.webp",
+   "w": 181,
+   "h": 246
+  },
+  "gwisp2": {
+   "file": "gwisp2.webp",
+   "w": 200,
+   "h": 254
+  },
+  "gwisp3": {
+   "file": "gwisp3.webp",
+   "w": 247,
+   "h": 263
+  },
+  "gwisp4": {
+   "file": "gwisp4.webp",
+   "w": 218,
+   "h": 288
+  },
+  "gburst0": {
+   "file": "gburst0.webp",
+   "w": 199,
+   "h": 100
+  },
+  "gburst1": {
+   "file": "gburst1.webp",
+   "w": 263,
+   "h": 168
+  },
+  "gburst2": {
+   "file": "gburst2.webp",
+   "w": 286,
+   "h": 234
+  },
+  "gburst3": {
+   "file": "gburst3.webp",
+   "w": 334,
+   "h": 326
+  },
+  "gburst4": {
+   "file": "gburst4.webp",
+   "w": 295,
+   "h": 420
+  },
+  "gburst5": {
+   "file": "gburst5.webp",
+   "w": 341,
+   "h": 374
+  },
+  "wjet0": {
+   "file": "wjet0.webp",
+   "w": 205,
+   "h": 152
+  },
+  "wjet1": {
+   "file": "wjet1.webp",
+   "w": 258,
+   "h": 218
+  },
+  "wjet2": {
+   "file": "wjet2.webp",
+   "w": 292,
+   "h": 298
+  },
+  "wjet3": {
+   "file": "wjet3.webp",
+   "w": 330,
+   "h": 330
+  },
+  "wjet4": {
+   "file": "wjet4.webp",
+   "w": 373,
+   "h": 384
+  },
+  "wjet5": {
+   "file": "wjet5.webp",
+   "w": 271,
+   "h": 240
+  },
+  "wslosh0": {
+   "file": "wslosh0.webp",
+   "w": 276,
+   "h": 119
+  },
+  "wslosh1": {
+   "file": "wslosh1.webp",
+   "w": 286,
+   "h": 119
+  },
+  "wslosh2": {
+   "file": "wslosh2.webp",
+   "w": 283,
+   "h": 122
+  },
+  "wslosh3": {
+   "file": "wslosh3.webp",
+   "w": 279,
+   "h": 119
+  },
+  "wslosh4": {
+   "file": "wslosh4.webp",
+   "w": 279,
+   "h": 122
+  },
+  "wslosh5": {
+   "file": "wslosh5.webp",
+   "w": 283,
+   "h": 108
+  },
+  "wdeep": {
+   "file": "wdeep.webp",
+   "w": 223,
+   "h": 383
+  }
+ }
+}
