@@ -1,19 +1,19 @@
 # Reelbit
 
-> Reelbit is a game studio making original slots, burst games and table games for real-money, sweeps and crypto platforms. reelbit.io hosts free play-money demos of all 36 games. Last updated: 29 November 2026.
+> Reelbit is a game studio making original slots, burst games and table games for real-money, sweeps and crypto platforms. reelbit.io hosts free play-money demos of all 37 games. Last updated: 29 November 2026.
 
 ## Pages
 - [All games](https://reelbit.io/): every Reelbit game with a free demo
 - [Burst games](https://reelbit.io/burst-games/): what a burst game is, burst games vs slots, and all 29 Reelbit burst games ([markdown](https://reelbit.io/burst-games.md))
 - [Crypto slots](https://reelbit.io/crypto-slots/): how crypto slots work, what to check, and the 6 Reelbit slots ([markdown](https://reelbit.io/crypto-slots.md))
-- [Game data](https://reelbit.io/game-data/): RTP, max win and features for all 36 games in one table ([markdown](https://reelbit.io/game-data.md), [CSV](https://reelbit.io/reelbit-games.csv))
+- [Game data](https://reelbit.io/game-data/): RTP, max win and features for all 37 games in one table ([markdown](https://reelbit.io/game-data.md), [CSV](https://reelbit.io/reelbit-games.csv))
 - [About](https://reelbit.io/about/): what Reelbit is, its founder (David Glickman), key facts and contact details
 - [Contact](https://reelbit.io/contact/): licensing, original builds and press. Email david@reelbit.io
 
 ## Key facts
 - Studio name: Reelbit. Website: https://reelbit.io/
-- Games: 36 (6 slots, 1 craps table game, 29 burst games)
-- Burst games: RTP 96.50%, max wins from 1,254x to 50,000x
+- Games: 37 (6 slots, 1 craps table game, 30 burst games)
+- Burst games: RTP 96.50%, max wins from 1,254x to 100,000x
 - Slots: max wins from 5,000x to 20,000x; five slots ship in two RTP versions
 - All demos on reelbit.io are play-money only
 

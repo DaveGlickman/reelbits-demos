@@ -2,12 +2,12 @@
 
 Last updated: 29 November 2026
 
-A burst game is a fast, arcade-style casino game with no reels. You pick a play, tap once, and one short animated round (a kick, a throw, a race) decides the win in seconds. Reelbit makes 29 burst games, each with bonus rounds, a 96.50% RTP and max wins from 1,254x to 50,000x.
+A burst game is a fast, arcade-style casino game with no reels. You pick a play, tap once, and one short animated round (a kick, a throw, a race) decides the win in seconds. Reelbit makes 30 burst games, each with bonus rounds, a 96.50% RTP and max wins from 1,254x to 100,000x.
 
 ## What is a burst game?
 A burst game is a casino game that plays like a quick arcade game. There are no reels, paylines or symbols. Each round is one short event, such as a field-goal kick, a parcel bouncing down a street or a mower race. You choose a play, start the round and watch it resolve. What the ball hits and where it lands sets the win.
 
-## All 29 Reelbit burst games
+## All 30 Reelbit burst games
 - [Boxcars](https://reelbit.io/boxcars/): A dice game on a wool blanket in a rolling freight boxcar at golden hour. Two dice are thrown again and again until the second seven, while doubles and boxcars (double six) multiply a pot of gold and the gold die fills the GOLD meter. Pick your heat first, from Warm to Inferno: the hotter the stove, the bigger the swings. Every double six couples a boxcar to the train at the top: fill the train and the JACKPOT pays at once. (Burst game; 4 heats to choose; Jackpot train; Max win 50,000x; RTP 96.50%)
 - [DOINK!](https://reelbit.io/doink/): A stadium field-goal show. Pick your distance, boot the ball through the posts and chase the bounces off the uprights, with the crowd and the Doink Meter reacting to every kick. Golden Boot is a 100x bonus round. (Burst game; 30 / 45 / 60 yard kicks; Golden Boot bonus; Max win 25,000x; RTP 96.50%)
 - [Six Sixes](https://reelbit.io/six-sixes/): Six balls under the floodlights. Pick your batter, from the steady Anchor to the big-hitting Slogger, and swing for six sixes as the camera chases every boundary. The Super Over is a 100x bonus with a guaranteed Powerplay. (Burst game; 3 batters; Super Over bonus; Max win 25,000x; RTP 96.50%)
@@ -15,6 +15,7 @@ A burst game is a casino game that plays like a quick arcade game. There are no 
 - [Sofa So Good](https://reelbit.io/sofa-so-good/): Gaz has fallen asleep on his sofa, right on top of a lost fortune. Gloves, coat hangers, a vacuum nozzle, a crowbar and the dog dig down through foam, crumbs, lost socks and springs to five biscuit tins, while every cleared row doubles the TV. Find three remotes for Match Day, four for the Cup Final night with Gaz's mates, five for The Big Win. (Burst game; 3 sofas to choose; Match Day bonus; Max win 25,000x; RTP 96.50%)
 - [Armored & Dangerous](https://reelbit.io/armored-and-dangerous/): Buck, a tough old armadillo, curls into an armoured ball and smashes down a neon desert strip, bursting slot machines and signs to build the pot. Then he hits the ramp and flies over the casino fountains: where he lands multiplies the pot, from the fountain at x2 to the helipad at x25, and three golden horseshoes light up the Penthouse. Land on the trampoline truck for the Encore: a pinball chain across the casino rooftops. (Burst game; 3 stunts to choose; Encore bonus; Max win 25,000x; RTP 96.50%)
 - [Pay Dirt](https://reelbit.io/pay-dirt/): A pile-driver rig on a desert oilfield at dusk drives its hammer down a shaft through six layers of rock. Every blow breaks a layer and throws out what is buried there, from copper and silver to gems and a strongbox, and adds it to the haul. Pick your rig first, from steady Prospector to wild Wildcat. Ore seams refill your three blows and power-ups like Heavy Iron and Dynamite change how they land, while gas pockets, floods and cave-ins end the dig. Break into a cavern for bonus strikes, or strike oil at the bottom and a gusher multiplies the whole haul. (Burst game; 5 rigs to choose; Oil gusher multiplier; Max win 25,000x; RTP 96.50%)
+- [Split Happens](https://reelbit.io/split-happens/): A neon bowling alley where every ball is a real physics roll. Every pin you knock down adds to your SCORE; strikes hand the frame back and raise the lane multiplier, and once the SCORE passes the line it is banked. Each round brings one special: Hot Lane sets the ball on fire so every pin scores x1.5, Bumpers raise the rails, a Bomb Pin blasts the rack, or the Cosmic Bowl turns the lights out so glowing pins fill a pot, with a rare gold pin worth up to 19x. Pick House, Hook or Cannonball, or go straight to Bumpers or Cosmic Night. A strong run ends on the Money Rack, x1 to x10, and twelve strikes in a row is the Perfect Game. (Burst game; 3 balls to choose; Cosmic Bowl gold pin; Max win 100,000x; RTP 96.50%)
 - [Greedy Claw](https://reelbit.io/greedy-claw/): A velvet-and-brass claw machine. Aim the claw, survive the wobble and crack open the capsules you lift. The capsule heap and the swinging claw run on real physics, so no two grabs look the same. Four machines up to the 100x Golden Claw. (Burst game; Aim-and-drop claw; 4 machines; Golden Claw bonus; Max win 20,000x; RTP 96.50%)
 - [Lights Out](https://reelbit.io/lights-out/): A comic boxing bout. Pick your opponent, land punches to build the combo from x2 to x10, and go for the knockout. Title Fight, Main Event and One Punch are bought bonus bouts. (Burst game; 3 opponents; Combo multipliers; 3 bonus bouts; Max win 20,000x; RTP 96.50%)
 - [Late Night Loot](https://reelbit.io/late-night-loot/): A sleazy 2am game show. The contestant grabs cash slips in the wind booth, hunts the Golden Ticket and cracks bonus shows: the Wall of Safes, the High Striker and the Big Wheel. (Burst game; Wind-booth grabs; 5 bonus shows; Max win 20,000x; RTP 96.50%)
@@ -49,7 +50,7 @@ A slot spins reels and pays on lines, ways or clusters. A burst game plays out o
 No. You make choices, such as which kick, racer or throw to back, and each choice has its own risk and prize range. The result of every round is decided by the game's maths, not by timing or reflexes.
 
 ### What is the RTP of Reelbit burst games?
-Every Reelbit burst game listed here has an RTP of 96.50%. Max wins range from 1,254x to 50,000x the play amount depending on the game.
+Every Reelbit burst game listed here has an RTP of 96.50%. Max wins range from 1,254x to 100,000x the play amount depending on the game.
 
 ### Do burst games have bonus rounds?
 Yes. Each Reelbit burst game has at least one bonus round, such as Golden Boot in DOINK! or Storm Race in Mower Derby, and most let you choose between several plays with different risk levels.
@@ -58,7 +59,7 @@ Yes. Each Reelbit burst game has at least one bonus round, such as Golden Boot i
 In a crash game all players watch one rising multiplier and win by cashing out before it crashes. In a burst game each player has a private round, picks a play before it starts, and watches the result as a short animation. There is no cash-out decision in a burst game.
 
 ### Who makes burst games?
-Burst games are made by casino game studios. Reelbit is a studio that makes 29 of them, all listed on this page with free demos.
+Burst games are made by casino game studios. Reelbit is a studio that makes 30 of them, all listed on this page with free demos.
 
 ### Are burst games played with crypto?
 Burst games became popular at crypto casinos, and Reelbit games support both fiat and crypto currencies. The demos on this site use play money only.

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<script src="./demo-rgs.js"></script>
+<title>Split Happens</title>
+<style>
+/* Stage 1: painted HUD (game/public/ui from art/raw/sh_uikit_v1.png), Bungee (OFL). One idea per block:
+   SCORE: the number + a meter that turns gold at the 0.50x flag ("0.50x TO BANK"); lane multiplier = flame icon; frames = ball pips.
+   Ladder: 12 lamps that light per strike in a row; text only on the next step and the crown at the top. */
+@font-face{font-family:Bungee;src:url(./fonts/Bungee-Regular.ttf) format('truetype');font-display:block}
+:root{--u:min(1.9vh,1.1vw)}
+@media (orientation:portrait){:root{--u:min(1.25vh,2.4vw)}}
+html,body{margin:0;height:100%;background:#231d3d;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:Bungee,system-ui,sans-serif}
+#c{position:fixed;inset:0}
+.ui{position:fixed;pointer-events:none;color:#f5e6c8}
+/* score block */
+#scoreBox{left:calc(var(--u)*.8);top:calc(var(--u)*.8);width:calc(var(--u)*27);aspect-ratio:1146/300;background:url(./ui/panel.webp) center/100% 100% no-repeat}
+#score{position:absolute;left:6%;top:33%;width:42%;text-align:center;font-size:calc(var(--u)*2.7);line-height:1;letter-spacing:.02em;color:#cfc9c0;text-shadow:0 .12em 0 #2b1b2e}
+#score.ink{color:#ffd34d}
+#meter{position:absolute;left:51%;right:5%;top:34%;height:34%;background:url(./ui/meter.webp) center/100% 100% no-repeat}
+#fillWrap{position:absolute;left:5%;top:14%;bottom:14%;width:0;overflow:hidden;transition:width .3s}
+#fill{position:absolute;left:0;top:0;height:100%;width:calc(var(--u)*11.5);background:url(./ui/fill_chalk.webp) left center/100% 100% no-repeat}
+#fill.ink{background-image:url(./ui/fill_gold.webp)}
+#flag{position:absolute;left:50%;top:-45%;height:140%;aspect-ratio:106/153;transform:translateX(-50%);background:url(./ui/flag.webp) center/contain no-repeat}
+#cap{position:absolute;left:51%;right:5%;top:71%;text-align:center;font-size:calc(var(--u)*.95);color:#f5e6c8;text-shadow:0 .1em 0 #2b1b2e}
+#icons{left:calc(var(--u)*.8);top:calc(var(--u)*7.4);display:flex;align-items:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.35) calc(var(--u)*1.0);background:url(./ui/meter.webp) center/100% 100% no-repeat;font-size:calc(var(--u)*1.7);text-shadow:0 .12em 0 #2b1b2e}
+.ic{width:calc(var(--u)*2.3);height:calc(var(--u)*2.3);background:center/contain no-repeat}
+.flame{background-image:url(./ui/badge_flame.webp)} .bt{background-image:url(./ui/tok_teal.webp)} .bp{background-image:url(./ui/tok_pink.webp)} .off{opacity:.35}
+#lane{margin-right:calc(var(--u)*.8)}
+/* the special in play, in words (Dave, 1 Dec eve): under the lane row, wraps to two lines on a phone */
+#spec{left:calc(var(--u)*.8);top:calc(var(--u)*11.0);display:none;box-sizing:border-box;max-width:min(32vw,calc(var(--u)*32));padding:max(2px,calc(var(--u)*.3)) max(3px,calc(var(--u)*.5));background:none;border-style:solid;border-color:transparent;border-width:max(4px,calc(var(--u)*.55)) max(9px,calc(var(--u)*1.3));border-image:url(./ui/meter.webp) 30 70 30 70 fill / max(4px,calc(var(--u)*.55)) max(9px,calc(var(--u)*1.3)) stretch;font-size:max(10px,calc(var(--u)*1.3));line-height:1.15;color:#f5e6c8;text-shadow:0 .1em 0 #2b1b2e;pointer-events:none}   /* 9-slice plate (final2 fix 4): the border keeps one thickness, the inside grows with the text */
+#spec.on{display:block} #spec b{color:#ffd34d;font-weight:400;margin-right:.3em} #spec.hot b{color:#ff9a3c} #spec.cos b{color:#7ff0ff}
+@media (orientation:portrait){#spec{max-width:72vw;top:calc(var(--u)*11.7)} #icons{flex-wrap:wrap;row-gap:calc(var(--u)*.3);box-sizing:border-box;width:max-content;background:none;border-style:solid;border-color:transparent;border-width:max(4px,calc(var(--u)*.5)) max(8px,calc(var(--u)*1.1));border-image:url(./ui/meter.webp) 30 70 30 70 fill / max(4px,calc(var(--u)*.5)) max(8px,calc(var(--u)*1.1)) stretch;padding:max(1px,calc(var(--u)*.1)) max(2px,calc(var(--u)*.2))}}   /* 9-slice plate sized to its one or two lines (quarterback final4 note 1) */   /* under the lane row; the callout banner places itself below it (placeCall) */
+/* BONUS BUY (Dave, 1 Dec eve): a painted badge bottom-left, above BALANCE, bobbing gently so it is found; opens the two bought modes */
+#buyBtn{position:fixed;z-index:5;right:calc(var(--u)*14);top:calc(var(--b)*.5);width:max-content;display:flex;flex-direction:row;align-items:center;background:none;border:0;padding:0;cursor:pointer;font:inherit;animation:buybob 2.6s ease-in-out infinite;transform-origin:50% 90%}
+#buyBtn img{width:max(26px,calc(var(--b)*3.6));filter:drop-shadow(0 .18em 0 rgba(43,27,46,.9));pointer-events:none}
+#buyBtn span{position:relative;z-index:1;margin:0 0 0 -.45em;padding:.4em .7em .34em;background:url(./ui/banner.webp) center/100% 100% no-repeat;font-size:max(10px,calc(var(--b)*1.05));line-height:1;color:#ffd34d;text-shadow:0 .12em 0 #2b1b2e;white-space:nowrap;pointer-events:none}
+#buyBtn:active{animation:none;transform:scale(.92)} #buyBtn::after{content:"";position:absolute;inset:calc(var(--b)*-.6)} @media (pointer:coarse){#buyBtn::after{inset:min(-9px,calc(var(--b)*-.6))}}
+/* tiny landscape (400x225): the ribbon stacks its two words so the badge stays beside BALLS, clear of SCORE and of the pins (badgesweep) */
+/* tiny landscape: icon over a two-line ribbon, under BALLS / RULES / SOUND and left of the tower tags (the only band play never reaches at 400x225,
+   measured); STRIKES IN A ROW drops a little lower on the wall to make room */
+@media (orientation:landscape) and (max-height:500px) and (max-width:700px){#buyBtn{flex-direction:column} #buyBtn img{width:26px} #buyBtn span{margin:-5px 0 0;white-space:normal;width:min-content;text-align:center;padding:.32em .55em .28em;line-height:1.05}}
+@keyframes buybob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5%) rotate(3deg)}}
+body.busy #buyBtn{filter:saturate(.45) brightness(.8);animation-play-state:paused}
+body.nobuy #buyBtn{display:none}
+body.jamdown #strk{visibility:hidden}
+/* portrait: top-right, above the crown: no ball, pin, callout or plaque ever reaches there (a gutter ball crossed the bottom strip, qbprobe) */
+@media (orientation:portrait){#buyBtn{left:auto;right:calc(var(--u)*.6);top:calc(var(--u)*.5);bottom:auto;flex-direction:row;align-items:center;transform-origin:50% 50%;animation-name:buybobp} #buyBtn img{width:max(44px,calc(var(--u)*4.6))} #buyBtn span{margin:0 0 0 -.5em;padding:.4em .65em .34em;font-size:max(10px,calc(var(--u)*1.15))}}
+@keyframes buybobp{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6%) rotate(2deg)}}
+#cosRow{display:none;align-items:center;gap:calc(var(--u)*.35)} #pot{margin-left:calc(var(--u)*.6)}
+/* ladder: the painted neon strike tower on the wall edge (ui/tower.webp); lenses sit in its 12 sockets (ui/tower.json) */
+/* the crown stands above the tower and is ~1.1x its width tall (width = 274/1226 of the height): the top leaves ~20% of the space above the bar so the crown is never cut (Dave, 1 Dec eve) */
+#ladder{--lb:calc(var(--b)*10.5);right:calc(var(--u)*.5);top:max(calc(var(--u)*3.2),calc((100vh - var(--lb))*.2 + var(--u)*.4));bottom:var(--lb);aspect-ratio:274/1226;max-width:13vw}
+#tower{position:absolute;inset:0;background:url(./ui/tower.webp) center/100% 100% no-repeat}
+#crown{position:absolute;left:-18%;right:-18%;bottom:97%;aspect-ratio:351/284;background:url(./ui/crown2.webp) center/contain no-repeat}
+#crownT{position:absolute;right:105%;top:40%;white-space:nowrap;font-size:calc(var(--u)*1.25);color:#ffd34d;text-shadow:0 .1em 0 #2b1b2e}
+.lamp{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;background:url(./ui/lens_off.webp) center/contain no-repeat}
+.lamp.lit{background-image:url(./ui/lens_on.webp)}
+.lamp .t{display:none;position:absolute;right:150%;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:calc(var(--u)*1.35);color:#ffd34d;text-shadow:0 .1em 0 #2b1b2e}
+.lamp.next .t{display:block}
+.lamp.next .t::before{content:'NEXT ';color:#f5e6c8}
+body.nostreak .lamp.next:not(.prize) .t{display:none}
+.lamp.prize{background-image:url(./ui/lens_off.webp);filter:hue-rotate(-38deg) saturate(1.3) brightness(.62)}   /* prize steps: dim cherry glass until lit */
+.lamp.prize.lit{background-image:url(./ui/lens_on.webp);filter:none}
+.lamp.prize .t{display:block;font-size:calc(var(--u)*1.0);color:#ff8fc6}
+.lamp.prize.next .t{font-size:calc(var(--u)*1.35);color:#ffd34d}
+#strk{position:absolute;right:0;top:100%;margin-top:calc(var(--u)*.3);padding:calc(var(--u)*.25) calc(var(--u)*.6);background:url(./ui/banner.webp) center/100% 100% no-repeat;font-size:calc(var(--u)*1.0);white-space:nowrap;color:#f5e6c8;text-shadow:0 .1em 0 #2b1b2e}
+/* callout: one line on the banner */
+#call{left:50%;top:calc(var(--u)*11.2);transform:translateX(-50%);min-width:calc(var(--u)*20);padding:calc(var(--u)*.9) calc(var(--u)*2.6);background:url(./ui/banner.webp) center/100% 100% no-repeat;text-align:center;font-size:calc(var(--u)*2.4);line-height:1;color:#f5e6c8;text-shadow:0 .12em 0 #2b1b2e;white-space:nowrap;display:none}
+/* pass 2: the count callout has ONE fixed spot, under the HUD, clear of the bar and the pins */
+@media (orientation:portrait){#call{top:calc(var(--u)*12.4);left:44%}}   /* clear of the tower and its 25,000x label */
+/* the scorecard strip: painted tag boxes, one per frame */
+#frames{display:inline-flex;gap:calc(var(--u)*.3);align-items:center}
+.fb{display:inline-flex;align-items:center;justify-content:center;min-width:calc(var(--u)*2.9);height:calc(var(--u)*2.4);padding:0 calc(var(--u)*.35);box-sizing:border-box;background:url(./ui/tag.webp) center/100% 100% no-repeat;font-size:calc(var(--u)*1.35);color:#f5e6c8;line-height:1;white-space:nowrap}
+.fb.x{color:#ffd34d} .fb.e{opacity:.55} .fb.cur{color:#ffd34d} .fb.more{background:none;min-width:0;padding:0}
+.fb.nb{animation:fbin .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fbin{0%{transform:translateX(120%) scale(.6)}100%{transform:none}}
+.plaque span{flex-direction:column} .plaque span b{font-weight:400}
+/* the sum line: its own painted tag under the plaque, big enough to read on a phone (cap height >= 10 px at 425x812, >= 8 px at 400x225) */
+.psum{position:absolute;width:max-content;animation:sumin .35s .45s cubic-bezier(.2,1.5,.4,1) both;max-width:min(92vw,calc(var(--b)*60));box-sizing:border-box;padding:.45em .9em .5em;
+  background:url(./ui/tag.webp) center/100% 100% no-repeat;font-size:max(11.5px,calc(var(--b)*1.25));line-height:1.2;text-align:center;color:#f5e6c8;text-shadow:0 .1em 0 #2b1b2e;white-space:normal}
+@media (orientation:landscape){ .psum{max-width:38vw} .plaque{left:20% !important;top:calc(var(--u)*10.8) !important} }   /* below the SCORE panel and the scorecard row */
+@media (orientation:landscape) and (max-height:500px){ .plaque{top:calc(var(--u)*13.4) !important;left:17% !important;width:calc(var(--b)*14) !important;margin-left:calc(var(--b)*-7) !important} .plaque.t0{width:calc(var(--b)*13) !important;margin-left:calc(var(--b)*-6.5) !important} .plaque.t3,.plaque.t4{width:calc(var(--b)*17) !important;margin-left:calc(var(--b)*-8.5) !important} .psum{max-width:33vw} }
+@media (orientation:portrait){ .psum{font-size:max(14px,calc(var(--u)*1.9))} }
+#fps{position:fixed;left:6px;bottom:4px;font:12px monospace;color:#fff;opacity:.7}
+#info{position:fixed;left:6px;bottom:18px;font:12px monospace;color:#fff;opacity:.7}
+body.clean #info,body.clean #fps{display:none}
+/* ---------------- Stage 2-A: the bet bar set (designed at 400x225 first) ---------------- */
+:root{--b:min(2.35vh,1.32vw)}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:5;pointer-events:none;display:grid;align-items:end;
+  grid-template-columns:auto auto 1fr auto auto auto;grid-template-areas:"bal bet win turbo bowl auto";gap:calc(var(--b)*.6);padding:0 calc(var(--b)*.7) calc(var(--b)*.5)}
+#bar > *{pointer-events:auto}
+.val{display:flex;flex-direction:column;align-items:center}
+.lab{font-size:calc(var(--b)*.95);color:#f5e6c8;text-shadow:0 .12em 0 #2b1b2e;letter-spacing:.04em;line-height:1.1}
+.tag{position:relative;display:flex;align-items:center;justify-content:center;width:calc(var(--b)*11.5);height:calc(var(--b)*2.6);background:url(./ui/tag.webp) center/100% 100% no-repeat}
+.tag span{font-size:calc(var(--b)*1.35);color:#f5e6c8;white-space:nowrap;line-height:1}
+#balT{grid-area:bal} #betT{grid-area:bet} #winT{grid-area:win;justify-self:center}
+#betT .tag{width:calc(var(--b)*10)}
+.betrow{display:flex;align-items:center;gap:calc(var(--b)*.25)}
+.rb{width:calc(var(--b)*3.1);height:calc(var(--b)*3.1);border:0;padding:0;background:center/contain no-repeat;cursor:pointer}
+.rb{position:relative} .rb::after{content:"";position:absolute;inset:calc(var(--b)*-1.1)} #betT .tag{pointer-events:none} @media (pointer:coarse){.rb::after{inset:min(-9px,calc(var(--b)*-1.1))}}
+#minus{background-image:url(./ui/b_minus.webp)} #plus{background-image:url(./ui/b_plus.webp)}
+#winT .tag{width:calc(var(--b)*15);height:calc(var(--b)*3.6);background-image:url(./ui/tag_win.webp);padding-top:calc(var(--b)*.6);box-sizing:border-box}
+#winT .tag span{font-size:calc(var(--b)*1.8);color:#ffd34d}
+#winT.pulse .tag{animation:pulse .5s ease-out}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+.ico{display:flex;flex-direction:column;align-items:center;border:0;padding:0;background:none;cursor:pointer;font-family:Bungee,system-ui}
+.ico img{width:calc(var(--b)*3);height:calc(var(--b)*3);display:block}
+.ico span{font-size:calc(var(--b)*.85);color:#f5e6c8;text-shadow:0 .12em 0 #2b1b2e;margin-top:.15em;white-space:nowrap}
+#turbo{grid-area:turbo} #auto{grid-area:auto}
+#bowl{grid-area:bowl;position:relative;width:calc(var(--b)*7.6);height:calc(var(--b)*7);border:0;padding:0;background:url(./ui/btn_up.webp) center/contain no-repeat;color:#f5e6c8;font:calc(var(--b)*1.6) Bungee,system-ui;text-shadow:0 .12em 0 #2b1b2e;cursor:pointer}
+#bowl span{position:absolute;left:0;right:0;top:30%;text-align:center}
+#bowl:active{background-image:url(./ui/btn_down.webp)} #bowl:active span{top:42%}
+body.busy #bowl{filter:saturate(.55) brightness(.8)}
+/* corner group: ball / mode card button, rules, sound */
+#corner{position:fixed;z-index:5;display:flex;gap:calc(var(--b)*.55);align-items:flex-start;right:calc(var(--u)*8.5);top:calc(var(--b)*.5)}
+#modeBtn img{border-radius:50%}
+#modeBtn #modeName{font-size:calc(var(--b)*.8)}
+/* portrait: two rows: values on top, buttons below */
+@media (orientation:portrait){
+  :root{--b:min(1.25vh,2.3vw)}   /* 2.3vw (was 2.5): on tall narrow phones (433x1000) TURBO met BALLS at 2.5 */
+  #bar{grid-template-columns:1fr auto 1fr;grid-template-areas:"bal win bet" "btns bowl btns2";row-gap:calc(var(--b)*.4)}
+  #balT{justify-self:start} #betT{justify-self:end}
+  .tag{width:calc(var(--b)*10.5)} #betT .tag{width:calc(var(--b)*8.4)} #winT .tag{width:calc(var(--b)*12.5)}
+  #turbo{grid-area:btns;justify-self:end;margin-right:calc(var(--b)*.4)} #auto{grid-area:btns2;justify-self:start;margin-left:calc(var(--b)*.4)}
+  #corner{right:auto;top:auto;left:calc(var(--b)*.8);bottom:calc(var(--b)*.6)}
+  #corner #menu,#corner #snd{position:fixed;bottom:calc(var(--b)*.6)} #corner #menu{right:calc(var(--b)*5.3)} #corner #snd{right:calc(var(--b)*.8)}
+  #ladder{--lb:calc(var(--b)*19);bottom:var(--lb) !important}
+  .ico img{width:calc(var(--b)*4.4);height:calc(var(--b)*4.4)} .ico span{font-size:calc(var(--b)*1.0)} .rb{width:calc(var(--b)*3.4);height:calc(var(--b)*3.4)}
+  #bowl{width:calc(var(--b)*10);height:calc(var(--b)*9.2);font-size:calc(var(--b)*2)} .tag{height:calc(var(--b)*3)} .tag span{font-size:calc(var(--b)*1.5)}
+  #corner #menu{right:calc(var(--b)*6.1)} #corner #snd{right:calc(var(--b)*.4)} #corner{left:calc(var(--b)*.4)}
+}
+#popb p.legal{font-size:.86em;margin-top:.6em}
+#cap{font-size:max(6.5px,calc(var(--u)*.95));white-space:nowrap} @media (max-height:500px) and (orientation:landscape){ #cap{left:44%;right:2%} } .tag span{font-size:max(9px,calc(var(--b)*1.35))}
+table.prizes{font-size:.9em} table.prizes td,table.prizes th{white-space:nowrap}
+@media (max-height:500px) and (orientation:landscape){ #popx{right:calc(var(--b)*-.6);top:calc(var(--b)*-.6)} #popb p.legal{font-size:.74em !important;line-height:1.12 !important;margin-top:.3em !important} table.prizes{font-size:.8em !important} table.prizes th,table.prizes td{padding:.06em .25em !important} }
+/* toast */
+#toast{position:fixed;left:50%;top:42%;transform:translateX(-50%);z-index:8;display:none;padding:calc(var(--b)*1) calc(var(--b)*2);background:url(./ui/banner.webp) center/100% 100% no-repeat;font-size:calc(var(--b)*1.3);color:#f5e6c8;text-align:center;max-width:80vw}
+#toast.on{display:block}
+/* ---------------- panels: the painted bulb-frame board ---------------- */
+#pop{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(20,10,30,.55)}
+#pop.hide{display:none}
+#pop .panel{position:relative;box-sizing:border-box;width:min(92vw,calc(var(--b)*62));max-height:90vh;display:flex;flex-direction:column;
+  border:calc(var(--b)*3.2) solid transparent;border-image:url(./ui/board.webp) 70 76 fill / calc(var(--b)*3.2) round;color:#f5e6c8;font-size:calc(var(--b)*1.05)}
+#poph{margin:0 0 calc(var(--b)*.5);text-align:center;font-weight:400;font-size:calc(var(--b)*2);color:#ffd34d;text-shadow:0 .1em 0 #2b1b2e}
+#popb{overflow:auto;padding:0 calc(var(--b)*.6);font-family:Bungee,system-ui;line-height:1.35}
+#popb p{margin:.45em 0;font-size:calc(var(--b)*.95)} #popb h3{margin:.9em 0 .2em;font-weight:400;color:#ff8fc6;font-size:calc(var(--b)*1.15)}
+#popx{position:absolute;right:calc(var(--b)*-2.6);top:calc(var(--b)*-2.6);width:calc(var(--b)*3.6);height:calc(var(--b)*3.6);border:0;padding:0;background:url(./ui/b_close.webp) center/contain no-repeat;cursor:pointer}
+table.stats{border-collapse:collapse;width:100%;margin:.3em 0;font-size:calc(var(--b)*1)}
+table.stats th,table.stats td{padding:.3em .5em;border-bottom:2px solid #5a2c5e;text-align:left} table.stats th{color:#ffd34d;font-weight:400}
+table.stats td:nth-child(n+2),table.stats th:nth-child(n+2){text-align:right}
+.note{color:#d8c8e8}
+.pill{border:calc(var(--b)*1.1) solid transparent;border-image:url(./ui/pill.webp) 60 70 fill / calc(var(--b)*1.1) round;background:none;color:#f5e6c8;font:calc(var(--b)*1.25) Bungee,system-ui;text-shadow:0 .1em 0 #2b1b2e;padding:0 calc(var(--b)*.8);min-height:calc(var(--b)*3.2);cursor:pointer;white-space:nowrap}
+.pill.teal{border-image-source:url(./ui/pill_teal.webp)} .pill.sel{filter:brightness(1.25) saturate(1.3)} .pill[disabled]{filter:grayscale(.6) brightness(.7)}
+.row2{display:flex;gap:calc(var(--b)*1);justify-content:center;margin-top:calc(var(--b)*.8)}
+.autos{display:flex;gap:calc(var(--b)*.7);justify-content:center;margin:.6em 0}
+.autosum{text-align:center;color:#ffd34d}
+.confirm{text-align:center;font-size:calc(var(--b)*1.25) !important}
+/* mode cards */
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:calc(var(--b)*.7);margin-top:.4em}
+.card{position:relative;aspect-ratio:auto;border:0;padding:6% 6% 4%;background:url(./ui/card.webp) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#f5e6c8;font-family:Bungee,system-ui;cursor:pointer}
+.card.buy,.card.sel{background-image:url(./ui/card_sel.webp)}
+ .card .ch{position:absolute;left:9%;right:9%;top:9%;height:15.5%;display:flex;align-items:center;justify-content:center;margin:0;font-size:calc(var(--b)*.95);line-height:1;white-space:nowrap}   /* the name sits in the card's pink band (final3 fix 7) */
+.card img{width:58%;aspect-ratio:1;object-fit:contain}
+.card .ck{font-size:calc(var(--b)*.8);color:#ff8fc6} .card .cm{font-size:calc(var(--b)*.85);color:#ffd34d}
+.card .cb{font-size:calc(var(--b)*.85);padding:.25em .6em;border:calc(var(--b)*.6) solid transparent;border-image:url(./ui/pill.webp) 60 70 fill / calc(var(--b)*.6) round;white-space:nowrap}
+.card.sel .cb{border-image-source:url(./ui/pill_teal.webp)}
+@media (orientation:portrait){ .cards{grid-template-columns:repeat(3,1fr)} #pop .panel{width:94vw} .card{gap:2px} .card img{width:34%} }
+/* replay panel: two columns, no scrolling */
+.rpwrap{display:grid;grid-template-columns:1.4fr 1fr;gap:calc(var(--b)*1);align-items:center}
+.rpside{display:flex;flex-direction:column;align-items:center;gap:.5em;text-align:center}
+@media (orientation:portrait){ .rpwrap{grid-template-columns:1fr} }
+body.replay #bar #minus,body.replay #bar #plus,body.replay #auto,body.replay #turbo,body.replay #corner #modeBtn,body.replay #bowl,body.replay #buyBtn{visibility:hidden}
+body.nobuy .card.buy{display:none}
+
+/* ---- 400x225-class screens: 8 px+ cap height, dark backing, fewer labels ---- */
+.ico span,.lab,#strk,.lamp .t{font-size:max(10.5px,calc(var(--b)*.95)) !important}
+.ico span{padding:.1em .45em;border:3px solid transparent;border-image:url(./ui/tag.webp) 30 60 fill / 3px round}
+.lamp .t{padding:.1em .4em;border:3px solid transparent;border-image:url(./ui/tag.webp) 30 60 fill / 3px round;color:#ffd34d !important}
+.lamp.prize .t{display:none} .lamp.prize.next .t,.lamp.prize#lr12 .t{display:block}
+#modeName{display:none}
+#popb p,#popb td,#popb th,.note,.confirm,.autosum{font-size:max(10px,calc(var(--b)*.95)) !important}
+#poph{font-size:max(14px,calc(var(--b)*2)) !important}
+.pill{font-size:max(10px,calc(var(--b)*1.25)) !important}
+#popb{overflow:hidden !important}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:.6em;margin-bottom:.3em}
+.pager .pill{min-height:0;padding:.1em .7em}
+.pg{color:#ffd34d;font-size:max(11px,calc(var(--b)*1.2))} .pg small{color:#d8c8e8;font-size:.75em;margin-left:.4em}
+.card .cl{font-size:max(8.5px,calc(var(--b)*.72));color:#f5e6c8;text-align:center;line-height:1.1}
+@media (orientation:portrait){ .betrow{gap:6px} .rb{width:44px !important;height:44px !important} #betT .tag{width:calc(var(--b)*7.4) !important} #balT .tag{width:calc(var(--b)*9.6) !important} #winT .tag{width:calc(var(--b)*11.5) !important} }
+.card span{font-size:max(10px,calc(var(--b)*.8)) !important}
+@media (max-height:500px) and (orientation:landscape){
+  #pop .panel{max-height:97vh;border-width:calc(var(--b)*2.2);border-image-width:calc(var(--b)*2.2)}
+  #poph{margin:0;line-height:1.1} #popb{line-height:1.2} #popb p{margin:.25em 0}
+  table.stats th,table.stats td{padding:.08em .4em}
+  .modes .note{display:none}
+  .modes .panel{width:96vw !important}
+  .cards{grid-template-columns:1fr;gap:2px;margin-top:0}
+  .card{aspect-ratio:auto;display:grid;grid-template-columns:22px minmax(0,1fr) auto auto;grid-template-areas:"img ch cm cb" "img cl cl cb";column-gap:8px;row-gap:0;align-items:center;justify-items:start;padding:0 14px;
+    border:4px solid transparent;border-image:url(./ui/tag.webp) 50 100 fill / 4px 14px stretch;background:none !important;min-height:0}
+  .card .cb{padding:1px .5em !important;border-width:3px !important;border-image-width:3px !important}
+  .card img{grid-area:img;width:22px} .card .ch{grid-area:ch;white-space:nowrap;position:static;height:auto;display:block} .card .cl{grid-area:cl;white-space:nowrap;color:#ff8fc6} .card .cm{grid-area:cm;white-space:nowrap} .card .cb{grid-area:cb;margin:0} .card .ck{display:none}
+  .card span{font-size:10px !important;line-height:1.05}
+  .pager{margin-bottom:.1em}
+}
+/* ---- Stage 2-B effects: plaque on chains, confetti, pops ---- */
+#fxlayer{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
+/* the gold pin's value flying into the pot, and the small pot tag */
+.potfly{position:absolute;transform:translate(-50%,-50%) scale(1.3);transition:left .6s cubic-bezier(.5,0,.8,.5),top .6s cubic-bezier(.5,0,.8,.5),transform .6s;font-size:max(18px,calc(var(--u)*3));color:#ffd34d;text-shadow:0 .1em 0 #2b1b2e,0 0 .4em #2b1b2e;white-space:nowrap}
+.smalltag{position:absolute;font-size:max(11px,calc(var(--u)*1.3));color:#ffd9f0;text-shadow:0 .1em 0 #2b1b2e;animation:smallup .9s ease-out both}
+@keyframes smallup{0%{transform:translateY(0) scale(.6)}30%{transform:translateY(-4px) scale(1.1)}100%{transform:translateY(-14px) scale(1)}}
+@keyframes sumin{0%{transform:scale(.4)}100%{transform:none}}
+.plaque{position:absolute;left:50%;top:calc(var(--u)*6);width:min(46vw,calc(var(--b)*22));aspect-ratio:450/407;margin-left:calc(min(46vw,calc(var(--b)*22)) / -2);
+  background:url(./ui/fx_plaque.webp) center/contain no-repeat;transform-origin:50% 0;animation:swing 1.6s cubic-bezier(.2,.9,.3,1) both}
+.plaque span{position:absolute;left:12%;right:12%;top:46%;bottom:12%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:max(11px,calc(var(--b)*1.6));line-height:1.05;color:#f5e6c8;text-shadow:0 .12em 0 #2b1b2e}
+.plaque.t0{width:min(36vw,calc(var(--b)*17));margin-left:calc(min(36vw,calc(var(--b)*17)) / -2)} .plaque.t0 span{color:#f5e6c8} .plaque.t2 span,.plaque.t3 span,.plaque.t4 span{color:#ffd34d}
+.plaque.t3,.plaque.t4{width:min(56vw,calc(var(--b)*28));margin-left:calc(min(56vw,calc(var(--b)*28)) / -2)}
+@media (orientation:portrait){ .plaque{top:13vh;width:40vw;margin-left:-20vw} .plaque.t0{width:36vw;margin-left:-18vw} .plaque.t3,.plaque.t4{width:48vw;margin-left:-24vw} .plaque span small{font-size:.62em} .fb{min-width:calc(var(--u)*3.6);height:calc(var(--u)*3.0);font-size:calc(var(--u)*1.8)} #strk{right:0 !important;top:100% !important} #ladder{top:calc(var(--u)*13) !important} }
+@media (orientation:landscape){ .plaque{left:24%} }
+@media (max-height:500px) and (orientation:landscape){ #strk{right:0 !important;top:100% !important} #ladder{--lb:calc(var(--b)*10.5 + max(14px,calc(var(--u)*2.4)))} }   /* under the tower, above the bar: the NEXT tag climbs the tower's left side (it sat on STRIKES IN A ROW at step 8, qbprobe) */   /* landscape: over the wall to the left of the rack, never on the pins */
+@keyframes swing{0%{transform:rotate(-24deg)}30%{transform:rotate(12deg)}50%{transform:rotate(-6deg)}68%{transform:rotate(3.5deg)}84%{transform:rotate(-1.5deg)}100%{transform:rotate(0)}}   /* swings in from its hanging point: never crosses the HUD above */
+.conf{position:absolute;top:-6vh;width:calc(var(--b)*2.2);height:calc(var(--b)*2.2);background:url(./ui/fx_confetti.webp) 0 0/400% 400% no-repeat;animation:fall linear forwards}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--x),112vh) rotate(var(--r))}}
+.popfx{animation:popfx .45s ease-out}
+@keyframes popfx{0%{transform:scale(1)}35%{transform:scale(1.25)}100%{transform:scale(1)}}
+#scoreBox.popfx{transform-origin:20% 50%}
+.lamp.popfx{animation:popl .5s ease-out} @keyframes popl{0%{transform:translate(-50%,-50%) scale(1)}35%{transform:translate(-50%,-50%) scale(1.6)}100%{transform:translate(-50%,-50%) scale(1)}}
+@media (min-height:501px) and (max-height:760px) and (orientation:landscape){ .card img{width:44%} .card{gap:3px} .modes .note{margin:.2em 0} }
+@media (orientation:portrait) and (max-width:400px){ #corner #menu,#corner #snd{bottom:auto !important;top:92px !important} #corner #menu{right:auto !important;left:8px !important} #corner #snd{right:auto !important;left:64px !important} #corner #modeBtn{position:fixed;bottom:auto !important;top:92px;left:122px} .ico img{width:34px !important;height:34px !important} #turbo{justify-self:center !important} #auto{justify-self:center !important} }
+/* very narrow portrait (225x400: a 400x225 phone turned upright): the bet group gets its own centred row; the badge stacks its ribbon;
+   the result plaque hangs left of centre so its swing stays clear of the badge */
+@media (orientation:portrait) and (max-width:300px){ .plaque{left:40% !important} #bar{grid-template-columns:1fr auto 1fr !important;grid-template-areas:"bal . win" "bet bet bet" "btns bowl btns2" !important} #winT{justify-self:end} #betT{justify-self:center !important} #buyBtn{flex-direction:column} #buyBtn img{width:44px} #buyBtn span{white-space:normal;width:min-content;text-align:center;margin:-6px 0 0;padding:.3em .5em .26em;line-height:1.05} }
+@media (orientation:portrait) and (max-width:360px){ .ico img{width:30px !important;height:30px !important} .ico span{font-size:10px !important;padding:.1em .3em} #corner #menu,#corner #snd{bottom:auto !important;top:92px !important} #corner #menu{right:auto !important;left:8px !important} #corner #snd{right:auto !important;left:56px !important} #turbo{margin-right:0 !important} #auto{margin-left:0 !important} #auto,#turbo{min-width:46px} #bowl{width:76px !important;height:70px !important} }
+#splash{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;background:#2a1838 url(./art/backwall.webp) center/cover no-repeat;transition:opacity .5s}
+#splash::before{content:'';position:absolute;inset:0;background:rgba(30,15,40,.55)}
+#splash > *{position:relative}
+#logo{width:min(80vw,90vh*1.2);max-height:55vh;object-fit:contain}
+#loadbar{width:min(50vw,320px);height:14px;border:3px solid #2b1b2e;border-radius:9px;background:#3b2450;overflow:hidden} #loadbar i{display:block;height:100%;width:0;background:#e2a72e;transition:width .3s}
+#start{font:max(14px,calc(var(--b)*2)) Bungee,system-ui;color:#f5e6c8;padding:.5em 1.4em;border:4px solid transparent;border-image:url(./ui/pill.webp) 60 70 fill / 4px round;background:none;text-shadow:0 .1em 0 #2b1b2e;cursor:pointer;animation:pulse 1.2s infinite}
+#splash.gone{opacity:0;pointer-events:none} .hide{display:none !important}
+#replaytag{position:fixed;left:8px;bottom:calc(var(--b)*6.5);z-index:7;display:none;padding:6px 10px;border:3px solid transparent;border-image:url(./ui/tag.webp) 40 80 fill / 3px round;color:#f5e6c8;font-size:max(10px,calc(var(--b)*.85))}
+#replaytag table td{padding:0 .4em} body.replay #replaytag:not(:empty){display:block} body.replay #balT{visibility:hidden}
+</style>  <script type="module" crossorigin src="./assets/index-BdN14PwF.js"></script>
+</head>
+<body><div id="c"></div>
+<div id="splash"><img id="logo" src="./ui/logo.webp" alt="Split Happens"><div id="loadbar"><i></i></div><button id="start" class="hide">TAP TO START</button></div>
+<div id="replaytag"></div>
+<div class="ui" id="scoreBox"><div id="score">0.00x</div><div id="meter"><div id="fillWrap"><div id="fill"></div></div><div id="flag"></div></div><div id="cap">0.55x TO BANK</div></div>
+<div class="ui" id="spec"></div>
+<div class="ui" id="icons"><div class="ic flame"></div><span id="lane">x1</span><span id="frames"></span><span id="cosRow"><span id="lives"></span><span id="pot"></span></span></div>
+<div class="ui" id="ladder"><div id="tower"></div><div id="strk">STRIKES IN A ROW</div><div id="crown"></div><div id="lamps"></div></div>
+<div class="ui" id="call"></div>
+
+<div id="bar">
+  <div class="val" id="balT"><span class="lab" id="t_balance">BALANCE</span><div class="tag"><span id="bal">—</span></div></div>
+  <div class="val" id="betT"><span class="lab" id="t_bet">BET</span><div class="betrow"><button id="minus" class="rb" aria-label="lower"></button><div class="tag"><span id="bet">—</span></div><button id="plus" class="rb" aria-label="raise"></button></div></div>
+  <div class="val" id="winT"><span class="lab" id="t_win">WIN</span><div class="tag" id="winTag"><span id="win">0.00</span></div></div>
+  <button id="turbo" class="ico"><img id="turboi" src="./ui/b_turbo.webp" alt=""><span id="t_turbo">TURBO</span></button>
+  <button id="bowl" aria-label="bowl"><span>BOWL</span></button>
+  <button id="auto" class="ico"><img src="./ui/b_auto.webp" alt=""><span id="t_auto">AUTO</span></button>
+</div>
+<button id="buyBtn" aria-label=""><img src="./ui/m_cosmic.webp" alt=""><span id="t_buy">BONUS BUY</span></button>
+<div id="corner">
+  <button id="modeBtn" class="ico"><img id="modeIco" src="./ui/m_hook.webp" alt=""><span id="t_mode">BALLS</span><span id="modeName"></span></button>
+  <button id="menu" class="ico"><img src="./ui/b_info.webp" alt=""><span id="t_menu">RULES</span></button>
+  <button id="snd" class="ico"><img id="sndi" src="./ui/b_snd.webp" alt=""><span id="t_sound">SOUND</span></button>
+</div>
+<div id="toast"></div>
+<div id="pop" class="hide"><div class="panel"><button id="popx" aria-label="close"></button><h2 id="poph"></h2><div id="popb"></div></div></div>
+<div id="fps"></div><div id="info"></div>
+</body></html>
