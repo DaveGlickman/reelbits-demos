@@ -12,7 +12,7 @@
 
 ## Key facts
 - Studio name: Reelbit. Website: https://reelbit.io/
-- Games: 38 (6 slots, 1 craps table game, 30 burst games)
+- Games: 37 (6 slots, 1 craps table game, 30 burst games)
 - Burst games: RTP 96.50%, max wins from 1,254x to 100,000x
 - Slots: max wins from 5,000x to 20,000x; five slots ship in two RTP versions
 - All demos on reelbit.io are play-money only

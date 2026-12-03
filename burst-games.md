@@ -7,7 +7,7 @@ A burst game is a fast, arcade-style casino game with no reels. You pick a play,
 ## What is a burst game?
 A burst game is a casino game that plays like a quick arcade game. There are no reels, paylines or symbols. Each round is one short event, such as a field-goal kick, a parcel bouncing down a street or a mower race. You choose a play, start the round and watch it resolve. What the ball hits and where it lands sets the win.
 
-## All 31 Reelbit burst games
+## All 30 Reelbit burst games
 - [Boxcars](https://reelbit.io/boxcars/): A dice game on a wool blanket in a rolling freight boxcar at golden hour. Two dice are thrown again and again until the second seven, while doubles and boxcars (double six) multiply a pot of gold and the gold die fills the GOLD meter. Pick your heat first, from Warm to Inferno: the hotter the stove, the bigger the swings. Every double six couples a boxcar to the train at the top: fill the train and the JACKPOT pays at once. (Burst game; 4 heats to choose; Jackpot train; Max win 50,000x; RTP 96.50%)
 - [DOINK!](https://reelbit.io/doink/): A stadium field-goal show. Pick your distance, boot the ball through the posts and chase the bounces off the uprights, with the crowd and the Doink Meter reacting to every kick. Golden Boot is a 100x bonus round. (Burst game; 30 / 45 / 60 yard kicks; Golden Boot bonus; Max win 25,000x; RTP 96.50%)
 - [Six Sixes](https://reelbit.io/six-sixes/): Six balls under the floodlights. Pick your batter, from the steady Anchor to the big-hitting Slogger, and swing for six sixes as the camera chases every boundary. The Super Over is a 100x bonus with a guaranteed Powerplay. (Burst game; 3 batters; Super Over bonus; Max win 25,000x; RTP 96.50%)
@@ -59,7 +59,7 @@ Yes. Each Reelbit burst game has at least one bonus round, such as Golden Boot i
 In a crash game all players watch one rising multiplier and win by cashing out before it crashes. In a burst game each player has a private round, picks a play before it starts, and watches the result as a short animation. There is no cash-out decision in a burst game.
 
 ### Who makes burst games?
-Burst games are made by casino game studios. Reelbit is a studio that makes 31 of them, all listed on this page with free demos.
+Burst games are made by casino game studios. Reelbit is a studio that makes 30 of them, all listed on this page with free demos.
 
 ### Are burst games played with crypto?
 Burst games became popular at crypto casinos, and Reelbit games support both fiat and crypto currencies. The demos on this site use play money only.
