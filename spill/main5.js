@@ -689,7 +689,7 @@ function drawUI(t) {
 }
 const MAXW = () => [MODES.quiet.max, MODES.busy.max, MODES.tip.max].sort((a, b) => parseFloat(b.replace(/,/g, '')) - parseFloat(a.replace(/,/g, '')))[0], CARTS = () => game.maths.cart.quiet / 10 + 'x / ' + game.maths.cart.busy / 10 + 'x';
 const SPILL_ODDS = 'About 2 spins in 5 a crate leg cracks and 1 to 3 fruit roll down the street, one at a time.';
-const DISCLAIMER = 'Malfunction voids all wins and plays. A consistent internet connection is required. In the event of a disconnection, reload the game to finish any uncompleted rounds. The expected return is calculated over many plays. The game display is not representative of any physical device and is for illustrative purposes only. Winnings are settled according to the amount received from the Remote Game Server and not from events within the web browser. TM and © 2026 Engine.';
+const DISCLAIMER = 'Malfunction voids all wins and plays. A consistent internet connection is required. In the event of a disconnection, reload the game to finish any uncompleted rounds. The expected return is calculated over many plays. The game display is not representative of any physical device and is for illustrative purposes only. Winnings are settled according to the amount received from the Remote Game Server and not from events within the web browser. © 2026 Reelbit.';
 function rulesPages() {
   const pays = (k) => [1, 2, 3, 4].map((n) => (game.maths.pay[k] * n / 10).toFixed(1) + 'x');
   const half = (ks) => [['', '4', '5', '6', '7'], ...ks.map((k) => [{ fruit: k }, ...pays(k)])];

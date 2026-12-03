@@ -2,7 +2,7 @@
 
 Last updated: 29 November 2026
 
-Reelbit publishes 36 casino games: 6 slots, 31 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach is 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
+Reelbit publishes 36 casino games: 6 slots, 30 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach is 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
 
 | Game | Type | RTP | Max win | Features |
 |---|---|---|---|---|
@@ -17,7 +17,6 @@ Reelbit publishes 36 casino games: 6 slots, 31 burst games and 1 craps table gam
 | [Greedy Claw](https://reelbit.io/greedy-claw/) | Burst game | 96.50% | 20,000x | Aim-and-drop claw; 4 machines; Golden Claw bonus |
 | [Lights Out](https://reelbit.io/lights-out/) | Burst game | 96.50% | 20,000x | 3 opponents; Combo multipliers; 3 bonus bouts |
 | [Felony Beach](https://reelbit.io/felony-beach/) | Slot | 96.50% | 20,000x | Cascading slot; Rising heat; 3 bonus chases |
-| [Late Night Loot](https://reelbit.io/late-night-loot/) | Burst game | 96.50% | 20,000x | Wind-booth grabs; 5 bonus shows |
 | [Mower Derby](https://reelbit.io/mower-derby/) | Burst game | 96.50% | 15,000x | 5 racers to back; Golden Lap multipliers; Storm Race bonus |
 | [Lucky Fuse](https://reelbit.io/lucky-fuse/) | Burst game | 96.50% | 15,000x | 3 firework sets; Grand Finale bonus |
 | [Harbour Haul](https://reelbit.io/harbour-haul/) | Slot | 94.00% / 96.00% | 10,000x | 5x3 · 10 lines; Cash fish collect; Growing multiplier free spins |
