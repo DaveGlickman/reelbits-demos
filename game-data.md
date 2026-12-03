@@ -2,7 +2,7 @@
 
 Last updated: 29 November 2026
 
-Reelbit publishes 36 casino games: 6 slots, 30 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach is 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
+Reelbit publishes 36 casino games: 6 slots, 31 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach is 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
 
 | Game | Type | RTP | Max win | Features |
 |---|---|---|---|---|
@@ -35,6 +35,7 @@ Reelbit publishes 36 casino games: 6 slots, 30 burst games and 1 craps table gam
 | [Swish!](https://reelbit.io/swish/) | Burst game | 96.50% | 5,000x | 3 balls; Block Party bonus |
 | [Hold On, Dolly!](https://reelbit.io/hold-on-dolly/) | Burst game | 96.50% | 5,000x | 3 carts; Night Shift bonus |
 | [Rebound Ricky](https://reelbit.io/rebound-ricky/) | Burst game | 96.50% | 5,000x | 3 throws; Pool Party bonus |
+| [SPILL](https://reelbit.io/spill/) | Burst game | 96.50% | 5,000x | Quiet or busy street; Climbing cart multiplier |
 | [Sweep Dreams](https://reelbit.io/sweep-dreams/) | Burst game | 96.50% | 4,000x | 3 ends to choose; Northern Final bonus |
 | [Chimney Run](https://reelbit.io/chimney-run/) | Burst game | 96.50% | 3,811x | 3 sacks; Midnight Run bonus |
 | [Tiers of Joy](https://reelbit.io/tiers-of-joy/) | Burst game | 96.50% | 3,467x | 3 recipes; Wedding Rush bonus |
