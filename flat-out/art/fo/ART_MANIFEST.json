@@ -1,0 +1,2127 @@
+{
+ "updated": "2026-11-30 23:20 UK (art helper, overnight)",
+ "readme": "crush6 sets: 6 frames <set>_0..5 (intact, dented, caving, buckling, nearly flat, flat), all on one canvas w x h, bottom-aligned (ground line = h-5 px), centred horizontally; len = intact body length in px; heights = drawn height per frame. Drawn side-on with the FRONT FACING RIGHT (mirror in code). Door area left clear for a painted value number. Swap frames on crush state, never cross-fade. Pixel anchors are in each image's own pixels.",
+ "total_bytes": 11205795,
+ "crush_sets": {
+  "bus6": {
+   "kind": "crush6",
+   "json": "bus6.json",
+   "frames": [
+    "bus6_0.png",
+    "bus6_1.png",
+    "bus6_2.png",
+    "bus6_3.png",
+    "bus6_4.png",
+    "bus6_5.png"
+   ],
+   "meta": {
+    "w": 1133,
+    "h": 251,
+    "len": 1122,
+    "heights": [
+     243,
+     242,
+     238,
+     238,
+     171,
+     133
+    ],
+    "sticker": null
+   },
+   "car": "tour bus",
+   "paint": "cream with burgundy band",
+   "features": "windows burst front to back over frames 1-3; value number goes on the burgundy band mid-body"
+  },
+  "camper6": {
+   "kind": "crush6",
+   "json": "camper6.json",
+   "frames": [
+    "camper6_0.png",
+    "camper6_1.png",
+    "camper6_2.png",
+    "camper6_3.png",
+    "camper6_4.png",
+    "camper6_5.png"
+   ],
+   "meta": {
+    "w": 677,
+    "h": 369,
+    "len": 656,
+    "heights": [
+     361,
+     347,
+     333,
+     325,
+     250,
+     183
+    ],
+    "sticker": null
+   },
+   "car": "camper",
+   "paint": "sage green / cream",
+   "features": "roof caves in two stages (frames 1-3); fridge door drawn flying out of the side window on frame 3 (no separate sprite)"
+  },
+  "car6o": {
+   "kind": "crush6",
+   "json": "car6o.json",
+   "frames": [
+    "car6o_0.png",
+    "car6o_1.png",
+    "car6o_2.png",
+    "car6o_3.png",
+    "car6o_4.png",
+    "car6o_5.png"
+   ],
+   "meta": {
+    "w": 545.25,
+    "h": 228.0,
+    "len": 528.0,
+    "heights": [
+     222.0,
+     221.25,
+     211.5,
+     218.25,
+     165.75,
+     129.75
+    ],
+    "sticker": null
+   },
+   "car": "saloon",
+   "paint": "signal orange",
+   "scaled": "1 Dec 2026: 75% (front-end size); meta scaled with it"
+  },
+  "car6t": {
+   "kind": "crush6",
+   "json": "car6t.json",
+   "frames": [
+    "car6t_0.png",
+    "car6t_1.png",
+    "car6t_2.png",
+    "car6t_3.png",
+    "car6t_4.png",
+    "car6t_5.png"
+   ],
+   "meta": {
+    "w": 540.75,
+    "h": 225.75,
+    "len": 525.0,
+    "heights": [
+     219.75,
+     219.0,
+     209.25,
+     212.25,
+     160.5,
+     127.5
+    ],
+    "sticker": null
+   },
+   "car": "saloon",
+   "paint": "teal",
+   "scaled": "1 Dec 2026: 75% (front-end size); meta scaled with it"
+  },
+  "car6w": {
+   "kind": "crush6",
+   "json": "car6w.json",
+   "frames": [
+    "car6w_0.png",
+    "car6w_1.png",
+    "car6w_2.png",
+    "car6w_3.png",
+    "car6w_4.png",
+    "car6w_5.png"
+   ],
+   "meta": {
+    "w": 543.0,
+    "h": 226.5,
+    "len": 525.75,
+    "heights": [
+     220.5,
+     219.0,
+     209.25,
+     216.75,
+     161.25,
+     129.0
+    ],
+    "sticker": null
+   },
+   "car": "saloon",
+   "paint": "off-white, navy waist stripe",
+   "scaled": "1 Dec 2026: 75% (front-end size); meta scaled with it"
+  },
+  "car6y": {
+   "kind": "crush6",
+   "json": "car6y.json",
+   "frames": [
+    "car6y_0.png",
+    "car6y_1.png",
+    "car6y_2.png",
+    "car6y_3.png",
+    "car6y_4.png",
+    "car6y_5.png"
+   ],
+   "meta": {
+    "w": 544.5,
+    "h": 226.5,
+    "len": 526.5,
+    "heights": [
+     220.5,
+     220.5,
+     210.0,
+     215.25,
+     162.75,
+     128.25
+    ],
+    "sticker": null
+   },
+   "car": "saloon",
+   "paint": "mustard yellow",
+   "scaled": "1 Dec 2026: 75% (front-end size); meta scaled with it"
+  },
+  "hatch6o": {
+   "kind": "crush6",
+   "json": "hatch6o.json",
+   "frames": [
+    "hatch6o_0.png",
+    "hatch6o_1.png",
+    "hatch6o_2.png",
+    "hatch6o_3.png",
+    "hatch6o_4.png",
+    "hatch6o_5.png"
+   ],
+   "meta": {
+    "w": 534.75,
+    "h": 254.25,
+    "len": 500.25,
+    "heights": [
+     248.25,
+     244.5,
+     239.25,
+     238.5,
+     192.75,
+     159.75
+    ],
+    "sticker": null
+   },
+   "car": "hatchback",
+   "paint": "signal orange",
+   "scaled": "1 Dec 2026: 75% (front-end size); meta scaled with it"
+  },
+  "hatch6t": {
+   "kind": "crush6",
+   "json": "hatch6t.json",
+   "frames": [
+    "hatch6t_0.png",
+    "hatch6t_1.png",
+    "hatch6t_2.png",
+    "hatch6t_3.png",
+    "hatch6t_4.png",
+    "hatch6t_5.png"
+   ],
+   "meta": {
+    "w": 528.75,
+    "h": 251.25,
+    "len": 495.75,
+    "heights": [
+     245.25,
+     243.75,
+     236.25,
+     236.25,
+     191.25,
+     156.75
+    ],
+    "sticker": null
+   },
+   "car": "hatchback",
+   "paint": "teal",
+   "scale_note": "drawn at a larger px/m than the saloon: scale every set by its len to the physics body length, never 1:1",
+   "scaled": "1 Dec 2026: 75% (front-end size); meta scaled with it"
+  },
+  "hatch6w": {
+   "kind": "crush6",
+   "json": "hatch6w.json",
+   "frames": [
+    "hatch6w_0.png",
+    "hatch6w_1.png",
+    "hatch6w_2.png",
+    "hatch6w_3.png",
+    "hatch6w_4.png",
+    "hatch6w_5.png"
+   ],
+   "meta": {
+    "w": 441.75,
+    "h": 234.75,
+    "len": 432.0,
+    "heights": [
+     228.0,
+     228.75,
+     222.75,
+     211.5,
+     194.25,
+     141.0
+    ],
+    "sticker": null
+   },
+   "car": "hatchback (second hatch model, shared with hatch6y)",
+   "paint": "off-white, navy waist stripe",
+   "scaled": "1 Dec 2026: 75% (front-end size); meta scaled with it"
+  },
+  "hatch6y": {
+   "kind": "crush6",
+   "json": "hatch6y.json",
+   "frames": [
+    "hatch6y_0.png",
+    "hatch6y_1.png",
+    "hatch6y_2.png",
+    "hatch6y_3.png",
+    "hatch6y_4.png",
+    "hatch6y_5.png"
+   ],
+   "meta": {
+    "w": 443.25,
+    "h": 237.75,
+    "len": 434.25,
+    "heights": [
+     231.75,
+     231.0,
+     224.25,
+     212.25,
+     191.25,
+     140.25
+    ],
+    "sticker": null
+   },
+   "car": "hatchback (second hatch model, rounder, shared with hatch6w)",
+   "paint": "mustard yellow",
+   "note": "ChatGPT drew a different hatchback model than hatch6t/6o; it reads as another junk hatch, so kept as variety",
+   "scaled": "1 Dec 2026: 75% (front-end size); meta scaled with it"
+  },
+  "limo6": {
+   "kind": "crush6",
+   "json": "limo6.json",
+   "frames": [
+    "limo6_0.png",
+    "limo6_1.png",
+    "limo6_2.png",
+    "limo6_3.png",
+    "limo6_4.png",
+    "limo6_5.png"
+   ],
+   "meta": {
+    "w": 1135,
+    "h": 238,
+    "len": 1125,
+    "heights": [
+     230,
+     221,
+     219,
+     219,
+     177,
+     133
+    ],
+    "sticker": null
+   },
+   "car": "limo",
+   "paint": "faded black, chrome trim",
+   "features": "frame 3 = V-fold in the middle (both ends kicked up)"
+  },
+  "pick6o": {
+   "kind": "crush6",
+   "json": "pick6o.json",
+   "frames": [
+    "pick6o_0.png",
+    "pick6o_1.png",
+    "pick6o_2.png",
+    "pick6o_3.png",
+    "pick6o_4.png",
+    "pick6o_5.png"
+   ],
+   "meta": {
+    "w": 527.25,
+    "h": 231.75,
+    "len": 516.0,
+    "heights": [
+     225.75,
+     225.75,
+     225.75,
+     209.25,
+     153.75,
+     117.0
+    ],
+    "sticker": null
+   },
+   "car": "pickup",
+   "paint": "signal orange",
+   "scaled": "1 Dec 2026: 75% (front-end size); meta scaled with it"
+  },
+  "pick6t": {
+   "kind": "crush6",
+   "json": "pick6t.json",
+   "frames": [
+    "pick6t_0.png",
+    "pick6t_1.png",
+    "pick6t_2.png",
+    "pick6t_3.png",
+    "pick6t_4.png",
+    "pick6t_5.png"
+   ],
+   "meta": {
+    "w": 523.5,
+    "h": 228.0,
+    "len": 513.75,
+    "heights": [
+     222.0,
+     221.25,
+     220.5,
+     204.0,
+     149.25,
+     111.75
+    ],
+    "sticker": null
+   },
+   "car": "pickup",
+   "paint": "teal",
+   "scaled": "1 Dec 2026: 75% (front-end size); meta scaled with it"
+  },
+  "pick6w": {
+   "kind": "crush6",
+   "json": "pick6w.json",
+   "frames": [
+    "pick6w_0.png",
+    "pick6w_1.png",
+    "pick6w_2.png",
+    "pick6w_3.png",
+    "pick6w_4.png",
+    "pick6w_5.png"
+   ],
+   "meta": {
+    "w": 533.25,
+    "h": 234.0,
+    "len": 518.25,
+    "heights": [
+     228.0,
+     228.0,
+     227.25,
+     219.75,
+     156.0,
+     123.0
+    ],
+    "sticker": null
+   },
+   "car": "pickup",
+   "paint": "off-white, navy waist stripe",
+   "scaled": "1 Dec 2026: 75% (front-end size); meta scaled with it"
+  },
+  "pick6y": {
+   "kind": "crush6",
+   "json": "pick6y.json",
+   "frames": [
+    "pick6y_0.png",
+    "pick6y_1.png",
+    "pick6y_2.png",
+    "pick6y_3.png",
+    "pick6y_4.png",
+    "pick6y_5.png"
+   ],
+   "meta": {
+    "w": 531.0,
+    "h": 232.5,
+    "len": 517.5,
+    "heights": [
+     226.5,
+     226.5,
+     225.0,
+     210.75,
+     154.5,
+     117.75
+    ],
+    "sticker": null
+   },
+   "car": "pickup",
+   "paint": "mustard yellow",
+   "scaled": "1 Dec 2026: 75% (front-end size); meta scaled with it"
+  },
+  "podgold4": {
+   "kind": "crush6",
+   "json": "podgold4.json",
+   "frames": [
+    "podgold4_0.png",
+    "podgold4_1.png",
+    "podgold4_2.png",
+    "podgold4_3.png"
+   ],
+   "meta": {
+    "w": 536,
+    "h": 299,
+    "len": 528,
+    "heights": [
+     291,
+     279,
+     243,
+     183
+    ],
+    "sticker": null
+   },
+   "car": "GOLD podium crumple (FOUR frames, not six: intact, dished, crumpled + paint flaking, flattened)",
+   "paint": "gold",
+   "features": "blank front plate on every frame for the prize number; use frame 0 instead of course_podium_gold.png when the podium is a crush target"
+  },
+  "show6": {
+   "kind": "crush6",
+   "json": "show6.json",
+   "frames": [
+    "show6_0.png",
+    "show6_1.png",
+    "show6_2.png",
+    "show6_3.png",
+    "show6_4.png",
+    "show6_5.png"
+   ],
+   "meta": {
+    "w": 721,
+    "h": 261,
+    "len": 692,
+    "heights": [
+     240,
+     242,
+     238,
+     253,
+     217,
+     178
+    ],
+    "sticker": null
+   },
+   "car": "Showcar",
+   "paint": "metallic gold, gold rims, chrome trim (v2)",
+   "features": "chrome blower on the bonnet (front, right side); paint flakes to bare metal from frame 3"
+  },
+  "reinf3": {
+   "kind": "crush3",
+   "json": "reinf3.json",
+   "frames": [
+    "reinf3_0.png",
+    "reinf3_1.png",
+    "reinf3_2.png"
+   ],
+   "meta": {
+    "w": 544,
+    "h": 248,
+    "len": 534,
+    "heights": [
+     235,
+     240,
+     220
+    ],
+    "sticker": null
+   },
+   "car": "REINFORCED hazard car (bounce-off)",
+   "paint": "gunmetal grey, yellow-black hazard stripes",
+   "frames_meaning": "0 intact, 1 hit but holding, 2 bent cage (still standing, ~93% height)",
+   "features": "blank riveted door plates for the game-written REINFORCED; drawn at the 75% front-end scale like car6t (len 534 vs car6t 525)"
+  },
+  "pyr2": {
+   "kind": "crush2",
+   "json": "pyr2.json",
+   "frames": [
+    "pyr2_0.png",
+    "pyr2_1.png"
+   ],
+   "meta": {
+    "w": 558,
+    "h": 184,
+    "len": 506,
+    "heights": [
+     176,
+     133
+    ],
+    "sticker": null
+   },
+   "car": "PYRAMID step group of 2 saloons (rust red behind, white/navy front)",
+   "paint": "mixed",
+   "frames_meaning": "0 intact, 1 flattened together (swap on the landed hop)",
+   "features": "drawn as one block in depth; place on a course_pyramid_stage tread; exported at 60%"
+  },
+  "pyr3": {
+   "kind": "crush2",
+   "json": "pyr3.json",
+   "frames": [
+    "pyr3_0.png",
+    "pyr3_1.png"
+   ],
+   "meta": {
+    "w": 637,
+    "h": 210,
+    "len": 586,
+    "heights": [
+     202,
+     166
+    ],
+    "sticker": null
+   },
+   "car": "PYRAMID step group of 3 saloons (olive, faded blue, white/navy front)",
+   "paint": "mixed",
+   "frames_meaning": "0 intact, 1 flattened together",
+   "features": "drawn as one block in depth; place on a course_pyramid_stage tread; exported at 60%"
+  }
+ },
+ "files": {
+  "arena_crowd1.png": {
+   "w": 613,
+   "h": 161,
+   "bytes": 40398,
+   "kind": "crowd strip frame 1/4: resting. Same 14 adults, rail in front",
+   "anchors": {
+    "rail_base_centre": [
+     306.5,
+     158.5
+    ]
+   },
+   "note": "all 4 on one canvas 1227x323, rails aligned. Idle: loop 1-2-1 slowly with per-strip random offsets; big moments: 2-3-4-3-4; tile copies side by side with different start frames (and x-flip) so neighbouring strips never flip in sync",
+   "halved": "1 Dec 2026: halved (drawn below its pixel size); anchors halved with it"
+  },
+  "arena_crowd2.png": {
+   "w": 613,
+   "h": 161,
+   "bytes": 41515,
+   "kind": "crowd strip frame 2/4: a few react (fists, leaning in). Same 14 adults, rail in front",
+   "anchors": {
+    "rail_base_centre": [
+     306.5,
+     158.5
+    ]
+   },
+   "note": "all 4 on one canvas 1227x323, rails aligned. Idle: loop 1-2-1 slowly with per-strip random offsets; big moments: 2-3-4-3-4; tile copies side by side with different start frames (and x-flip) so neighbouring strips never flip in sync",
+   "halved": "1 Dec 2026: halved (drawn below its pixel size); anchors halved with it"
+  },
+  "arena_crowd3.png": {
+   "w": 613,
+   "h": 161,
+   "bytes": 41410,
+   "kind": "crowd strip frame 3/4: others cheer, one stands, phones up. Same 14 adults, rail in front",
+   "anchors": {
+    "rail_base_centre": [
+     306.5,
+     158.5
+    ]
+   },
+   "note": "all 4 on one canvas 1227x323, rails aligned. Idle: loop 1-2-1 slowly with per-strip random offsets; big moments: 2-3-4-3-4; tile copies side by side with different start frames (and x-flip) so neighbouring strips never flip in sync",
+   "halved": "1 Dec 2026: halved (drawn below its pixel size); anchors halved with it"
+  },
+  "arena_crowd4.png": {
+   "w": 613,
+   "h": 161,
+   "bytes": 46918,
+   "kind": "crowd strip frame 4/4: most on their feet, arms up. Same 14 adults, rail in front",
+   "anchors": {
+    "rail_base_centre": [
+     306.5,
+     158.5
+    ]
+   },
+   "note": "all 4 on one canvas 1227x323, rails aligned. Idle: loop 1-2-1 slowly with per-strip random offsets; big moments: 2-3-4-3-4; tile copies side by side with different start frames (and x-flip) so neighbouring strips never flip in sync",
+   "halved": "1 Dec 2026: halved (drawn below its pixel size); anchors halved with it"
+  },
+  "arena_flag1.png": {
+   "w": 236,
+   "h": 212,
+   "bytes": 14735,
+   "kind": "chequered flag frame 1/3 (pole on the left, cloth to the right)",
+   "anchors": {
+    "pole_foot": [
+     10.0,
+     209.5
+    ]
+   },
+   "note": "3 frames on one canvas 472x425, pole left-aligned. Loop 1-2-3-2 at ~6 fps; give each flag a different start frame",
+   "halved": "1 Dec 2026: halved (drawn below its pixel size); anchors halved with it"
+  },
+  "arena_flag2.png": {
+   "w": 236,
+   "h": 212,
+   "bytes": 14243,
+   "kind": "chequered flag frame 2/3 (pole on the left, cloth to the right)",
+   "anchors": {
+    "pole_foot": [
+     10.0,
+     209.5
+    ]
+   },
+   "note": "3 frames on one canvas 472x425, pole left-aligned. Loop 1-2-3-2 at ~6 fps; give each flag a different start frame",
+   "halved": "1 Dec 2026: halved (drawn below its pixel size); anchors halved with it"
+  },
+  "arena_flag3.png": {
+   "w": 236,
+   "h": 212,
+   "bytes": 13956,
+   "kind": "chequered flag frame 3/3 (pole on the left, cloth to the right)",
+   "anchors": {
+    "pole_foot": [
+     10.0,
+     209.5
+    ]
+   },
+   "note": "3 frames on one canvas 472x425, pole left-aligned. Loop 1-2-3-2 at ~6 fps; give each flag a different start frame",
+   "halved": "1 Dec 2026: halved (drawn below its pixel size); anchors halved with it"
+  },
+  "arena_flood1.png": {
+   "w": 460,
+   "h": 459,
+   "bytes": 69911,
+   "kind": "floodlight head on lattice mast top, all lamps lit",
+   "anchors": {
+    "mast_foot_centre": [
+     230,
+     454
+    ]
+   },
+   "note": "both on one canvas 578x577. Show 1; swap to 2 for 1-3 frames at random 2-6 s intervals (flicker). Lamps are flat paint, no glow"
+  },
+  "arena_flood2.png": {
+   "w": 460,
+   "h": 459,
+   "bytes": 70580,
+   "kind": "floodlight head on lattice mast top, two lamps flickered dark",
+   "anchors": {
+    "mast_foot_centre": [
+     230,
+     454
+    ]
+   },
+   "note": "both on one canvas 578x577. Show 1; swap to 2 for 1-3 frames at random 2-6 s intervals (flicker). Lamps are flat paint, no glow"
+  },
+  "course_deck.png": {
+   "w": 1359,
+   "h": 264,
+   "bytes": 116645,
+   "kind": "LANDING DECK: junk heap pressed into dirt with 3 blank prize boards on posts along the back",
+   "anchors": {
+    "ground_line_y": 260,
+    "deck_top_y": 148,
+    "board_rects_x0x1y0y1": [
+     [
+      168,
+      431,
+      11,
+      96
+     ],
+     [
+      559,
+      820,
+      11,
+      96
+     ],
+     [
+      942,
+      1202,
+      11,
+      96
+     ]
+    ]
+   },
+   "note": "board rects by eye (+-8 px); boards are blank for prize numbers; the deck can be split / tiled in the middle (cars are drawn at 3 spots)",
+   "restored": "1 Dec 2026: full resolution restored (portrait zoom showed the halved art soft)"
+  },
+  "course_megaramp.png": {
+   "w": 1203,
+   "h": 627,
+   "bytes": 149943,
+   "kind": "MEGA RAMP finale (steel scaffold, hazard-striped lip), take-off to the RIGHT",
+   "anchors": {
+    "ground_line_y": 623,
+    "deck_line_from": [
+     183,
+     516
+    ],
+    "deck_line_to": [
+     1019,
+     73
+    ],
+    "deck_angle_deg": 27.9
+   },
+   "note": "deck_line = least-squares fit of the top running surface (outline included, about 6 px above the steel plate); the lip/end is at the right edge",
+   "angle_fix": "1 Dec: deck_angle_deg restored (an angle does not change with uniform scaling; the halving script had halved it)",
+   "restored": "1 Dec 2026: full resolution restored (portrait zoom showed the halved art soft)"
+  },
+  "course_pile.png": {
+   "w": 1202,
+   "h": 397,
+   "bytes": 136549,
+   "kind": "the CAR PILE heap (two wrecks on a dirt mound), static course piece, 1202x397",
+   "anchors": {
+    "ground_line_y": 393,
+    "crest": [
+     588,
+     4
+    ],
+    "top_profile_samples": [
+     [
+      4,
+      382
+     ],
+     [
+      64,
+      324
+     ],
+     [
+      124,
+      257
+     ],
+     [
+      184,
+      213
+     ],
+     [
+      244,
+      171
+     ],
+     [
+      304,
+      103
+     ],
+     [
+      364,
+      81
+     ],
+     [
+      424,
+      48
+     ],
+     [
+      484,
+      25
+     ],
+     [
+      544,
+      11
+     ],
+     [
+      604,
+      6
+     ],
+     [
+      664,
+      42
+     ],
+     [
+      724,
+      27
+     ],
+     [
+      784,
+      35
+     ],
+     [
+      844,
+      58
+     ],
+     [
+      904,
+      57
+     ],
+     [
+      964,
+      90
+     ],
+     [
+      1024,
+      151
+     ],
+     [
+      1084,
+      246
+     ],
+     [
+      1144,
+      327
+     ]
+    ]
+   },
+   "note": "heap cars drawn whole; for the pile-wreck crush lay car6 frames over the heap, or keep the heap static and use fx_dustsmoke on the crest",
+   "restored": "1 Dec 2026: full resolution restored (portrait zoom showed the halved art soft)"
+  },
+  "course_podium_bronze.png": {
+   "w": 604,
+   "h": 198,
+   "bytes": 45152,
+   "kind": "BRONZE podium (round steel stage, slight top-down view so the top disc shows); a car sits on the top disc",
+   "anchors": {
+    "ground_line_y": 192,
+    "top_surface_y": 37,
+    "number_plate_rect_x0x1y0y1": [
+     179,
+     434,
+     88,
+     167
+    ]
+   },
+   "note": "plate rect and top y measured by eye (+-10 px); the plate is blank for the painted prize number",
+   "restored": "1 Dec 2026: full resolution restored (portrait zoom showed the halved art soft)"
+  },
+  "course_podium_gold.png": {
+   "w": 637,
+   "h": 297,
+   "bytes": 75199,
+   "kind": "GOLD podium (round steel stage, slight top-down view so the top disc shows); a car sits on the top disc",
+   "anchors": {
+    "ground_line_y": 291,
+    "top_surface_y": 66,
+    "number_plate_rect_x0x1y0y1": [
+     176,
+     451,
+     126,
+     242
+    ]
+   },
+   "note": "plate rect and top y measured by eye (+-10 px); the plate is blank for the painted prize number",
+   "restored": "1 Dec 2026: full resolution restored (portrait zoom showed the halved art soft)"
+  },
+  "course_podium_silver.png": {
+   "w": 613,
+   "h": 249,
+   "bytes": 57672,
+   "kind": "SILVER podium (round steel stage, slight top-down view so the top disc shows); a car sits on the top disc",
+   "anchors": {
+    "ground_line_y": 243,
+    "top_surface_y": 61,
+    "number_plate_rect_x0x1y0y1": [
+     179,
+     441,
+     112,
+     210
+    ]
+   },
+   "note": "plate rect and top y measured by eye (+-10 px); the plate is blank for the painted prize number",
+   "restored": "1 Dec 2026: full resolution restored (portrait zoom showed the halved art soft)"
+  },
+  "course_pyramid_stage.png": {
+   "w": 765,
+   "h": 375,
+   "bytes": 84002,
+   "kind": "CAR PYRAMID stepped steel stage (stairs rising to the RIGHT)",
+   "anchors": {
+    "ground_line_y": 371,
+    "step_treads_x0_x1_y": [
+     [
+      8,
+      85,
+      276
+     ],
+     [
+      95,
+      173,
+      228
+     ],
+     [
+      178,
+      262,
+      184
+     ],
+     [
+      268,
+      349,
+      141
+     ],
+     [
+      355,
+      449,
+      95
+     ],
+     [
+      457,
+      551,
+      49
+     ],
+     [
+      556,
+      746,
+      4
+     ]
+    ]
+   },
+   "note": "treads are narrow: stretch x about 2-3x (or draw groups overlapping the tread) so each step holds a 2-3 car group",
+   "restored": "1 Dec 2026: full resolution restored (portrait zoom showed the halved art soft)"
+  },
+  "course_ramp1.png": {
+   "w": 898,
+   "h": 240,
+   "bytes": 53194,
+   "kind": "RAMP 1 kicker (dirt + girders + crushed cars), take-off to the RIGHT",
+   "anchors": {
+    "ground_line_y": 236,
+    "deck_line_from": [
+     137,
+     181
+    ],
+    "deck_line_to": [
+     760,
+     11
+    ],
+    "deck_angle_deg": 15.2
+   },
+   "note": "deck_line = least-squares fit of the top running surface (outline included, about 6 px above the steel plate); the lip/end is at the right edge",
+   "angle_fix": "1 Dec: deck_angle_deg restored (an angle does not change with uniform scaling; the halving script had halved it)",
+   "restored": "1 Dec 2026: full resolution restored (portrait zoom showed the halved art soft)"
+  },
+  "fx_bonnet.png": {
+   "w": 511,
+   "h": 212,
+   "bytes": 29581
+  },
+  "fx_driver1.png": {
+   "w": 593,
+   "h": 869,
+   "bytes": 95889,
+   "kind": "driver-out pose 1/3: stepping down out of the cab (hand up = grabbing the door frame). Engine-blow / crash finish. Feet on the canvas ground line",
+   "anchors": {
+    "feet_centre": [
+     286,
+     863
+    ]
+   },
+   "real_height_m": 1.8,
+   "note": "all 3 on one canvas; drawn height ~850 px = 1.8 m (scale ~0.62 to match truck_body px/m)"
+  },
+  "fx_driver2.png": {
+   "w": 593,
+   "h": 869,
+   "bytes": 90093,
+   "kind": "driver-out pose 2/3: hands on helmet, slumped. Engine-blow / crash finish. Feet on the canvas ground line",
+   "anchors": {
+    "feet_centre": [
+     286,
+     863
+    ]
+   },
+   "real_height_m": 1.8,
+   "note": "all 3 on one canvas; drawn height ~850 px = 1.8 m (scale ~0.62 to match truck_body px/m)"
+  },
+  "fx_driver3.png": {
+   "w": 593,
+   "h": 869,
+   "bytes": 88880,
+   "kind": "driver-out pose 3/3: walking off to the right, waving it off. Engine-blow / crash finish. Feet on the canvas ground line",
+   "anchors": {
+    "feet_centre": [
+     286,
+     863
+    ]
+   },
+   "real_height_m": 1.8,
+   "note": "all 3 on one canvas; drawn height ~850 px = 1.8 m (scale ~0.62 to match truck_body px/m)"
+  },
+  "fx_dust1.png": {
+   "w": 220,
+   "h": 123,
+   "bytes": 9543
+  },
+  "fx_dust2.png": {
+   "w": 431,
+   "h": 151,
+   "bytes": 20891
+  },
+  "fx_dust3.png": {
+   "w": 452,
+   "h": 242,
+   "bytes": 31098
+  },
+  "fx_dust4.png": {
+   "w": 416,
+   "h": 260,
+   "bytes": 23217
+  },
+  "fx_dustsmoke1.png": {
+   "w": 346,
+   "h": 210,
+   "bytes": 14354,
+   "kind": "tan dust + grey smoke billow (small) for the HIGH-CENTRED finish (beached on the pile) and heavy landings",
+   "anchors": {
+    "base": "bottom centre"
+   }
+  },
+  "fx_dustsmoke2.png": {
+   "w": 545,
+   "h": 305,
+   "bytes": 28486,
+   "kind": "tan dust + grey smoke billow (medium) for the HIGH-CENTRED finish (beached on the pile) and heavy landings",
+   "anchors": {
+    "base": "bottom centre"
+   }
+  },
+  "fx_dustsmoke3.png": {
+   "w": 685,
+   "h": 398,
+   "bytes": 43034,
+   "kind": "tan dust + grey smoke billow (large) for the HIGH-CENTRED finish (beached on the pile) and heavy landings",
+   "anchors": {
+    "base": "bottom centre"
+   }
+  },
+  "fx_enginefire1.png": {
+   "w": 476,
+   "h": 491,
+   "bytes": 28877,
+   "kind": "engine-blow overlay frame 1/4 (blown engine block with fire; 4 = dying fire + smoke). Play 1-2-3-4 at ~8 fps, then loop 3-4 or hold 4 with fx_smoke puffs rising",
+   "anchors": {
+    "engine_base_centre": [
+     240,
+     485
+    ]
+   },
+   "note": "all 4 frames share one canvas 476x491; place base anchor on the truck engine bay (front of body) when the bonnet blows"
+  },
+  "fx_enginefire2.png": {
+   "w": 476,
+   "h": 491,
+   "bytes": 33337,
+   "kind": "engine-blow overlay frame 2/4 (blown engine block with fire; 4 = dying fire + smoke). Play 1-2-3-4 at ~8 fps, then loop 3-4 or hold 4 with fx_smoke puffs rising",
+   "anchors": {
+    "engine_base_centre": [
+     240,
+     485
+    ]
+   },
+   "note": "all 4 frames share one canvas 476x491; place base anchor on the truck engine bay (front of body) when the bonnet blows"
+  },
+  "fx_enginefire3.png": {
+   "w": 476,
+   "h": 491,
+   "bytes": 44085,
+   "kind": "engine-blow overlay frame 3/4 (blown engine block with fire; 4 = dying fire + smoke). Play 1-2-3-4 at ~8 fps, then loop 3-4 or hold 4 with fx_smoke puffs rising",
+   "anchors": {
+    "engine_base_centre": [
+     240,
+     485
+    ]
+   },
+   "note": "all 4 frames share one canvas 476x491; place base anchor on the truck engine bay (front of body) when the bonnet blows"
+  },
+  "fx_enginefire4.png": {
+   "w": 476,
+   "h": 491,
+   "bytes": 33423,
+   "kind": "engine-blow overlay frame 4/4 (blown engine block with fire; 4 = dying fire + smoke). Play 1-2-3-4 at ~8 fps, then loop 3-4 or hold 4 with fx_smoke puffs rising",
+   "anchors": {
+    "engine_base_centre": [
+     240,
+     485
+    ]
+   },
+   "note": "all 4 frames share one canvas 476x491; place base anchor on the truck engine bay (front of body) when the bonnet blows"
+  },
+  "fx_glass1.png": {
+   "w": 210,
+   "h": 212,
+   "bytes": 14494
+  },
+  "fx_glass2.png": {
+   "w": 197,
+   "h": 159,
+   "bytes": 8905
+  },
+  "fx_glass3.png": {
+   "w": 120,
+   "h": 93,
+   "bytes": 4710
+  },
+  "fx_hubcap.png": {
+   "w": 212,
+   "h": 213,
+   "bytes": 18372
+  },
+  "fx_mirror.png": {
+   "w": 271,
+   "h": 195,
+   "bytes": 18048
+  },
+  "fx_mud1.png": {
+   "w": 657,
+   "h": 480,
+   "bytes": 18065,
+   "kind": "mud splash frame 1/4 (1 slap, 2 sheet, 3 peak, 4 falling clumps). Play at ~10-12 fps at the tyre as it ploughs in; flip x for the other direction",
+   "anchors": {
+    "base_centre": [
+     260,
+     474
+    ]
+   },
+   "note": "4 frames on one canvas 657x480, splash thrown to the RIGHT"
+  },
+  "fx_mud2.png": {
+   "w": 657,
+   "h": 480,
+   "bytes": 29025,
+   "kind": "mud splash frame 2/4 (1 slap, 2 sheet, 3 peak, 4 falling clumps). Play at ~10-12 fps at the tyre as it ploughs in; flip x for the other direction",
+   "anchors": {
+    "base_centre": [
+     260,
+     474
+    ]
+   },
+   "note": "4 frames on one canvas 657x480, splash thrown to the RIGHT"
+  },
+  "fx_mud3.png": {
+   "w": 657,
+   "h": 480,
+   "bytes": 44760,
+   "kind": "mud splash frame 3/4 (1 slap, 2 sheet, 3 peak, 4 falling clumps). Play at ~10-12 fps at the tyre as it ploughs in; flip x for the other direction",
+   "anchors": {
+    "base_centre": [
+     260,
+     474
+    ]
+   },
+   "note": "4 frames on one canvas 657x480, splash thrown to the RIGHT"
+  },
+  "fx_mud4.png": {
+   "w": 657,
+   "h": 480,
+   "bytes": 21498,
+   "kind": "mud splash frame 4/4 (1 slap, 2 sheet, 3 peak, 4 falling clumps). Play at ~10-12 fps at the tyre as it ploughs in; flip x for the other direction",
+   "anchors": {
+    "base_centre": [
+     260,
+     474
+    ]
+   },
+   "note": "4 frames on one canvas 657x480, splash thrown to the RIGHT"
+  },
+  "fx_mudpit.png": {
+   "w": 2178,
+   "h": 190,
+   "bytes": 52536,
+   "kind": "mud pit surface strip, side-on, sunk into the dirt floor; tan banks at both ends",
+   "anchors": {
+    "mud_surface_y_mid": 60,
+    "bottom": "floor line = image bottom - 4"
+   },
+   "note": "stretch horizontally a little if the pit is wider; the banks are the end 12% each side"
+  },
+  "fx_smoke1.png": {
+   "w": 251,
+   "h": 191,
+   "bytes": 6212,
+   "kind": "smoke puff (small); rise + scale up + fade by alpha over ~1 s",
+   "anchors": {
+    "pivot": "centre"
+   }
+  },
+  "fx_smoke2.png": {
+   "w": 419,
+   "h": 286,
+   "bytes": 9702,
+   "kind": "smoke puff (medium); rise + scale up + fade by alpha over ~1 s",
+   "anchors": {
+    "pivot": "centre"
+   }
+  },
+  "fx_smoke3.png": {
+   "w": 648,
+   "h": 367,
+   "bytes": 14828,
+   "kind": "smoke puff (large); rise + scale up + fade by alpha over ~1 s",
+   "anchors": {
+    "pivot": "centre"
+   }
+  },
+  "fx_wreck_bumper.png": {
+   "w": 414,
+   "h": 133,
+   "bytes": 16074,
+   "kind": "bent chrome bumper (debris)",
+   "anchors": {
+    "pivot": "centre"
+   }
+  },
+  "fx_wreck_door.png": {
+   "w": 276,
+   "h": 296,
+   "bytes": 25715,
+   "kind": "loose crumpled car door (debris / heap dressing)",
+   "anchors": {
+    "pivot": "centre"
+   }
+  },
+  "fx_wreck_tyre.png": {
+   "w": 218,
+   "h": 226,
+   "bytes": 17434,
+   "kind": "loose tyre on a rusty rim (debris; rotate about centre to roll)",
+   "anchors": {
+    "pivot": "centre"
+   }
+  },
+  "sticker_card.png": {
+   "w": 747,
+   "h": 430,
+   "bytes": 49431,
+   "kind": "value tag card (blank)"
+  },
+  "truck_body.png": {
+   "w": 994,
+   "h": 497,
+   "bytes": 124452,
+   "kind": "truck body (Haymaker), facing right",
+   "anchors": {
+    "rear_hub": [
+     205.6,
+     452.1
+    ],
+    "front_hub": [
+     810.1,
+     452.1
+    ]
+   },
+   "px_per_m": 163.362,
+   "scaled": "1 Dec 2026: 70% (front-end size); anchors and px_per_m scaled with it; 1 Dec 2026 Stage 3: a further 80% (bundle headroom); anchors and px_per_m scaled with it; originals in game/unused_art/hires_bodies/"
+  },
+  "truck_body_L.png": {
+   "w": 994,
+   "h": 497,
+   "bytes": 123026,
+   "kind": "Haymaker truck body, FACING LEFT (true left-facing drawing: number reads correctly, driver faces left)",
+   "anchors": {
+    "front_hub": [
+     183.2,
+     452.1
+    ],
+    "rear_hub": [
+     787.7,
+     452.1
+    ]
+   },
+   "px_per_m": 163.362,
+   "note": "use when facing left, draw un-mirrored. Registered onto the MIRRORED truck_body.png (same canvas 1774x887, alpha IoU 0.970), so hubs sit at the mirrored hub positions",
+   "scaled": "1 Dec 2026: 70% (front-end size); anchors and px_per_m scaled with it; 1 Dec 2026 Stage 3: a further 80% (bundle headroom); anchors and px_per_m scaled with it; originals in game/unused_art/hires_bodies/"
+  },
+  "truck_body_blown.png": {
+   "w": 994,
+   "h": 497,
+   "bytes": 142921,
+   "kind": "Haymaker body variant for the ENGINE BLOWS ending: bonnet blown open, burnt engine, soot. Registered pixel-for-pixel onto truck_body.png (same canvas 1774x887, same hubs) so swap the texture on the blow frame (add a 1-frame squash + fx_smoke). IoU of chassis with the original 0.977",
+   "anchors": {
+    "rear_hub": [
+     205.6,
+     452.1
+    ],
+    "front_hub": [
+     810.1,
+     452.1
+    ],
+    "engine_bay": [
+     840.3,
+     148.5
+    ]
+   },
+   "px_per_m": 163.362,
+   "scaled": "1 Dec 2026: 70% (front-end size); anchors and px_per_m scaled with it; 1 Dec 2026 Stage 3: a further 80% (bundle headroom); anchors and px_per_m scaled with it; originals in game/unused_art/hires_bodies/"
+  },
+  "truck_body_blown_L.png": {
+   "w": 994,
+   "h": 497,
+   "bytes": 141018,
+   "kind": "Haymaker ENGINE-BLOWS body (bonnet up, burnt engine), FACING LEFT (true left-facing drawing: number reads correctly, driver faces left)",
+   "anchors": {
+    "front_hub": [
+     183.2,
+     452.1
+    ],
+    "rear_hub": [
+     787.7,
+     452.1
+    ]
+   },
+   "px_per_m": 163.362,
+   "note": "use when facing left, draw un-mirrored. Registered onto the MIRRORED truck_body_blown.png (same canvas 1774x887, alpha IoU 0.970), so hubs sit at the mirrored hub positions",
+   "scaled": "1 Dec 2026: 70% (front-end size); anchors and px_per_m scaled with it; 1 Dec 2026 Stage 3: a further 80% (bundle headroom); anchors and px_per_m scaled with it; originals in game/unused_art/hires_bodies/"
+  },
+  "truck_body_plowboy.png": {
+   "w": 994,
+   "h": 497,
+   "bytes": 132594,
+   "kind": "PLOWBOY truck body (sage-green flatbed farm truck, #3, bull bar, headache rack), facing right, no wheels. Same template as truck_body.png",
+   "anchors": {
+    "rear_hub": [
+     205.6,
+     452.1
+    ],
+    "front_hub": [
+     810.1,
+     452.1
+    ]
+   },
+   "px_per_m": 163.362,
+   "note": "registered onto the Haymaker canvas (chassis IoU 0.973); use tyre.png on the same hubs",
+   "scaled": "1 Dec 2026: 70% (front-end size); anchors and px_per_m scaled with it; 1 Dec 2026 Stage 3: a further 80% (bundle headroom); anchors and px_per_m scaled with it; originals in game/unused_art/hires_bodies/"
+  },
+  "truck_body_plowboy_L.png": {
+   "w": 1002,
+   "h": 505,
+   "bytes": 122843,
+   "kind": "PLOWBOY truck body (#3), FACING LEFT (true left-facing drawing: number reads correctly, driver faces left)",
+   "anchors": {
+    "front_hub": [
+     192.0,
+     460.5
+    ],
+    "rear_hub": [
+     796.0,
+     460.5
+    ]
+   },
+   "px_per_m": 163.231,
+   "note": "use when facing left, draw un-mirrored. Canvas 1790x902 = the mirrored 1774x887 plowboy canvas padded 16 px left and 15 px top so the bull bar and stack are not clipped; hubs therefore at (343,822)/(1422,822), NOT the 1774-canvas values. Registered on the mirrored original, IoU 0.964",
+   "scaled": "1 Dec 2026: 70% (front-end size); anchors and px_per_m scaled with it; 1 Dec 2026 Stage 3: a further 80% (bundle headroom); anchors and px_per_m scaled with it; originals in game/unused_art/hires_bodies/"
+  },
+  "truck_body_roofcrushed.png": {
+   "w": 994,
+   "h": 497,
+   "bytes": 128540,
+   "kind": "Haymaker body variant for the ROLLOVER / ROOF-LANDING endings: cab roof caved onto the doors, windscreen out, stacks bent back, dirt on the roof, driver ducked",
+   "anchors": {
+    "rear_hub": [
+     205.6,
+     452.1
+    ],
+    "front_hub": [
+     810.1,
+     452.1
+    ]
+   },
+   "px_per_m": 163.362,
+   "note": "pixel-registered on truck_body.png (IoU 0.973, no shift). Swap on the roof-impact frame (no cross-fade) while the body is upside down, add fx_dust + 1-frame squash; it stays swapped for the rest of the round",
+   "scaled": "1 Dec 2026: 70% (front-end size); anchors and px_per_m scaled with it; 1 Dec 2026 Stage 3: a further 80% (bundle headroom); anchors and px_per_m scaled with it; originals in game/unused_art/hires_bodies/"
+  },
+  "truck_body_roofcrushed_L.png": {
+   "w": 994,
+   "h": 497,
+   "bytes": 131168,
+   "kind": "Haymaker ROLLOVER / ROOF-LANDING body (cab roof caved), FACING LEFT (true left-facing drawing: number reads correctly, driver faces left)",
+   "anchors": {
+    "front_hub": [
+     183.2,
+     452.1
+    ],
+    "rear_hub": [
+     787.7,
+     452.1
+    ]
+   },
+   "px_per_m": 163.362,
+   "note": "use when facing left, draw un-mirrored. Registered onto the MIRRORED truck_body_roofcrushed.png (same canvas 1774x887, alpha IoU 0.976), so hubs sit at the mirrored hub positions",
+   "scaled": "1 Dec 2026: 70% (front-end size); anchors and px_per_m scaled with it; 1 Dec 2026 Stage 3: a further 80% (bundle headroom); anchors and px_per_m scaled with it; originals in game/unused_art/hires_bodies/"
+  },
+  "truck_body_wreckoning.png": {
+   "w": 1016,
+   "h": 497,
+   "bytes": 125989,
+   "kind": "WRECKONING truck body (charcoal coupe-utility, orange stripe, #13, roll cage, ram plate), facing right, no wheels. Same template as truck_body.png",
+   "anchors": {
+    "rear_hub": [
+     205.5,
+     452.1
+    ],
+    "front_hub": [
+     809.8,
+     452.1
+    ]
+   },
+   "px_per_m": 163.296,
+   "note": "canvas is 1814 wide (40 px extra on the RIGHT for the ram plate); hubs are at the same pixel coordinates as Haymaker, so anchor by hub, not by canvas centre. Registered on the arm ends (IoU 0.961)",
+   "scaled": "1 Dec 2026: 70% (front-end size); anchors and px_per_m scaled with it; 1 Dec 2026 Stage 3: a further 80% (bundle headroom); anchors and px_per_m scaled with it; originals in game/unused_art/hires_bodies/"
+  },
+  "truck_body_wreckoning_L.png": {
+   "w": 1016,
+   "h": 497,
+   "bytes": 120665,
+   "kind": "WRECKONING truck body (#13), FACING LEFT (true left-facing drawing: number reads correctly, driver faces left)",
+   "anchors": {
+    "front_hub": [
+     205.5,
+     452.1
+    ],
+    "rear_hub": [
+     809.8,
+     452.1
+    ]
+   },
+   "px_per_m": 163.296,
+   "note": "use when facing left, draw un-mirrored. Same 1814x887 canvas as truck_body_wreckoning.png mirrored (ram plate on the left); nothing clipped. Registered on the mirrored original by the arm ends, IoU 0.946 (bottom 18%)",
+   "scaled": "1 Dec 2026: 70% (front-end size); anchors and px_per_m scaled with it; 1 Dec 2026 Stage 3: a further 80% (bundle headroom); anchors and px_per_m scaled with it; originals in game/unused_art/hires_bodies/"
+  },
+  "tyre.png": {
+   "w": 720,
+   "h": 721,
+   "bytes": 164434,
+   "kind": "tyre, rotate about centre",
+   "anchors": {
+    "hub": "image centre"
+   },
+   "diameter_m": 1.78,
+   "note": "downsized from 1233 px for bundle size (draws <=~620 px at 4K)"
+  },
+  "ui_haul_frame.png": {
+   "w": 920,
+   "h": 380,
+   "bytes": 95473,
+   "kind": "HAUL bar frame: riveted steel pit board on chains with a dark inset slot for the fill bar (draw the orange fill + bank-line notch in code inside the slot)",
+   "anchors": {
+    "slot_rect_x0x1y0y1": [
+     67,
+     852,
+     217,
+     294
+    ]
+   },
+   "note": "slot rect by eye (+-6 px); 9-slice: keep the 60 px ends, stretch the middle"
+  },
+  "ui_launch_down.png": {
+   "w": 406,
+   "h": 413,
+   "bytes": 57631,
+   "kind": "LAUNCH button PRESSED state",
+   "anchors": {
+    "centre": [
+     203,
+     206
+    ]
+   }
+  },
+  "ui_launch_up.png": {
+   "w": 406,
+   "h": 413,
+   "bytes": 58038,
+   "kind": "LAUNCH button stand-in, UP state (tyre ring + orange domed cap); the game writes LAUNCH over/under it",
+   "anchors": {
+    "centre": [
+     203,
+     206
+    ]
+   },
+   "note": "same canvas as ui_launch_down; swap on press (no cross-fade), plus a 1-frame 0.95 squash"
+  },
+  "ui_prize_card.png": {
+   "w": 788,
+   "h": 442,
+   "bytes": 133357,
+   "kind": "PRIZE CARD frame: steel sign board, hazard-striped sides, pale blank panel, duct tape at the top",
+   "anchors": {
+    "panel_rect_x0x1y0y1": [
+     63,
+     723,
+     80,
+     380
+    ]
+   }
+  },
+  "ui_value_plate.png": {
+   "w": 614,
+   "h": 295,
+   "bytes": 74055,
+   "kind": "small steel value plate with a dark blank inset for a number",
+   "anchors": {
+    "inset_rect_x0x1y0y1": [
+     71,
+     544,
+     72,
+     209
+    ]
+   }
+  },
+  "course_landmega.png": {
+   "w": 483,
+   "h": 224,
+   "bytes": 29714,
+   "kind": "FINALE LANDING RAMP (long deck slopes DOWN to the right, hazard-striped top edge)",
+   "anchors": {
+    "ground_line_y": 220,
+    "deck_line_from": [
+     51,
+     29
+    ],
+    "deck_line_to": [
+     455,
+     203
+    ],
+    "deck_angle_deg": 23.3
+   },
+   "note": "exported at 50% like the halved course ramps; deck_angle_deg is positive = sloping down to the right"
+  },
+  "ui_bolt.png": {
+   "w": 200,
+   "h": 182,
+   "bytes": 15977,
+   "kind": "bet -/+ button: steel hex bolt head (the game writes - / + on it)",
+   "note": "Stage 2-A bar set (game/src/ui/bar.css)"
+  },
+  "ui_i_nitro.png": {
+   "w": 220,
+   "h": 200,
+   "bytes": 13594,
+   "kind": "TURBO icon, off: grey nitro bottle",
+   "note": "Stage 2-A bar set (game/src/ui/bar.css)"
+  },
+  "ui_i_nitro_on.png": {
+   "w": 240,
+   "h": 166,
+   "bytes": 11513,
+   "kind": "TURBO icon, on: orange nitro bottle with a painted flame",
+   "note": "Stage 2-A bar set (game/src/ui/bar.css)"
+  },
+  "ui_i_cone.png": {
+   "w": 200,
+   "h": 220,
+   "bytes": 14414,
+   "kind": "AUTO icon: traffic cone with a looped arrow",
+   "note": "Stage 2-A bar set (game/src/ui/bar.css)"
+  },
+  "ui_i_clipboard.png": {
+   "w": 200,
+   "h": 268,
+   "bytes": 22412,
+   "kind": "RULES icon: steel clipboard with a ruled sheet",
+   "note": "Stage 2-A bar set (game/src/ui/bar.css)"
+  },
+  "ui_i_horn.png": {
+   "w": 220,
+   "h": 238,
+   "bytes": 20428,
+   "kind": "SOUND icon, on: stadium loudspeaker horn",
+   "note": "Stage 2-A bar set (game/src/ui/bar.css)"
+  },
+  "ui_i_horn_off.png": {
+   "w": 220,
+   "h": 231,
+   "bytes": 20504,
+   "kind": "SOUND icon, off: the horn with a red bar",
+   "note": "Stage 2-A bar set (game/src/ui/bar.css)"
+  },
+  "ui_btn_orange.png": {
+   "w": 360,
+   "h": 120,
+   "bytes": 19317,
+   "kind": "panel button plate, orange riveted steel (9-slice 40/44 px)",
+   "note": "Stage 2-A bar set (game/src/ui/bar.css)"
+  },
+  "ui_btn_steel.png": {
+   "w": 360,
+   "h": 121,
+   "bytes": 21475,
+   "kind": "panel button plate, gunmetal riveted steel (9-slice 40/44 px)",
+   "note": "Stage 2-A bar set (game/src/ui/bar.css)"
+  },
+  "ui_card_pitpass.png": {
+   "w": 240,
+   "h": 250,
+   "bytes": 24499,
+   "kind": "mode card art: Pit Pass backstage badge on a lanyard",
+   "note": "Stage 2-A bar set (game/src/ui/bar.css)"
+  },
+  "ui_card_mainevent.png": {
+   "w": 360,
+   "h": 159,
+   "bytes": 24995,
+   "kind": "mode card art: Main Event gold championship belt",
+   "note": "Stage 2-A bar set (game/src/ui/bar.css)"
+  },
+  "ui_card_plowboy.png": {
+   "w": 320,
+   "h": 195,
+   "bytes": 24154,
+   "kind": "mode card art: Plowboy truck (truck_body_plowboy + 2 tyres, composited)",
+   "note": "Stage 2-A bar set (game/src/ui/bar.css)"
+  },
+  "ui_card_haymaker.png": {
+   "w": 320,
+   "h": 193,
+   "bytes": 24489,
+   "kind": "mode card art: Haymaker truck (truck_body + 2 tyres, composited)",
+   "note": "Stage 2-A bar set (game/src/ui/bar.css)"
+  },
+  "ui_card_wreckoning.png": {
+   "w": 320,
+   "h": 173,
+   "bytes": 22626,
+   "kind": "mode card art: Wreckoning truck (truck_body_wreckoning + 2 tyres, composited)",
+   "note": "Stage 2-A bar set (game/src/ui/bar.css)"
+  },
+  "ui_haul_plate.png": {
+   "w": 920,
+   "h": 230,
+   "bytes": 82479,
+   "kind": "HAUL board: ui_haul_frame without the chains (rows 150-380), 9-slice 64 px",
+   "note": "Stage 2-A bar set (game/src/ui/bar.css)"
+  },
+  "ui_hub_s.png": {
+   "w": 96,
+   "h": 96,
+   "bytes": 5419,
+   "kind": "prize card hubcap socket / hubcap (fx_hubcap at 96 px)",
+   "note": "Stage 2-A bar set (game/src/ui/bar.css)"
+  },
+  "ui_board_clean.png": {
+   "w": 788,
+   "h": 442,
+   "bytes": 83173,
+   "kind": "pale pit board for every value board and panel: ui_prize_card with the duct tape painted out and the inner panel cleaned under text (texture kept at the edges), 9-slice 70/62 px",
+   "note": "Stage 2-A v2 (bar.css)"
+  },
+  "turn_haymaker_1.png": {
+   "w": 700,
+   "h": 431,
+   "bytes": 67542,
+   "kind": "Haymaker END-WALL TURN frame 1/3. T1: reared up ~35-45 deg on the rear tyres, nose up to the RIGHT, starting to swing away",
+   "anchors": {
+    "pivot_rear_contact": [
+     351,
+     425
+    ],
+    "tyre_centres": {
+     "rear_near": [
+      341,
+      341
+     ],
+     "front_near": [
+      562,
+      189
+     ]
+    }
+   },
+   "px_per_m": 85.4,
+   "note": "all 3 frames on one 700x431 canvas aligned on the rear-tyre ground contact (the pivot). Play: right-facing body (pitch it up about the rear hub) -> T1 -> T2 -> T3 -> truck_body_L, about 0.1-0.13 s each, no cross-fade. Drawn at ~42% of truck_body px/m (tyre ~152 px across = 1.78 m): scale by 204.12/85.4 = 2.39 to match the body. Tyre centres measured by eye (+-10 px)"
+  },
+  "turn_haymaker_2.png": {
+   "w": 700,
+   "h": 431,
+   "bytes": 56856,
+   "kind": "Haymaker END-WALL TURN frame 2/3. T2: mid-pivot, seen rear-on (tailgate + underside), both rear tyres on the ground, front tyres up top; narrowest silhouette, no number",
+   "anchors": {
+    "pivot_rear_contact": [
+     351,
+     425
+    ],
+    "tyre_centres": {
+     "rear_left": [
+      250,
+      347
+     ],
+     "rear_right": [
+      455,
+      347
+     ],
+     "front_left": [
+      245,
+      116
+     ],
+     "front_right": [
+      460,
+      116
+     ]
+    }
+   },
+   "px_per_m": 85.4,
+   "note": "all 3 frames on one 700x431 canvas aligned on the rear-tyre ground contact (the pivot). Play: right-facing body (pitch it up about the rear hub) -> T1 -> T2 -> T3 -> truck_body_L, about 0.1-0.13 s each, no cross-fade. Drawn at ~42% of truck_body px/m (tyre ~152 px across = 1.78 m): scale by 204.12/85.4 = 2.39 to match the body. Tyre centres measured by eye (+-10 px)"
+  },
+  "turn_haymaker_3.png": {
+   "w": 700,
+   "h": 431,
+   "bytes": 67886,
+   "kind": "Haymaker END-WALL TURN frame 3/3. T3: reared up, nose up to the LEFT, swinging back towards the viewer, 7 reads correctly",
+   "anchors": {
+    "pivot_rear_contact": [
+     351,
+     425
+    ],
+    "tyre_centres": {
+     "rear_near": [
+      348,
+      341
+     ],
+     "front_near": [
+      127,
+      189
+     ]
+    }
+   },
+   "px_per_m": 85.4,
+   "note": "all 3 frames on one 700x431 canvas aligned on the rear-tyre ground contact (the pivot). Play: right-facing body (pitch it up about the rear hub) -> T1 -> T2 -> T3 -> truck_body_L, about 0.1-0.13 s each, no cross-fade. Drawn at ~42% of truck_body px/m (tyre ~152 px across = 1.78 m): scale by 204.12/85.4 = 2.39 to match the body. Tyre centres measured by eye (+-10 px)"
+  },
+  "turn_plowboy_1.png": {
+   "w": 712,
+   "h": 439,
+   "bytes": 70487,
+   "kind": "Plowboy END-WALL TURN frame 1/3 (v3, olive paint matched to the side body). T1: reared on the rear tyres, nose up to the RIGHT",
+   "anchors": {
+    "pivot_rear_contact": [
+     356,
+     433
+    ],
+    "tyre_centres": {
+     "rear_near": [
+      346,
+      349
+     ],
+     "front_near": [
+      566,
+      190
+     ]
+    }
+   },
+   "px_per_m": 85.4,
+   "note": "all 3 frames on one 712x439 canvas aligned on the rear-tyre ground contact (the pivot). Same play order and 2.39 scale as turn_haymaker. Tyre centres by eye (+-10 px)"
+  },
+  "turn_plowboy_2.png": {
+   "w": 712,
+   "h": 439,
+   "bytes": 58042,
+   "kind": "Plowboy END-WALL TURN frame 2/3 (v3, olive paint matched to the side body). T2: mid-pivot rear-on (rusty flatbed back edge + underside), no number",
+   "anchors": {
+    "pivot_rear_contact": [
+     356,
+     433
+    ],
+    "tyre_centres": {
+     "rear_left": [
+      256,
+      355
+     ],
+     "rear_right": [
+      463,
+      355
+     ],
+     "front_left": [
+      251,
+      120
+     ],
+     "front_right": [
+      466,
+      120
+     ]
+    }
+   },
+   "px_per_m": 85.4,
+   "note": "all 3 frames on one 712x439 canvas aligned on the rear-tyre ground contact (the pivot). Same play order and 2.39 scale as turn_haymaker. Tyre centres by eye (+-10 px)"
+  },
+  "turn_plowboy_3.png": {
+   "w": 712,
+   "h": 439,
+   "bytes": 70753,
+   "kind": "Plowboy END-WALL TURN frame 3/3 (v3, olive paint matched to the side body). T3: reared, nose up to the LEFT, 3 reads correctly",
+   "anchors": {
+    "pivot_rear_contact": [
+     356,
+     433
+    ],
+    "tyre_centres": {
+     "rear_near": [
+      353,
+      349
+     ],
+     "front_near": [
+      131,
+      190
+     ]
+    }
+   },
+   "px_per_m": 85.4,
+   "note": "all 3 frames on one 712x439 canvas aligned on the rear-tyre ground contact (the pivot). Same play order and 2.39 scale as turn_haymaker. Tyre centres by eye (+-10 px)"
+  },
+  "turn_wreckoning_1.png": {
+   "w": 710,
+   "h": 435,
+   "bytes": 73088,
+   "kind": "Wreckoning END-WALL TURN frame 1/3. T1: reared on the rear tyres, nose (ram plate) up to the RIGHT",
+   "anchors": {
+    "pivot_rear_contact": [
+     354,
+     429
+    ],
+    "tyre_centres": {
+     "rear_near": [
+      344,
+      345
+     ],
+     "front_near": [
+      565,
+      188
+     ]
+    }
+   },
+   "px_per_m": 85.4,
+   "note": "all 3 frames on one 710x435 canvas aligned on the rear-tyre ground contact (the pivot). Same play order and 2.39 scale as turn_haymaker. Tyre centres by eye (+-10 px)"
+  },
+  "turn_wreckoning_2.png": {
+   "w": 710,
+   "h": 435,
+   "bytes": 60055,
+   "kind": "Wreckoning END-WALL TURN frame 2/3. T2: mid-pivot rear-on (tailgate with orange stripe, roll cage, underside), no number",
+   "anchors": {
+    "pivot_rear_contact": [
+     354,
+     429
+    ],
+    "tyre_centres": {
+     "rear_left": [
+      255,
+      352
+     ],
+     "rear_right": [
+      460,
+      352
+     ],
+     "front_left": [
+      250,
+      118
+     ],
+     "front_right": [
+      462,
+      118
+     ]
+    }
+   },
+   "px_per_m": 85.4,
+   "note": "all 3 frames on one 710x435 canvas aligned on the rear-tyre ground contact (the pivot). Same play order and 2.39 scale as turn_haymaker. Tyre centres by eye (+-10 px)"
+  },
+  "turn_wreckoning_3.png": {
+   "w": 710,
+   "h": 435,
+   "bytes": 72866,
+   "kind": "Wreckoning END-WALL TURN frame 3/3. T3: reared, nose up to the LEFT, 13 reads correctly",
+   "anchors": {
+    "pivot_rear_contact": [
+     354,
+     429
+    ],
+    "tyre_centres": {
+     "rear_near": [
+      352,
+      345
+     ],
+     "front_near": [
+      130,
+      188
+     ]
+    }
+   },
+   "px_per_m": 85.4,
+   "note": "all 3 frames on one 710x435 canvas aligned on the rear-tyre ground contact (the pivot). Same play order and 2.39 scale as turn_haymaker. Tyre centres by eye (+-10 px)"
+  },
+  "course_endwall.webp": {
+   "w": 1200,
+   "h": 777,
+   "bytes": 170542,
+   "kind": "END WALL: dirt kicker ramp (left) against a stack of three shipping containers (right), side view",
+   "anchors": {
+    "ground_line_y": 776,
+    "face_x": 554,
+    "stack_top_y": 1,
+    "ramp_end_x": 548,
+    "top_profile_samples": [
+     [
+      0,
+      767
+     ],
+     [
+      13,
+      759
+     ],
+     [
+      26,
+      753
+     ],
+     [
+      39,
+      750
+     ],
+     [
+      52,
+      746
+     ],
+     [
+      65,
+      743
+     ],
+     [
+      78,
+      738
+     ],
+     [
+      91,
+      735
+     ],
+     [
+      104,
+      732
+     ],
+     [
+      117,
+      728
+     ],
+     [
+      130,
+      725
+     ],
+     [
+      143,
+      721
+     ],
+     [
+      156,
+      718
+     ],
+     [
+      169,
+      713
+     ],
+     [
+      182,
+      710
+     ],
+     [
+      195,
+      706
+     ],
+     [
+      208,
+      703
+     ],
+     [
+      221,
+      698
+     ],
+     [
+      234,
+      693
+     ],
+     [
+      247,
+      689
+     ],
+     [
+      260,
+      683
+     ],
+     [
+      273,
+      679
+     ],
+     [
+      286,
+      672
+     ],
+     [
+      299,
+      667
+     ],
+     [
+      312,
+      662
+     ],
+     [
+      325,
+      656
+     ],
+     [
+      338,
+      649
+     ],
+     [
+      351,
+      644
+     ],
+     [
+      364,
+      637
+     ],
+     [
+      377,
+      628
+     ],
+     [
+      390,
+      622
+     ],
+     [
+      403,
+      615
+     ],
+     [
+      416,
+      605
+     ],
+     [
+      429,
+      595
+     ],
+     [
+      442,
+      587
+     ],
+     [
+      455,
+      575
+     ],
+     [
+      468,
+      557
+     ],
+     [
+      481,
+      547
+     ],
+     [
+      494,
+      533
+     ],
+     [
+      507,
+      515
+     ],
+     [
+      520,
+      496
+     ],
+     [
+      533,
+      486
+     ],
+     [
+      546,
+      483
+     ],
+     [
+      548,
+      483
+     ]
+    ]
+   },
+   "note": "3 Dec 2026 (Dave: the old berm was pixelated and the mound behind it made no sense). art/raw/endwall_v1.png, cropped, 1200 px, WebP q75"
+  },
+  "course_land1.webp": {
+   "w": 1100,
+   "h": 270,
+   "bytes": 75874,
+   "kind": "LANDING RAMP after Ramp 1 (deck slopes DOWN to the right)",
+   "anchors": {
+    "ground_line_y": 269,
+    "deck_line_from": [
+     19,
+     0
+    ],
+    "deck_line_to": [
+     1075,
+     228
+    ]
+   },
+   "note": "3 Dec 2026 repaint at full size (old one was 281 px wide). art/raw/land1_v2.png, 1100 px, WebP q78"
+  },
+  "arena_bg.webp": {
+   "w": 1672,
+   "h": 941,
+   "bytes": 362052,
+   "kind": "backdrop plate (tiles horizontally)",
+   "anchors": {
+    "floor_y": 815
+   },
+   "note": "3 Dec 2026: WebP q82 for bundle room"
+  }
+ }
+}
