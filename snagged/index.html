@@ -7,17 +7,28 @@
 <link rel="icon" href="data:,">
 <script src="./demo-rgs.js"></script>
 <title>Snagged!</title>
+<link rel="preload" href="fonts/fredoka-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face { font-family: 'Fredoka'; src: url('fonts/fredoka-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
-  html, body { margin: 0; height: 100%; background: #224F59; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+  html, body { margin: 0; height: 100%; background: #224F59; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   body { position: fixed; inset: 0; }
   canvas { display: block; position: absolute; left: 0; top: 0; }
+  canvas:focus, *:focus, *:focus-visible { outline: none; }
+  /* loading screen: shown at once, before any game file arrives */
+  #boot { position: fixed; inset: 0; z-index: 5; background: #224F59; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vh;
+    font-family: 'Fredoka', sans-serif; font-weight: 700; transition: transform .28s ease-in; }
+  #boot.gone { transform: translateY(-100%); }
+  #boot .logo { font-size: min(15vw, 17vh, 140px); color: #F5C653; -webkit-text-stroke: .1em #1E2B31; paint-order: stroke fill; letter-spacing: .02em; line-height: 1; }
+  #boot .bar { width: min(64vw, 380px); height: 22px; border: 4px solid #1E2B31; border-radius: 14px; background: #163A42; overflow: hidden; box-sizing: content-box; }
+  #boot .bar i { display: block; height: 100%; width: 4%; background: #F5C653; border-right: 4px solid #1E2B31; transition: width .2s; }
+  #boot .tip { color: #E9D9B8; font-size: min(4.4vw, 20px); -webkit-text-stroke: .18em #1E2B31; paint-order: stroke fill; }
 </style>
 </head>
 <body>
+<div id="boot"><div class="logo">SNAGGED!</div><div class="bar"><i id="bootbar"></i></div><div class="tip">Baiting the hooks…</div></div>
 <canvas id="c"></canvas>
-<script src="rules.js"></script>
-<script src="rgs.js"></script>
-<script src="game.js"></script>
+<script src="rules.js?v=fr1"></script>
+<script src="rgs.js?v=fr1"></script>
+<script src="game.js?v=fr1"></script>
 </body>
 </html>

@@ -24,7 +24,7 @@ const SCENES = {
             water: ['#56989A','#4E8E8F','#468386','#3F787D','#386D74','#32636B','#2B5962'], far: '#467F87', near: '#356770' },
   trench: { name: 'THE TRENCH', sky: ['#4F4470','#6C5480','#94637E','#BF7774','#DE976C'],
             water: ['#477F83','#3F7479','#376A70','#305F67','#29555E','#224A54','#1C414B'], far: '#3A6F77', near: '#2A565E' },
-  night:  { name: 'NIGHT SHIFT', bonus: 1, lanterns: true, sky: ['#141A33','#1B2240','#232B4C','#2D3558','#3A3F63'],
+  night:  { name: 'NIGHT TIDE', bonus: 1, lanterns: true, sky: ['#141A33','#1B2240','#232B4C','#2D3558','#3A3F63'],
             water: ['#24485A','#203F51','#1C3748','#182F40','#152838','#122231','#0F1C2A'], far: '#2C4E5E', near: '#1F3A48', horizon: '#3B4A6A', sea: '#2E4560' },
   deep:   { name: 'DEEP WATER', bonus: 2, lanterns: true, sky: ['#0F2238','#132A44','#173250','#1C3B5C','#224468'],
             water: ['#1F5A78','#1B506E','#174664','#133C59','#10334F','#0D2A44','#0A223A'], far: '#2A6A86', near: '#1A4B64', horizon: '#2E5876', sea: '#25506E' },
@@ -36,7 +36,7 @@ const FISH_N = ['fish_salmon', 'fish_slate', 'fish_rust', 'fish_blue', 'fish_gre
 const JUNK_N = ['junk_bottle', 'junk_pan', 'junk_kettle', 'junk_tyre', 'junk_tin', 'junk_case', 'junk_pot', 'junk_trolley'];
 const TACKLE_N = { '-': 'none', h: 'hook', k: 'weighted', d: 'dynamite' };
 const MODES = { SHALLOWS: 1, REEF: 1, TRENCH: 1, SHALLOWS_BAIT: 3, REEF_BAIT: 3, TRENCH_BAIT: 3, NIGHT_SHIFT: 100, DEEP_WATER: 300, THING_BELOW: 1000 };
-const BUYS = [['NIGHT_SHIFT', 'NIGHT SHIFT', '5 drops'], ['DEEP_WATER', 'DEEP WATER', '7 drops, two Whoppers'], ['THING_BELOW', 'THE THING BELOW', '9 drops, one giant chest']];
+const BUYS = [['NIGHT_SHIFT', 'NIGHT TIDE', '5 drops'], ['DEEP_WATER', 'DEEP WATER', '7 drops, two Whoppers'], ['THING_BELOW', 'THE THING BELOW', '9 drops, one giant chest']];
 // ---------------------------------------------------------------- deterministic random
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const R = (a, b) => a + (b - a) * rnd();
@@ -75,17 +75,27 @@ const cv = document.getElementById('c'); let g = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1, L = null, bgCache = null, spot = SCENES.reef;
 function layout() {
   const portrait = H >= W;
-  const barH = Math.max(Math.round(H * (portrait ? 0.14 : 0.12)), Math.min(46, Math.round(H * 0.2))), stripH = Math.round(H * (portrait ? 0.22 : 0.13)), tackH = Math.round(H * (portrait ? 0.075 : 0.07));
+  // (fix round 6 Dec) taller tackle row so the tackle boxes read at desktop sizes (SN-04)
+  const barH = Math.max(Math.round(H * (portrait ? 0.14 : 0.12)), Math.min(46, Math.round(H * 0.2))), stripH = Math.round(H * (portrait ? 0.22 : 0.13)), tackH = Math.round(H * (portrait ? 0.075 : 0.1));
   const waterTop = stripH + tackH, waterH = H - barH - waterTop;
   const boardW = portrait ? W - 12 : Math.min(W * 0.62, waterH * 1.75);
-  const boardX = (W - boardW) / 2;
+  // landscape: the board sits a little left of centre so the right-hand column is wide enough for the keep-net (SN-08)
+  const boardX = portrait ? (W - boardW) / 2 : (W - boardW) * 0.42;
   const o = { portrait, barH, stripH, tackH, waterTop, waterH, boardX, boardW, laneW: boardW / 5, rowH: waterH / 6 };
   o.deckY = stripH * 0.80; o.surf = waterTop - tackH * 0.2;
   // scale geometry
+  const rc = W - boardX - boardW; // right-hand column
   if (portrait) { o.beamY = stripH * 0.22; o.dialR = stripH * 0.16; o.scx = boardX + (boardW / 5) * 4; o.armY = o.beamY; }
-  else { o.dialR = Math.min(H * 0.12, (W - boardX - boardW) * 0.28); o.scx = boardX + boardW + (W - boardX - boardW) * 0.42; o.armY = stripH * 0.05 + o.dialR * 0.12; }
-  o.chainH = o.dialR * (portrait ? 0.4 : 0.55); o.sdy = o.armY + o.chainH + o.dialR;
+  else { o.dialR = Math.min(H * 0.11, rc * 0.26); o.scx = boardX + boardW + rc * 0.47; o.armY = stripH * 0.05 + o.dialR * 0.12; }
+  o.chainH = o.dialR * (portrait ? 0.4 : 0.45); o.sdy = o.armY + o.chainH + o.dialR;
   o.crateS = o.dialR * (portrait ? 1.35 : 1.3); o.ccy = o.sdy + o.dialR + o.crateS * 0.12 + o.crateS * 0.39;
+  // the keep-net hangs from the scale: big in the empty right-hand column on desktop, crate-sized on a phone (SN-02)
+  if (portrait) { o.netW = o.crateS * 1.25; o.netTop = o.sdy + o.dialR + o.crateS * 0.12; o.netH = o.crateS * 0.95; }
+  else {
+    o.netW = Math.min(rc * 0.82, o.rowH * 3.2); o.netTop = o.sdy + o.dialR + o.dialR * 0.32;
+    o.netH = Math.max(o.rowH * 1.6, H - barH - o.rowH * 0.95 - o.netTop);
+  }
+  o.netX = o.scx;
   return o;
 }
 const X = u => L.boardX + L.laneW * u;
@@ -176,7 +186,7 @@ const RG = window.SnagRGS, ONLINE = !!(RG && RG.params.rgsHost);
 // offline demo books only for recordings or an explicit offline flag; a real launch without a server shows an error instead
 const OFFLINE_OK = CAPTURE || Q.get('offline') === '1';
 const LOCAL_RGS = ONLINE && /^(localhost|127\.0\.0\.1|192\.168\.|10\.)/.test(RG.params.rgsHost);
-const TEST = OFFLINE_OK || LOCAL_RGS; // test hooks never exist on a real Engine server
+const TEST = OFFLINE_OK || LOCAL_RGS; // test hooks never exist on the real game server
 let connErr = (!ONLINE && !OFFLINE_OK) ? 'Unable to connect to the game server. Please reload the game.' : null, autoLeft = 0, tackleGold = [1, 1, 1, 1, 1], tackleDone = [true, true, true, true, true];
 let currency = (RG && RG.params.currency) || 'USD', balanceMicro = 1000e6, betLevels = [0.1, 0.2, 0.4, 0.5, 1, 2, 4, 5, 10, 20, 50, 100].map(v => v * 1e6), betIx = 4;
 let curSpot = 'reef', bait = false, auto = false, social = !!(RG && RG.params.social), panel = null, bonusState = null;
@@ -190,7 +200,7 @@ const modeName = () => curSpot.toUpperCase() + (bait ? '_BAIT' : '');
 let tackle = [], tackleSpin = [0, 0, 0, 0, 0], tackleLand = [0, 0, 0, 0, 0];
 let gull = { pose: 'seagull', hop: 0, nextBlink: 2000, nextHop: 6000, squawkUntil: 0 };
 let rods = [0, 1, 2, 3, 4].map(i => ({ cast: 0, bend: 0, spin: 0, quiver: 0, ph: i * 1.7 }));
-let banner = null, shadows = [], playBtn = { press: 0 }, busy = false;
+let banner = null, shadows = [], playBtn = { press: 0 }, busy = false, playLock = 0;
 const TACKLE_ICONS = ['hook', 'weighted', 'golden', 'dynamite', 'none'];
 
 function mkItem(def, lane, row) {
@@ -260,7 +270,7 @@ function sfx(name, o = {}) {
   if (v) { let k = Math.floor(srnd() * v.length); if (v[k] === SND.last[name]) k = (k + 1) % v.length; n = v[k]; SND.last[name] = n; }
   const rate = (o.rate || 1) * (1 + (srnd() - 0.5) * 0.08), vol = o.vol === undefined ? 1 : o.vol;
   SND.log.push({ t: RT, n, rate, vol });
-  if (!SND.ctx || SND.muted) return;
+  if (!SND.ctx || SND.muted || skipping) return;
   const b = SND.buf[n]; if (!b || b instanceof Promise) return;
   const src = SND.ctx.createBufferSource(); src.buffer = b; src.playbackRate.value = rate;
   const gn = SND.ctx.createGain(); gn.gain.value = vol; src.connect(gn); gn.connect(SND.fx); src.start();
@@ -300,10 +310,13 @@ function burstDebris(it) {
   for (let i = 0; i < 4; i++) debris.push({ name: names[i % 3], u: it.u, v: it.v, vu: R(-1.6, 1.6), vv: R(-1.8, -0.4), rot: R(0, 6), vr: R(-8, 8), t0: GT, life: 900, s: R(0.16, 0.24) });
   addFx(['silt_1', 'silt_2', 'silt_3'], it.u, it.v, 0.9, 420);
 }
-function pop(textv, x, y, col = C.lantern, size = 1) {
-  const live = pops.filter(p => GT - p.t0 < 500).length;
-  const px = L.portrait ? L.scx - L.crateS * 1.45 : L.scx - L.crateS * 1.2, py = (L.portrait ? L.ccy - L.crateS * 0.2 : L.ccy) + live * L.rowH * 0.28;
-  pops.push({ text: textv, x: px, y: py, t0: GT, col, size });
+function pop(textv, x, y, col = C.lantern, size = 1, msg = false) {
+  // (fix round 6 Dec, SN-03) one tag at a time beside the net's mouth: a new catch replaces the last tag, so tags never pile up.
+  // Messages (not enough balance, connection) sit over the middle of the board instead.
+  if (msg) { pops = pops.filter(p => !p.msg); pops.push({ text: textv, x: L.boardX + L.boardW / 2, y: L.waterTop + L.waterH * 0.45, t0: GT, col, size, msg: true }); return; }
+  pops = pops.filter(p => p.msg);
+  const px = L.portrait ? L.netX - L.netW * 0.9 : L.netX, py = L.portrait ? L.netTop + L.netH * 0.3 : L.netTop + L.netH * 0.3;
+  pops.push({ text: textv, x: px, y: py, t0: GT, col, size: size * (L.portrait ? 1 : 1.35) });
 }
 
 // ---------------------------------------------------------------- beats
@@ -342,8 +355,12 @@ async function windUp(active) {
   const h0 = hooks.map(h => h.v);
   await tween(200, k => hooks.forEach((h, i) => { h.v = h0[i] - 0.18 * k; rodOf(h).cast = -0.28 * k; }), E.outQ);
 }
+const hookSize = () => L.rowH * 0.72; // (fix round 6 Dec, SN-01) bigger hook
 function depthOf(ev) {
   if (ev.type === 'dynamite') return 4.5;
+  // junk: the hook's bend sinks into the piece; fish: the bend stops at the fish's mouth level
+  if (ev.hit && ev.hit.kind === 'junk') return ev.hit.v - 0.04 - (hookSize() / L.rowH) * 0.16;
+  if (ev.hit && ev.hit.kind === 'fish') return ev.hit.v - 0.1 - (hookSize() / L.rowH) * 0.3;
   if (ev.hit) return ev.hit.row + 0.25;
   if (ev.chest) return 5.25;
   return 5.25;
@@ -370,21 +387,28 @@ function smashJunk(it) {
   tween(90, k => { it.sx = 1 + 0.25 * k; it.sy = 1 - 0.3 * k; }, E.outQ).then(() => { it.hidden = true; burstDebris(it); });
 }
 async function snag(h, it) {
-  it.state = 'snagged'; h.twangT = GT; sfx('snag'); sfx('twang', { vol: 0.6 });
+  // (fix round 6 Dec, SN-01) the point bites into the junk, the line goes tight and strains (the junk lifts with it),
+  // then the line pings back and a SNAGGED! tag hangs on that lane's line
+  it.state = 'snagged'; h.snagIt = it; sfx('snag');
   addFx(['silt_1', 'silt_2', 'silt_3'], it.u, it.v + 0.15, 0.7, 380);
-  const v = h.v; rodPulse(rodOf(h), 0.5, 330, 0.12);
+  for (let i = 0; i < 2; i++) debris.push({ name: /tyre|pan|pot|trolley|tin|kettle/.test(it.name) ? 'debris_metal_2' : 'debris_wood_2', u: h.u - 0.05, v: it.v - 0.1, vu: R(-0.9, 0.9), vv: R(-1, -0.4), rot: R(0, 6), vr: R(-8, 8), t0: GT, life: 600, s: 0.11 });
+  const v = h.v, iv = it.v, r0 = it.rot, r = rodOf(h);
+  await tween(300, (k, p) => { h.v = v - 0.2 * k; it.v = iv - 0.2 * k; it.rot = r0 + 0.12 * k; r.bend = 0.75 * k; r.quiver = 0.03 * k; h.strain = k; }, E.outQ);
+  h.twangT = GT; h.strain = 0; r.quiver = 0; sfx('twang', { vol: 0.75 }); h.snagT = GT;
+  rodPulse(r, 0.25, 300, 0.12);
   await all([
-    tween(250, (k, p) => { h.v = v - 0.16 * Math.sin(p * Math.PI) * (1 - p * 0.3); }, E.lin),
-    tween(330, (k, p) => { it.shake = Math.sin(p * Math.PI * 6) * 0.16 * (1 - p); }, E.lin),
+    tween(280, (k, p) => { h.v = lerp(v - 0.2, v, k); it.v = lerp(iv - 0.2, iv, k); it.rot = lerp(r0 + 0.12, r0, k); }, E.back),
+    tween(380, (k, p) => { it.shake = Math.sin(p * Math.PI * 6) * 0.14 * (1 - p); }, E.lin),
   ]);
 }
 async function bite(h, it) {
-  it.state = 'hooked'; h.item = it; sfx('bite', { vol: 0.8 }); sfx('twang', { vol: 0.35, rate: 1.25 });
-  const u0 = it.u, v0 = it.v, r0 = it.rot;
+  // (fix round 6 Dec, SN-01) the hook goes through the fish's lip: the fish swings head-up onto the bend, the line
+  // goes tight, and the fish wriggles on the hook until it is reeled up
+  it.state = 'hooked'; h.item = it; it.hook = h; it.attach = 0; sfx('bite', { vol: 0.8 }); sfx('twang', { vol: 0.35, rate: 1.25 });
   const r = rodOf(h);
-  await tween(200, k => { it.u = lerp(u0, h.u, k); it.v = lerp(v0, h.v + 0.32, k); it.rot = lerp(r0, it.flip ? 1.25 : -1.25, k); r.bend = 0.4 * k; }, E.back);
-  it.follow = true; it.flapRate = 16;
-  await tween(360, (k, p) => { it.shake = Math.sin(p * Math.PI * 6) * 0.32 * (1 - p * 0.5); r.bend = 0.36 + Math.sin(p * Math.PI * 6) * 0.12 * (1 - p * 0.5); }, E.lin);
+  await tween(220, k => { it.attach = k; r.bend = 0.45 * k; h.strain = k; }, E.back);
+  it.flapRate = 16; h.twangT = GT;
+  await tween(380, (k, p) => { it.shake = Math.sin(p * Math.PI * 6) * 0.3 * (1 - p * 0.5); r.bend = 0.4 + Math.sin(p * Math.PI * 6) * 0.12 * (1 - p * 0.5); }, E.lin);
   it.shake = 0;
 }
 async function openChest(h, ch) {
@@ -453,7 +477,7 @@ function flyToCrate(it, h, sticky = 1) {
     it.hidden = true; flyers.push(f);
     tween(350, k => { f.p = k; }, E.inOut).then(() => {
       flyers.splice(flyers.indexOf(f), 1);
-      crate.contents.push(it.name);
+      crate.contents.push({ n: it.name, t0: GT, flip: it.flip }); crate.bumpT = GT;
       landInCrate(it, sticky).then(res);
     });
   });
@@ -478,6 +502,22 @@ function weigh(newTotal) {
   });
   return weighQ;
 }
+async function bonusTotal(name, celebrate) {
+  // the bonus ends on one clear money total; the celebration (coins, gull, fanfare) only when it beat the price paid
+  if (celebrate) { gull.squawkUntil = RT + 900; sfx('win_b'); sfx('gull', { vol: 0.5 }); } else sfx('win_m', { vol: 0.8 });
+  banner = { head: name, title: celebrate ? 'WHAT A HAUL!' : 'TOTAL WIN', amount: 0, drop: 0, swing: 0 };
+  const target = win.value;
+  await all([
+    tween(450, k => { banner.drop = k; }, E.back),
+    tween(celebrate ? 1600 : 900, k => { banner.amount = target * k; }, E.outC),
+    tween(1400, (k, p) => { banner.swing = Math.sin(p * Math.PI * 4) * 0.1 * (1 - p); }, E.lin),
+  ]);
+  banner.amount = target;
+  if (celebrate) for (let i = 0; i < 8; i++) debris.push({ name: 'coin', screen: true, x: L.netX, y: L.netTop, vx: R(-260, 260), vy: R(-520, -300), rot: R(0, 6), vr: R(-9, 9), t0: GT, life: 1100, s: 0.32 });
+  await wait(2600); // held for a good look (a tap cuts it short)
+  await tween(280, k => { banner.drop = 1 - k; }, E.inQ);
+  banner = null;
+}
 async function bigWin(title) {
   // about 3 s, skippable, beside the scale, never over the bet bar. The catch stays in the crate as the tableau.
   gull.squawkUntil = RT + 900; sfx('win_b'); sfx('gull', { vol: 0.5 });
@@ -488,7 +528,7 @@ async function bigWin(title) {
     tween(1800, k => { banner.amount = target * k; }, E.outC), // amount in times the bet, shown as money
     tween(1600, (k, p) => { banner.swing = Math.sin(p * Math.PI * 4) * 0.12 * (1 - p); }, E.lin),
   ]);
-  for (let i = 0; i < 8; i++) debris.push({ name: 'coin', screen: true, x: L.scx, y: L.ccy - L.crateS * 0.3, vx: R(-260, 260), vy: R(-520, -300), rot: R(0, 6), vr: R(-9, 9), t0: GT, life: 1100, s: 0.32 });
+  for (let i = 0; i < 8; i++) debris.push({ name: 'coin', screen: true, x: L.netX, y: L.netTop, vx: R(-260, 260), vy: R(-520, -300), rot: R(0, 6), vr: R(-9, 9), t0: GT, life: 1100, s: 0.32 });
   await wait(900);
   await tween(300, k => { banner.drop = 1 - k; }, E.inQ);
   banner = null;
@@ -510,7 +550,9 @@ async function playDrop(rd, opts = {}) {
     if (ev.type === 'dynamite') { await dynamite(h, ev); floats.push(...ev.stunned); return; }
     if (ev.hit && ev.hit.kind === 'junk') { await snag(h, ev.hit); return; }
     if (ev.hit && ev.hit.kind === 'fish') { await bite(h, ev.hit); if (ev.type === 'golden') await golden(ev.hit, ev.gold); catches.push([h, ev.hit]); return; }
-    if (ev.chest) { const ch = giantChest() || chests[ev.lane]; if (!ch.open) { openedCh.push(ch); await openChest(h, ch); } else rodPulse(rodOf(h), 0.2, 200); return; }
+    // (fix round 6 Dec) claim the chest at once: two hooks reaching the giant chest in the same frame used to apply its
+    // multiplier twice on screen (the money was right; the shown total was too high)
+    if (ev.chest) { const ch = giantChest() || chests[ev.lane]; if (!ch.claimed) { ch.claimed = true; openedCh.push(ch); await openChest(h, ch); } else rodPulse(rodOf(h), 0.2, 200); return; }
   }));
   // the Whopper pays only if both of its lanes reached it (decided by the rules, shown here)
   for (const w of res.whoppers) {
@@ -537,8 +579,9 @@ async function playDrop(rd, opts = {}) {
 const giantChest = () => chests.length === 1 && chests[0].giant ? chests[0] : null;
 
 // ---------------------------------------------------------------- a whole book: base round, then the bonus if it triggered
-async function playBook(events, payout) {
-  busy = true; skipping = false; win.value = 0; win.shown = 0; crate.lures = 0;
+async function playBook(events, payout, cost = 1) {
+  busy = true; skipping = false; banner = null; win.value = 0; win.shown = 0; crate.lures = 0; crate.mult = 1;
+  await emptyNet();
   for (const e of events) {
     if (e.type === 'round') {
       const rd = roundFrom({ board: decBoard(e.board), tackle: e.tackle.split(','), chests: e.chests.split(',') }, e.spot);
@@ -550,8 +593,14 @@ async function playBook(events, payout) {
     if (e.type === 'bonus') await playBonus(e);
   }
   if (payout !== undefined && Math.round(win.value * 100) !== payout) console.warn('Snagged! win shown', win.value, 'book', payout / 100);
-  if (win.value > 0 && win.value < 20) sfx(win.value < 2 ? 'win_s' : 'win_m', { vol: 0.8 });
-  if (win.value >= 20) await bigWin(bonusState ? 'WHAT A HAUL!' : (crate.contents.includes('whopper') ? 'WHOPPER!' : 'BIG CATCH!'));
+  // (fix round 6 Dec) a skip lands here: the ending always plays at normal speed.
+  // SHARED-07: the big-win show only when the win is more than the price paid (and at least 20x the bet);
+  // SHARED-08: a bonus always ends on its money total.
+  skipping = false; win.shown = win.value;
+  const celebrate = win.value >= 20 && win.value > cost;
+  if (bonusState) await bonusTotal(SCENES[bonusState.scene].name, celebrate);
+  else if (celebrate) await bigWin(crate.contents.some(c => c.n === 'whopper') ? 'WHOPPER!' : 'BIG CATCH!');
+  else if (win.value > 0) sfx(win.value < 2 ? 'win_s' : 'win_m', { vol: 0.8 });
   if (bonusState) { bonusState = null; spot = SCENES[curSpot]; buildBg(); chests = makeChests([null, null, null, null, null]); music('music_harbour'); }
   busy = false;
 }
@@ -564,13 +613,14 @@ async function playBonus(e) {
   const scene = ['night', 'deep', 'thing'][e.tier - 1];
   bonusState = { tier: e.tier, sticky: 1, drop: 0, drops: e.drops.length, scene };
   // the scene changes behind a swinging banner (under 2 s, skippable; no fade to black)
+  // (fix round 6 Dec, SN-06) the sign hangs over the middle of the board and is gone again in under 2 s
   banner = { title: SCENES[scene].name, amount: null, sub: e.drops.length + ' DROPS', drop: 0, swing: 0 };
-  await tween(450, k => { banner.drop = k; }, E.back);
+  await tween(350, k => { banner.drop = k; }, E.back);
   spot = SCENES[scene]; buildBg(); crate.lures = 0; music('music_' + scene); sfx('gull', { vol: 0.5, rate: 0.9 });
   const board = decBoard(e.start);
-  await restock(roundFrom({ board, tackle: e.drops[0].tackle.split(','), chests: e.drops[0].chests.split(',') }, scene), false, true);
-  await tween(380, (k, p) => { banner.swing = Math.sin(p * Math.PI * 3) * 0.1 * (1 - p); }, E.lin);
-  await tween(280, k => { banner.drop = 1 - k; }, E.inQ); banner = null;
+  await all([restock(roundFrom({ board, tackle: e.drops[0].tackle.split(','), chests: e.drops[0].chests.split(',') }, scene), false, true),
+    tween(700, (k, p) => { banner.swing = Math.sin(p * Math.PI * 3) * 0.08 * (1 - p); }, E.lin)]);
+  await tween(240, k => { banner.drop = 1 - k; }, E.inQ); banner = null;
   for (let i = 0; i < e.drops.length; i++) {
     const d = e.drops[i]; bonusState.drop = i + 1;
     const rd = roundFrom({ board, tackle: d.tackle.split(','), chests: d.chests.split(',') }, scene);
@@ -611,7 +661,7 @@ async function chestCoin(ch, sticky) {
   ch.coinUp = 0; flyers.push(f);
   await tween(420, k => { f.p = k; }, E.inOut);
   flyers.splice(flyers.indexOf(f), 1);
-  crate.coin = GT; sfx('chip');
+  crate.coin = GT; crate.bumpT = GT; sfx('chip');
   tween(260, (k, p) => { crate.squash = Math.sin(p * Math.PI); }, E.lin);
   if (sticky) { bonusState.sticky += m - 1; crate.mult = bonusState.sticky; pop('x' + bonusState.sticky, 0, 0, C.cream, 1.3); return; }
   crate.mult *= m; pop('x' + m, 0, 0, C.cream, 1.3);
@@ -620,17 +670,19 @@ async function chestCoin(ch, sticky) {
 async function restock(rd, first, keepCrate) {
   // leftovers leave: fish swim off to the nearer side, junk sinks behind the seabed; chests close; new stock drops in
   if (first) { crate.contents = []; crate.mult = 1; stock(rd.board); chests = makeChests(rd.chests); return; }
+  // (the net is emptied at the start of every round by emptyNet; a spot change between rounds leaves the last catch on show)
   const left = items.filter(i => !i.hidden && i.state !== 'gone'); leaving = left;
   const leave = left.map((it, i) => {
     if (it.kind === 'fish' || it.kind === 'whopper') {
-      const dir = it.u < 2.5 ? -1 : 1; it.flip = dir < 0; it.flapRate = 14; const u0 = it.u;
-      return wait(i * 25).then(() => tween(520, k => { it.u = u0 + dir * 4 * k; }, E.inQ));
+      // landscape: every fish swims off to the left, behind the sign, so none swims past the keep-net and looks caught
+      const dir = L.portrait ? (it.u < 2.5 ? -1 : 1) : -1; it.flip = dir < 0; it.flapRate = 14; const u0 = it.u, u1 = L.portrait ? u0 + dir * 4 : -L.boardX / L.laneW - 1.2;
+      return wait(i * 25).then(() => tween(L.portrait ? 520 : 560, k => { it.u = lerp(u0, u1, k); }, E.inQ));
     }
     const v0 = it.v; return wait(i * 25).then(() => tween(480, k => { it.v = v0 + 6 * k; it.rot += 0.01; }, E.inQ));
   });
   const closeLids = chests.filter(c => c.lid > 0).map(c => tween(250, k => { c.lid = 1 - k; }, E.outQ).then(() => { c.open = false; }));
   await wait(200);
-  if (!keepCrate) { crate.contents = []; crate.mult = 1; tween(300, k => { needle.a = lerp(needle.a, needleFor(0), k); }, E.outQ); }
+  if (!keepCrate && busy) { crate.mult = 1; tween(300, k => { needle.a = lerp(needle.a, needleFor(0), k); }, E.outQ); }
   else { crate.mult = 1; }
   stock(rd.board);
   const vs = vSurf(); [0, 140, 300].forEach(d => wait(d).then(() => sfx('plop', { vol: 0.25, rate: 1.2 })));
@@ -660,10 +712,22 @@ function itemSprite(it) {
   const f = Math.floor((RT / 1000) * it.flapRate + it.phase * 3) % 4;
   return it.name + ['', '_up', '', '_dn'][f];
 }
-function drawItem(it) {
+function drawItem(it, onHook) {
   if (it.hidden) return;
+  if (it.hook && !onHook && it.hook.show && (it.state === 'hooked' || it.state === 'hauled')) return; // drawn with its hook
   const t = RT / 1000;
   let x = X(it.u), y = Y(it.v), rot = it.rot + (it.shake || 0);
+  if (onHook) {
+    // hang head-up from the hook's bend; blend from where it swam (attach 0) to on the hook (attach 1); pivot at the mouth
+    const i = img[it.name], a = it.attach === undefined ? 1 : it.attach;
+    const sc = Math.min(L.laneW * 0.92 / i.width, L.rowH * 0.66 / i.height), hl = i.width * sc * 0.44;
+    const wr = it.state === 'hooked' ? Math.sin(RT / 70 + it.phase) * 0.14 : Math.sin(RT / 50) * 0.08;
+    const ra = (it.flip ? 1.3 : -1.3) + wr + (it.shake || 0);
+    const d = it.flip ? [-Math.cos(ra), -Math.sin(ra)] : [Math.cos(ra), Math.sin(ra)], seat = hookSeat(it.hook);
+    const fx0 = X(it.u), fy0 = Y(it.v) - L.rowH * 0.10;
+    x = lerp(fx0, seat.x - d[0] * hl, a); y = lerp(fy0, seat.y - d[1] * hl, a) + L.rowH * 0.10; rot = lerp(it.rot, ra, a);
+    it.u = (x - L.boardX) / L.laneW; it.v = (y - L.waterTop) / L.rowH; // keep the model in step (the fly to the net starts here)
+  }
   if (it.state === 'idle') {
     if (it.kind === 'fish' || it.kind === 'whopper') { y += Math.sin(t * 1.9 * it.rate + it.phase) * L.rowH * 0.035; x += Math.sin(t * 0.7 * it.rate + it.phase) * L.laneW * 0.035; }
     else rot += Math.sin(t * 0.9 * it.rate + it.phase) * 0.03;
@@ -689,25 +753,36 @@ function price(x, y, v, big, half) {
   const t = fmtTag(v), fs = h * 0.52 * Math.min(1, 6 / Math.max(4, t.length));
   text(t, x, y + h * 0.02, fs, half ? '#A84A22' : C.ink, 'center', false);
 }
+// hook picture: eye top right, shank down the right, bend at the bottom, point up the left.
+// part 0 = whole hook, 1 = without its point (the point is buried in junk), 2 = the point only (drawn over a hooked fish's lip)
+function hookSpr(n, x, y, hs, rot, part = 0) {
+  const i = img[n]; if (!i) return; const dw = i.width * hs / i.height;
+  g.save(); g.translate(x, y); if (rot) g.rotate(rot);
+  if (part) { g.beginPath(); if (part === 1) g.rect(-dw * 2, -hs, dw * 4, hs * 2); g.rect(-dw * 0.62, hs * 0.04, dw * 0.5, hs * 0.4); g.clip(part === 1 ? 'evenodd' : 'nonzero'); }
+  g.drawImage(i, -dw / 2, -hs / 2, dw, hs); g.restore();
+}
+// where a hooked fish's mouth sits: inside the hook's bend
+function hookSeat(h) { const hs = hookSize(), dw = hs * 0.4; return { x: X(h.u + h.sway) - dw * 0.16, y: Y(h.v) + hs * 0.27 }; }
 function drawHook(h) {
   const tipP = rodGeom(h.lane).tip, x0 = tipP.x, y0 = tipP.y;
   const hx = X(h.u + h.sway), hy = Y(h.v);
-  const hookH = L.rowH * 0.42;
-  const tw = h.twangT >= 0 ? Math.max(0, 1 - (GT - h.twangT) / 300) : 0;
-  const wob = Math.sin((GT - h.twangT) / 18) * tw * L.laneW * 0.12;
-  g.strokeStyle = '#E9E2CF'; g.lineWidth = Math.max(1.5, L.rowH * 0.018); g.lineCap = 'round';
-  const eyeY = hy - hookH * 0.45;
+  const hookH = hookSize(), dw = hookH * 0.4;
+  const tw = h.twangT >= 0 ? Math.max(0, 1 - (GT - h.twangT) / 380) : 0;
+  const wob = Math.sin((GT - h.twangT) / 16) * tw * L.laneW * 0.14 + (h.strain ? Math.sin(GT / 9) * h.strain * L.laneW * 0.012 : 0);
+  const tight = h.strain || (h.item && h.item.hook === h);
+  g.strokeStyle = '#E9E2CF'; g.lineWidth = Math.max(1.5, L.rowH * (tight ? 0.024 : 0.018)); g.lineCap = 'round';
+  const eyeX = hx + dw * 0.18, eyeY = hy - hookH * 0.4;
   if (h.snapped) {
     // the top half of the line whips back up; the bottom half drops with the hook
     const cutY = lerp(eyeY, y0, 0.5);
     g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(x0 + wob, lerp(y0, cutY, 0.5), x0 + wob * 0.6, lerp(cutY, y0, h.cut * 0.8)); g.stroke();
     const dropY = h.cut * L.rowH * 1.2;
-    g.beginPath(); g.moveTo(hx - wob * 0.4, lerp(cutY, eyeY, h.cut * 0.5) + dropY); g.quadraticCurveTo(hx + wob, eyeY + dropY - L.rowH * 0.3, hx, eyeY + dropY); g.stroke();
-    spr('hook', hx, hy + dropY, hookH, hookH, 0.4 * h.cut);
+    g.beginPath(); g.moveTo(hx - wob * 0.4, lerp(cutY, eyeY, h.cut * 0.5) + dropY); g.quadraticCurveTo(hx + wob, eyeY + dropY - L.rowH * 0.3, eyeX, eyeY + dropY); g.stroke();
+    hookSpr('hook', hx, hy + dropY, hookH, 0.4 * h.cut);
     return;
   }
   if (!h.show) return;
-  g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(lerp(x0, hx, 0.5) + wob, lerp(y0, eyeY, 0.5), hx, eyeY); g.stroke();
+  g.beginPath(); g.moveTo(x0, y0); g.quadraticCurveTo(lerp(x0, eyeX, 0.5) + wob, lerp(y0, eyeY, 0.5), eyeX, eyeY); g.stroke();
   if (h.type === 'dynamite') {
     const k = L.rowH * 0.5;
     [-0.17, 0, 0.17].forEach(o => spr('dyn_stick', hx + o * k, hy, k * 0.24, k * 0.75, o * 0.6));
@@ -715,10 +790,23 @@ function drawHook(h) {
     spr(fl, hx + k * 0.1, hy - k * 0.42, k * 0.2 * fs, k * 0.34 * fs);
     return;
   }
-  if (h.type === 'weighted') spr('sinker', hx, eyeY - hookH * 0.05, hookH * 0.5, hookH * 0.5);
-  spr(h.type === 'golden' ? 'hook_gold' : 'hook', hx, hy, hookH, hookH, h.sway * 2);
-  if (h.item && h.item.follow && h.item.state === 'hooked') { h.item.u = h.u + h.sway; h.item.v = h.v + 0.32; }
-  if (h.item && h.item.state === 'hauled') { if (h.item.kind !== 'whopper') h.item.u = h.u; h.item.v = h.v + (h.item.kind === 'whopper' ? 0.25 : 0.32); }
+  const n = h.type === 'golden' ? 'hook_gold' : 'hook', rot = h.sway * 2;
+  if (h.type === 'weighted') spr('sinker', eyeX, eyeY - hookH * 0.02, hookH * 0.42, hookH * 0.42);
+  const fish = h.item && h.item.hook === h && h.item.kind === 'fish' && (h.item.state === 'hooked' || h.item.state === 'hauled') && !h.item.hidden ? h.item : null;
+  hookSpr(n, hx, hy, hookH, rot, h.snagIt && !fish ? 1 : 0);
+  if (fish) { drawItem(fish, true); hookSpr(n, hx, hy, hookH, rot, 2); }
+  if (h.item && h.item.kind === 'whopper' && h.item.state === 'hauled') { h.item.v = h.v + 0.25; }
+  if (h.snagT) drawSnagTag(h);
+}
+function drawSnagTag(h) {
+  // a small painted plank on the line: pops in on the ping and stays while the line is down
+  const p = clamp((GT - h.snagT) / 260, 0, 1), sc = E.back(p);
+  if (sc <= 0.01) return;
+  const it = h.snagIt, w = L.laneW * 0.92 * sc, hh = Math.max(18, L.rowH * 0.4) * sc;
+  // above the junk (the hook's own path, always clear); in the top row there is no room, so it hangs just below instead
+  const iv = it ? it.v : h.v, x = X(h.u), y = Y(iv) - L.rowH * 0.66 < L.waterTop + hh * 0.6 ? Y(iv) + L.rowH * 0.58 : Y(iv) - L.rowH * 0.66;
+  g.drawImage(img.plank, x - w / 2, y - hh / 2, w, hh);
+  fitText('SNAGGED!', x, y + hh * 0.03, hh * 0.6, w * 0.84, C.lantern);
 }
 function drawChest(ch) {
   if (ch.giant) return drawGiant(ch);
@@ -765,7 +853,7 @@ function drawFx() {
 }
 function drawFlyers() {
   flyers.forEach(f => {
-    const sx = X(f.u), sy = Y(f.v), ex = L.scx, ey = L.ccy - L.crateS * 0.35;
+    const sx = X(f.u), sy = Y(f.v), ex = L.netX, ey = L.netTop - L.netW * 0.04;
     const cx = lerp(sx, ex, 0.5), cy = Math.min(sy, ey) - L.rowH * 1.4;
     const p = f.p, x = (1 - p) * (1 - p) * sx + 2 * (1 - p) * p * cx + p * p * ex, y = (1 - p) * (1 - p) * sy + 2 * (1 - p) * p * cy + p * p * ey;
     if (f.coin) { const s = L.rowH * 0.42; spr('coin', x, y, s, s, p * 6); text('x' + f.mult, x, y, s * 0.42, C.ink, 'center', false); return; }
@@ -776,22 +864,28 @@ function drawFlyers() {
   });
 }
 function drawTackle() {
-  const y = L.stripH + L.tackH * 0.5, s = Math.min(L.laneW * 0.78, L.tackH * 0.98);
+  // (fix round 6 Dec, SN-04) bigger boxes with a light card behind the icon, and the golden multiplier on a large coin
+  const y = L.stripH + L.tackH * 0.5, s = Math.min(L.laneW * 0.8, L.tackH * 0.98);
   for (let i = 0; i < 5; i++) {
-    const x = X(i + 0.5), land = tackleLand[i];
-    spr('window', x, y + land * s * 0.04, s, s * (1 - land * 0.06));
+    const x = X(i + 0.5), land = tackleLand[i], yy = y + land * s * 0.04;
+    spr('window', x, yy, s, s * (1 - land * 0.06));
+    g.fillStyle = '#F3E4C2'; g.fillRect(x - s * 0.37, yy - s * 0.37, s * 0.74, s * 0.74);
     const off = tackleSpin[i], idx = Math.floor(off), frac = off - idx;
-    g.save(); g.beginPath(); g.rect(x - s * 0.36, y - s * 0.36, s * 0.72, s * 0.72); g.clip();
-    for (let j = 0; j < 2; j++) drawTackleIcon(TACKLE_ICONS[(idx + j) % 5], x, y + (j - frac) * s * 0.8, s, tackleDone[i] && j === 0 ? tackleGold[i] : 0);
+    g.save(); g.beginPath(); g.rect(x - s * 0.37, yy - s * 0.37, s * 0.74, s * 0.74); g.clip();
+    for (let j = 0; j < 2; j++) drawTackleIcon(TACKLE_ICONS[(idx + j) % 5], x, yy + (j - frac) * s * 0.8, s);
     g.restore();
+    if (tackleDone[i] && tackle[i] === 'golden') {
+      const cs = s * 0.5 * (1 + 0.25 * land), cx = x + s * 0.3, cy = yy + s * 0.26;
+      spr('coin', cx, cy, cs, cs); fitText(tackleGold[i] > 1 ? 'x' + tackleGold[i] : 'x?', cx, cy + cs * 0.02, cs * 0.46, cs * 0.86, C.cream);
+    }
   }
 }
-function drawTackleIcon(t, x, y, s, gold = 0) {
-  const k = s * 0.62;
+function drawTackleIcon(t, x, y, s) {
+  const k = s * 0.74;
   if (t === 'hook') spr('hook', x, y, k, k);
-  if (t === 'golden') { spr('hook_gold', x, y, k, k); text(gold > 1 ? 'x' + gold : 'x?', x + s * 0.2, y + s * 0.22, s * 0.2, C.lantern); }
-  if (t === 'weighted') { spr('hook', x + k * 0.12, y + k * 0.12, k * 0.75, k * 0.75); spr('sinker', x - k * 0.08, y - k * 0.2, k * 0.42, k * 0.42); }
-  if (t === 'dynamite') { [-0.17, 0, 0.17].forEach(o => spr('dyn_stick', x + o * k, y + k * 0.08, k * 0.24, k * 0.75, o * 0.6)); spr('flame', x + k * 0.1, y - k * 0.36, k * 0.18, k * 0.3); }
+  if (t === 'golden') spr('hook_gold', x - s * 0.06, y, k, k);
+  if (t === 'weighted') { spr('hook', x + k * 0.12, y + k * 0.1, k * 0.8, k * 0.8); spr('sinker', x - k * 0.12, y - k * 0.16, k * 0.46, k * 0.46); }
+  if (t === 'dynamite') { [-0.17, 0, 0.17].forEach(o => spr('dyn_stick', x + o * k, y + k * 0.08, k * 0.26, k * 0.8, o * 0.6)); spr('flame', x + k * 0.1, y - k * 0.38, k * 0.2, k * 0.32); }
 }
 function drawScale() {
   const cx = L.scx, R0 = L.dialR, armY = L.armY, dy = L.sdy;
@@ -815,28 +909,99 @@ function drawScale() {
   const nI = img.needle, nh = R0 * 0.95, nw = nh * nI.width / nI.height * 0.32;
   g.drawImage(nI, -nw / 2, -nh * 0.92, nw, nh); g.restore();
   spr('chest_lock', cx, dy, R0 * 0.26, R0 * 0.26);
-  const cs = L.crateS, cy = L.ccy, sq = crate.squash;
-  spr('chain', cx - cs * 0.3, dy + R0 + cs * 0.12, cs * 0.28, cs * 0.28, 0.35);
-  spr('chain', cx + cs * 0.3, dy + R0 + cs * 0.12, cs * 0.28, cs * 0.28, -0.35);
-  crate.contents.slice(-5).forEach((n, i) => {
-    const big = n === 'whopper';
-    spr(n, cx + (i % 3 - 1) * cs * 0.25, cy - cs * 0.38 - (i > 2 ? cs * 0.08 : 0) + sq * cs * 0.05, cs * (big ? 1.1 : 0.62), cs * (big ? 0.6 : 0.36), (i % 2 ? 0.4 : -0.35), i % 2 === 1);
-  });
-  spr('crate', cx, cy + sq * cs * 0.05, cs * (1 + sq * 0.08), cs * 0.78 * (1 - sq * 0.12));
-  for (let i = 0; i < (crate.lures || 0); i++) { const wig = (crate.lureWiggle || 0) * 0.5 + Math.sin(RT / 160 + i) * 0.25; spr('lure', cx - cs * 0.45 + i * cs * 0.22, cy + cs * 0.42, cs * 0.3, cs * 0.18, 1.3 + wig); }
-  if (crate.mult > 1) { const p = clamp((GT - crate.coin) / 300, 0, 1), s = cs * 0.5 * E.back(p); spr('coin', cx, cy + cs * 0.05, s, s); text('x' + crate.mult, cx, cy + cs * 0.05, s * 0.42, C.ink, 'center', false); }
+  drawNet(dy + R0);
   g.restore();
 }
+// ---- the keep-net (fix round 6 Dec, SN-02): hangs from the scale, the catch is drawn INSIDE it behind a see-through mesh,
+// one running total on a tag under it, the multiplier on a coin hung from its rim; it is tipped out at the start of each round
+function netSlots(n, w, h) {
+  // fish size shrinks as the net fills so every fish of the round stays visible
+  let fw = Math.min(w * (n <= 3 ? 0.46 : n <= 6 ? 0.4 : 0.34), L.rowH * 1.25), cols, rows;
+  for (let k = 0; k < 12; k++) { cols = Math.max(2, Math.floor((w * 0.72) / (fw * 0.78))); rows = Math.ceil(n / cols); if (rows * fw * 0.36 <= h * 0.8) break; fw *= 0.88; }
+  return { fw, cols };
+}
+function netFishPos(i, n, ns, cx, bot, w) {
+  const r = Math.floor(i / ns.cols), c = i % ns.cols, inRow = Math.min(ns.cols, n - r * ns.cols);
+  const span = Math.min(w * (0.34 + 0.12 * r), w * 0.62), step = inRow > 1 ? span / (inRow - 1) : 0;
+  const hsh = Math.sin(i * 12.9898) * 43758.5453, j = hsh - Math.floor(hsh);
+  return { x: cx - span / 2 + c * step + (r % 2 ? step * 0.25 : 0) * (inRow > 1 ? 1 : 0) + (inRow === 1 ? span / 2 : 0), y: bot - ns.fw * 0.3 - r * ns.fw * 0.34, rot: (j - 0.5) * 0.7 };
+}
+function drawNet(hookY) {
+  const cx = L.netX, top = L.netTop, w = L.netW, h = L.netH, sq = crate.squash || 0;
+  const ep = crate.emptyT ? clamp((GT - crate.emptyT) / 420, 0, 1) : 1, lift = Math.sin(ep * Math.PI) * h * 0.08 * (crate.emptyT && ep < 1 ? 1 : 0);
+  const t0 = top - lift, rimH = w * 0.2, bot = t0 + h * (1 + sq * 0.03), bl = 1 + sq * 0.05;
+  const ink = C.ink, wood = '#B9773F', rt = Math.max(4, w * 0.035);
+  // ropes from the scale's hook to the rim
+  g.strokeStyle = ink; g.lineWidth = Math.max(2, w * 0.016); g.beginPath();
+  [-0.42, 0, 0.42].forEach(o => { g.moveTo(cx, hookY); g.lineTo(cx + o * w, t0 + (o ? 0 : -rimH * 0.5)); }); g.stroke();
+  const rim = (a0, a1) => { g.beginPath(); g.ellipse(cx, t0, w / 2, rimH / 2, 0, a0, a1); g.lineWidth = rt + 4; g.strokeStyle = ink; g.stroke(); g.lineWidth = rt; g.strokeStyle = wood; g.stroke(); };
+  const bag = () => { g.beginPath(); g.moveTo(cx - w / 2, t0); g.bezierCurveTo(cx - w * 0.53 * bl, t0 + h * 0.5, cx - w * 0.44 * bl, bot, cx, bot); g.bezierCurveTo(cx + w * 0.44 * bl, bot, cx + w * 0.53 * bl, t0 + h * 0.5, cx + w / 2, t0); g.ellipse(cx, t0, w / 2, rimH / 2, 0, 0, Math.PI, true); g.closePath(); };
+  const mesh = (alpha, off) => {
+    g.save(); bag(); g.clip(); g.globalAlpha = alpha; g.strokeStyle = '#E9E2CF'; g.lineWidth = Math.max(1.2, w * 0.007); g.beginPath();
+    const sp = Math.max(9, w * 0.085), sway = Math.sin(RT / 1400) * sp * 0.15 + off;
+    for (let x = cx - w - h; x < cx + w + h; x += sp) { g.moveTo(x + sway, t0 - rimH); g.lineTo(x + sway + (h + rimH) * 0.62, bot + 2); g.moveTo(x - sway, t0 - rimH); g.lineTo(x - sway - (h + rimH) * 0.62, bot + 2); }
+    g.stroke(); g.restore();
+  };
+  rim(Math.PI, Math.PI * 2);                                   // back of the rim
+  g.save(); bag(); g.fillStyle = '#0C2228'; g.globalAlpha = 0.3; g.fill(); g.restore();
+  mesh(0.22, w * 0.04);                                         // back mesh
+  // the catch, settled in the bottom of the bag (each fish drops in from the rim when it lands)
+  const n = crate.contents.length, ns = netSlots(n, w, h);
+  g.save(); bag(); g.clip(); // the catch stays inside the bag
+  crate.contents.forEach((c, i) => {
+    const P = netFishPos(i, n, ns, cx, bot - h * 0.03, w), p = clamp((GT - c.t0) / 300, 0, 1);
+    const y = lerp(t0 + rimH * 0.2, P.y, E.backS(p)), big = c.n === 'whopper', fw = ns.fw * (big ? 1.7 : 1);
+    const f = Math.floor((RT / 1000) * 3 + i * 1.7) % 4, nm = c.n + ['', '_up', '', '_dn'][f];
+    spr(img[nm] ? nm : c.n, P.x, y, fw, fw * (big ? 0.55 : 0.62), P.rot + Math.sin(RT / 500 + i) * 0.05, c.flip);
+  });
+  g.restore();
+  if (crate.emptying && ep < 1) crate.emptying.forEach((c, i) => {
+    // tipped out over the rim to the right, off the screen
+    const P = netFishPos(i, crate.emptying.length, netSlots(crate.emptying.length, w, h), cx, bot - h * 0.03, w), q = E.inQ(clamp(ep * 1.15 - i * 0.01, 0, 1));
+    spr(c.n, lerp(P.x, cx + W * 0.4, q), lerp(P.y, t0 - h * 0.25, Math.sin(q * Math.PI * 0.6)) + q * q * h * 0.6, ns.fw, ns.fw * 0.62, P.rot + q * 6, c.flip);
+  });
+  mesh(0.6, 0);                                                 // front mesh over the catch
+  g.save(); g.beginPath(); g.moveTo(cx - w / 2, t0); g.bezierCurveTo(cx - w * 0.53 * bl, t0 + h * 0.5, cx - w * 0.44 * bl, bot, cx, bot); g.bezierCurveTo(cx + w * 0.44 * bl, bot, cx + w * 0.53 * bl, t0 + h * 0.5, cx + w / 2, t0);
+  g.strokeStyle = ink; g.lineWidth = Math.max(2.5, w * 0.014); g.stroke(); g.restore();
+  rim(0, Math.PI);                                              // front of the rim
+  // lures caught in the trigger round hang on the front of the rim (3 or more start the bonus)
+  for (let i = 0; i < (crate.lures || 0); i++) { const wig = (crate.lureWiggle || 0) * 0.5 + Math.sin(RT / 160 + i) * 0.25, a = Math.PI * (0.25 + 0.5 * (i + 0.5) / Math.max(5, crate.lures));
+    spr('lure', cx + Math.cos(a) * w * 0.5, t0 + Math.sin(a) * rimH * 0.5 + w * 0.06, w * 0.2, w * 0.12, 1.3 + wig); }
+  // the multiplier: a big coin hung from the left of the rim
+  if (crate.mult > 1) {
+    const p = clamp((GT - crate.coin) / 300, 0, 1), cs = Math.min(w * 0.34, L.rowH * 0.9) * E.back(p), mx = cx - w * 0.5, my = t0 + cs * 0.9;
+    g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); g.moveTo(mx, t0); g.lineTo(mx, my - cs * 0.45); g.stroke();
+    spr('coin', mx, my, cs, cs); fitText('x' + crate.mult, mx, my + cs * 0.02, cs * 0.42, cs * 0.84, C.cream);
+  }
+  // one running total, on a tag hung under the net
+  if (!L.portrait && (busy || win.value > 0 || n)) {
+    const b = crate.bumpT ? clamp((GT - crate.bumpT) / 260, 0, 1) : 1, bs = 1 + 0.12 * Math.sin(b * Math.PI);
+    const tw = w * 0.78 * bs, th = Math.min(w * 0.3, L.rowH * 0.62) * bs, ty = bot + th * 0.75;
+    g.strokeStyle = ink; g.lineWidth = 2; g.beginPath(); g.moveTo(cx, bot); g.lineTo(cx, ty - th * 0.4); g.stroke();
+    spr('tag', cx, ty, tw, th);
+    fitText(fmtRoll(win.shown, Math.abs(win.shown - win.value) < 1e-9), cx, ty + th * 0.03, th * 0.46, tw * 0.78, C.lantern);
+  }
+}
+async function emptyNet() {
+  needleHome();
+  if (!crate.contents.length) return;
+  crate.emptying = crate.contents; crate.contents = []; crate.emptyT = GT; sfx('splash', { vol: 0.35, rate: 1.3 });
+  await tween(420, () => {}, E.lin);
+  crate.emptying = null;
+}
+function needleHome() { tween(300, k => { needle.a = lerp(needle.a, needleFor(0), k); }, E.outQ); }
 function drawBanner() {
   if (!banner) return;
-  const w = L.portrait ? W * 0.52 : Math.min(W * 0.3, 420), h = w * 0.32;
-  const x = L.portrait ? W * 0.36 : L.scx - w * 0.1, y0 = L.portrait ? L.beamY + h * 1.3 : L.ccy + L.crateS * 1.1;
+  // (fix round 6 Dec, SN-06 / SHARED-03) over the middle of the board, hung from the jetty: never over the scale, net or bet bar
+  const w = L.portrait ? W * 0.52 : Math.min(L.boardW * 0.6, 520), h = w * 0.32;
+  const x = L.portrait ? W * 0.36 : L.boardX + L.boardW / 2, y0 = L.portrait ? L.beamY + h * 1.3 : L.waterTop + L.waterH * 0.36;
   const y = lerp(-h * 2, y0, banner.drop);
   g.save(); g.translate(x, y - h * 1.2); g.rotate(banner.swing);
-  g.strokeStyle = '#3B4950'; g.lineWidth = 3; g.beginPath(); const rt = L.portrait ? L.beamY - (y - h * 1.2) : -L.rowH * 2; g.moveTo(-w * 0.35, rt); g.lineTo(-w * 0.35, h * 0.8); g.moveTo(w * 0.35, rt); g.lineTo(w * 0.35, h * 0.8); g.stroke();
+  g.strokeStyle = '#3B4950'; g.lineWidth = 3; g.beginPath(); const rt = L.portrait ? L.beamY - (y - h * 1.2) : L.deckY - (y - h * 1.2); g.moveTo(-w * 0.35, rt); g.lineTo(-w * 0.35, h * 0.8); g.moveTo(w * 0.35, rt); g.lineTo(w * 0.35, h * 0.8); g.stroke();
+  if (banner.head) { const pw = w * 0.62, ph = h * 0.46; g.drawImage(img.plank, -pw / 2, h * 0.5 - ph * 0.98, pw, ph); fitText(banner.head, 0, h * 0.5 - ph * 0.47, ph * 0.5, pw * 0.86, C.cream); }
   spr('banner', 0, h * 1.2, w, h * 1.4);
-  text(banner.title, 0, h * 0.95, h * 0.42, C.cream);
-  text(banner.amount === null ? (banner.sub || '') : fmtRoll(banner.amount, Math.abs(banner.amount - win.value) < 1e-9), 0, h * 1.55, h * 0.38, C.lantern);
+  fitText(banner.title, 0, h * 0.95, h * 0.42, w * 0.86, C.cream);
+  fitText(banner.amount === null ? (banner.sub || '') : fmtRoll(banner.amount, Math.abs(banner.amount - win.value) < 1e-9), 0, h * 1.55, h * 0.38, w * 0.86, C.lantern);
   g.restore();
 }
 function drawLanterns() {
@@ -932,16 +1097,21 @@ function drawBar() {
     const s = btn * 0.56, by = cy + h * 0.27; pm(W * 0.175, by, s); pl(W * 0.395, by, s); fitText(fmtM(bait ? 3 : 1), W * 0.285, by, val * 0.78, W * 0.15);
     text('WIN', W * 0.525, cy - h * 0.2, lb, C.creamDim); fitText(winTxt, W * 0.525, cy + h * 0.04, val * 1.1, W * 0.2, C.lantern);
     button(W * 0.685, bs, 'ui_fastForward', 'TURBO', turbo);
-    spr('btn_play', W * 0.815, cy - h * 0.06, big * 0.9 * press, big * 0.9 * press); text(busy ? 'SKIP' : 'PLAY', W * 0.815, cy - h * 0.06, big * 0.21 * press);
+    const lk = !busy && RT < playLock; if (lk) { g.save(); g.globalAlpha = 0.6; }
+    spr('btn_play', W * 0.815, cy - h * 0.06, big * 0.9 * press, big * 0.9 * press); text(busy ? 'SKIP' : 'PLAY', W * 0.815, cy - h * 0.06, big * 0.21 * press); if (lk) g.restore();
     button(W * 0.935, bs, 'ui_return', auto ? 'STOP ' + autoLeft : 'AUTO', auto);
   } else {
     button(W * 0.04, btn, 'ui_barsHorizontal', 'MENU');
-    text('BALANCE', W * 0.13, cy - h * 0.16, lab, C.creamDim); const nk = W < 700 ? 0.05 : 0; fitText(fmtBal(), W * 0.13, cy + h * 0.1, val, W * (0.13 + nk * 0.4));
-    text(bait ? TXT().bet + '  x3 BAIT' : TXT().bet, W * (0.26 + nk), cy - h * 0.16, lab, bait ? C.lantern : C.creamDim); fitText(fmtM(bait ? 3 : 1), W * (0.26 + nk), cy + h * 0.1, val, W * 0.1);
+    // balance fits the gap between the MENU button and the minus button (long balances shrink, never run into either)
+    const nk = W < 700 ? 0.05 : 0, ms = btn * 0.66, gap = Math.max(6, h * 0.1);
+    const bL = W * 0.04 + btn * 0.5 + gap, bR = W * (0.2 + nk) - ms * 0.5 - gap, bx = (bL + bR) / 2;
+    text('BALANCE', bx, cy - h * 0.16, lab, C.creamDim); fitText(fmtBal(), bx, cy + h * 0.1, val, bR - bL);
+    text(bait ? TXT().bet + '  x3 BAIT' : TXT().bet, W * (0.26 + nk), cy - h * 0.16, lab, bait ? C.lantern : C.creamDim); fitText(fmtM(bait ? 3 : 1), W * (0.26 + nk), cy + h * 0.1, val, Math.min(W * 0.1, W * 0.12 - ms - gap * 2));
     pm(W * (0.2 + nk), cy + h * 0.1, btn * 0.66); pl(W * (0.32 + nk), cy + h * 0.1, btn * 0.66);
     text('WIN', W * 0.5, cy - h * 0.2, lab, C.creamDim); fitText(winTxt, W * 0.5, cy + h * 0.08, val * 1.3, W * 0.2, C.lantern);
     button(W * 0.79, btn, 'ui_fastForward', 'TURBO', turbo);
-    spr('btn_play', W * 0.88, cy - h * 0.02, big * press, big * press); text(busy ? 'SKIP' : 'PLAY', W * 0.88, cy - h * 0.02, big * 0.24 * press);
+    const lk = !busy && RT < playLock; if (lk) { g.save(); g.globalAlpha = 0.6; }
+    spr('btn_play', W * 0.88, cy - h * 0.02, big * press, big * press); text(busy ? 'SKIP' : 'PLAY', W * 0.88, cy - h * 0.02, big * 0.24 * press); if (lk) g.restore();
     button(W * 0.965, btn, 'ui_return', auto ? 'STOP ' + autoLeft : 'AUTO', auto);
   }
 }
@@ -1009,21 +1179,21 @@ function render() {
   drawWorld();
   chests.forEach(drawChest); // chests sit behind the fish so the bottom price tags stay readable
   g.save(); g.beginPath(); g.rect(0, L.surf - L.rowH * 0.35, W, H - L.barH - L.rowH * 0.22 - (L.surf - L.rowH * 0.35)); g.clip();
-  leaving.forEach(drawItem);
-  items.filter(i => i.kind === 'junk').forEach(drawItem);
-  items.filter(i => i.kind !== 'junk' && i.state !== 'hooked').forEach(drawItem);
+  leaving.forEach(it => drawItem(it));
+  items.filter(i => i.kind === 'junk').forEach(it => drawItem(it));
+  items.filter(i => i.kind !== 'junk' && (i.state !== 'hooked' || i.hook)).forEach(it => drawItem(it));
   g.restore();
   hooks.forEach(drawHook);
-  items.filter(i => i.state === 'hooked').forEach(drawItem);
+  items.filter(i => i.state === 'hooked' && !i.hook).forEach(it => drawItem(it));
   drawTackle(); drawRods(); drawLanterns(); drawGantry(); drawSign(); drawGull(); drawScale();
   drawBuy(); drawFx(); drawFlyers(); drawBanner(); drawBar(); drawPops(); drawReplayCompact(); drawPanel(); drawSplash(); drawConnErr();
 }
 
 
-// ---------------------------------------------------------------- player-facing text (social mode uses Engine's replacement wording)
+// ---------------------------------------------------------------- player-facing text (social mode uses the platform's replacement wording)
 const MODE_STATS = { SHALLOWS: { cost: 1, max: 3988.1 },REEF: { cost: 1, max: 3559.6 },TRENCH: { cost: 1, max: 4839.35 },SHALLOWS_BAIT: { cost: 3, max: 4277 },REEF_BAIT: { cost: 3, max: 3828.2 },TRENCH_BAIT: { cost: 3, max: 3383.5 },NIGHT_SHIFT: { cost: 100, max: 9817.2 },DEEP_WATER: { cost: 300, max: 9823 },THING_BELOW: { cost: 1000, max: 9874.8 } }; // from math/library/gen_info.json (RTP 96.50% in every mode)
-const MODE_NAMES = { SHALLOWS: 'The Shallows', REEF: 'The Reef', TRENCH: 'The Trench', SHALLOWS_BAIT: 'Shallows + Extra Bait', REEF_BAIT: 'Reef + Extra Bait', TRENCH_BAIT: 'Trench + Extra Bait', NIGHT_SHIFT: 'Night Shift', DEEP_WATER: 'Deep Water', THING_BELOW: 'The Thing Below' };
-const DISCLAIMER = 'Malfunction voids all wins and plays. A consistent internet connection is required. In the event of a disconnection, reload the game to finish any uncompleted rounds. The expected return is calculated over many plays. The game display is not representative of any physical device and is for illustrative purposes only. Winnings are settled according to the amount received from the Remote Game Server and not from events within the web browser. © 2026 Reelbit.';
+const MODE_NAMES = { SHALLOWS: 'The Shallows', REEF: 'The Reef', TRENCH: 'The Trench', SHALLOWS_BAIT: 'Shallows + Extra Bait', REEF_BAIT: 'Reef + Extra Bait', TRENCH_BAIT: 'Trench + Extra Bait', NIGHT_SHIFT: 'Night Tide', DEEP_WATER: 'Deep Water', THING_BELOW: 'The Thing Below' };
+const DISCLAIMER = 'If the game malfunctions, the affected round is void. Every result is decided on Reelbit\'s server; the game only displays it. A stable internet connection is needed. If you are disconnected, reopen the game to see the result. © 2026 Reelbit.';
 function TXT() {
   const b = { bet: 'BET', buy: 'BUY', buyTitle: 'BUY A BONUS', buyFor: 'Buy for', yourAmt: 'your bet', noFunds: 'Not enough balance for this bet.',
     replayTitle: 'BET REPLAY', replayNote: 'This is a replay of a previous round. No bets will be placed.',
@@ -1038,7 +1208,7 @@ function wrapLines(t, maxW, size) {
   for (const w of t.split(' ')) { const tryL = line ? line + ' ' + w : w; if (g.measureText(tryL).width > maxW && line) { out.push(line); line = w; } else line = tryL; }
   if (line) out.push(line); return out;
 }
-// Engine's social wording: no pay / buy / bet / cost-of words anywhere
+// Social wording: no pay / buy / bet / cost-of words anywhere
 const socialize = t => !social ? t : t.replace(/\bpays\b/g, 'gives').replace(/\bpay\b/g, 'give').replace(/\bpaid\b/g, 'given').replace(/\bPays\b/g, 'Gives')
   .replace(/\bCosts\b/g, 'Play amounts').replace(/\bcosts\b/g, 'plays at').replace(/\bbuy\b/gi, 'start').replace(/\bbets?\b/gi, 'play amount');
 function para(t, x, y, maxW, size, col = C.ink) { t = socialize(t); const ls = wrapLines(t, maxW, size); ls.forEach((l, i) => text(l, x, y + i * size * 1.25, size, col, 'left', false)); return y + ls.length * size * 1.25; }
@@ -1126,7 +1296,7 @@ function drawRulesPanel() {
     row((cx, cy, s2) => { icon('junk_tyre', cx - s2 * 0.2, cy, s2 * 0.7); icon('junk_bottle', cx + s2 * 0.3, cy, s2 * 0.7); }, 'Junk pays nothing. A plain or golden hook that meets junk is snagged.');
     row((cx, cy, s2) => icon('whopper', cx, cy, s2 * 1.2), 'THE WHOPPER lies across two lanes. It is landed only if BOTH of its lanes get a hook down to it in the same round. With one hook it gets away. If a golden hook is on it, the higher golden multiplier applies.');
     row((cx, cy, s2) => icon('chest', cx, cy, s2), 'CHESTS on the seabed open when a hook reaches the bottom of their lane. A coin multiplies the whole round’s catch (x2, x3, x5 or x10). Two coins in one round multiply each other.');
-    row((cx, cy, s2) => icon('lure', cx, cy, s2), 'A chest can also hold 1, 2 or 3 lures. Lures in one round start the bonus: 3 lures Night Shift, 4 lures Deep Water, 5 or more The Thing Below.');
+    row((cx, cy, s2) => icon('lure', cx, cy, s2), 'A chest can also hold 1, 2 or 3 lures. Lures in one round start the bonus: 3 lures Night Tide, 4 lures Deep Water, 5 or more The Thing Below.');
   }
   if (pg === 3) {
     const cols = [x0 + fs * 2.6, x0 + cw * 0.52, x0 + cw * 0.71, x0 + cw * 0.9];
@@ -1135,18 +1305,18 @@ function drawRulesPanel() {
       ['shallows', 'reef', 'trench'].forEach((sp, k) => text(fx2(PRICES[sp][i]), cols[k + 1], y, fs * 0.95, C.ink, 'right', false)); y += fs * 1.75; });
     spr('whopper', x0 + fs * 1.1, y, fs * 2.2, fs * 1.5); text('Whopper', cols[0], y, fs * 0.95, C.ink, 'left', false);
     ['shallows', 'reef', 'trench'].forEach((sp, k) => text(WHOPPERS[sp].map(v => v).join(' / ') + 'x', cols[k + 1], y, fs * 0.8, C.ink, 'right', false)); y += fs * 2;
-    y = para(`Prices are multiples of ${T.yourAmt}. In the bonus, fish are worth more: Night Shift uses the Reef prices x3.2, Deep Water the Trench prices x1.3, The Thing Below the Trench prices x1.6 (rounded to 0.1x), and the Whopper values rise the same way.`, x0, y, cw, fs);
+    y = para(`Prices are multiples of ${T.yourAmt}. In the bonus, fish are worth more: Night Tide uses the Reef prices x3.2, Deep Water the Trench prices x1.3, The Thing Below the Trench prices x1.6 (rounded to 0.1x), and the Whopper values rise the same way.`, x0, y, cw, fs);
   }
   if (pg === 4) {
-    y = para('NIGHT SHIFT (3 lures): 5 drops in the harbour at night, with a Whopper in most bonuses. DEEP WATER (4 lures): 7 drops with up to two Whoppers. THE THING BELOW (5 or more lures): 9 drops, and the bottom row is one giant chest worth x2 to x25.', x0, y, cw, fs) + fs * 0.7;
+    y = para('NIGHT TIDE (3 lures): 5 drops in the harbour at night, with a Whopper in most bonuses. DEEP WATER (4 lures): 7 drops with up to two Whoppers. THE THING BELOW (5 or more lures): 9 drops, and the bottom row is one giant chest worth x2 to x25.', x0, y, cw, fs) + fs * 0.7;
     y = para('In the bonus the water stays between drops: junk that is cleared stays cleared, and most fish that are caught are replaced by new fish dropping in.', x0, y, cw, fs) + fs * 0.7;
-    y = para('Opened chests raise a multiplier on the scale that only goes up (an x2 chest adds +1, the giant chest adds its value minus 1). Every catch in the bonus is multiplied by it. Chests in the bonus hold no lures, so the bonus cannot start again.', x0, y, cw, fs) + fs * 0.7;
-    y = para(`${social ? 'FEATURES' : 'BUY'}: Extra Bait costs 3x ${T.yourAmt} per round; lures are dealt more often and the bonus comes about ten times as often. Night Shift, Deep Water and The Thing Below can be started directly for 100x, 300x and 1,000x ${T.yourAmt}. Each asks you to confirm first.`, x0, y, cw, fs);
+    y = para('Opened chests raise a multiplier, shown on a coin hung from the net, that only goes up (an x2 chest adds +1, the giant chest adds its value minus 1). Every catch in the bonus is multiplied by it. Chests in the bonus hold no lures, so the bonus cannot start again.', x0, y, cw, fs) + fs * 0.7;
+    y = para(`${social ? 'FEATURES' : 'BUY'}: Extra Bait costs 3x ${T.yourAmt} per round; lures are dealt more often and the bonus comes about ten times as often. Night Tide, Deep Water and The Thing Below can be started directly for 100x, 300x and 1,000x ${T.yourAmt}. Each asks you to confirm first.`, x0, y, cw, fs);
   }
   if (pg === 5) {
-    y = para(`PLAY starts a round (the space bar does too); during a round, tap anywhere or press PLAY to skip to the result. TURBO plays every round faster. AUTO asks how many rounds to play (10, 25, 50 or 100); tap AUTO again to stop. Use - and + to change ${T.yourAmt}. Tap the sign at the top to change fishing spot. The ${T.buy} sign opens Extra Bait and the bonuses.`, x0, y, cw, fs) + fs * 0.7;
+    y = para(`PLAY starts a round (the space bar does too); during a round, tap anywhere or press SKIP to go straight to the result (in a bonus, straight to its total). TURBO plays every round faster. AUTO asks how many rounds to play (10, 25, 50 or 100); tap AUTO again to stop. Use - and + to change ${T.yourAmt}. Tap the sign at the top to change fishing spot. The ${T.buy} sign opens Extra Bait and the bonuses.`, x0, y, cw, fs) + fs * 0.7;
     y = para('MENU opens RULES and SOUND ON/OFF (remembered next time). In the rules, BACK and NEXT turn the pages, and the arrows on the right scroll a long page.', x0, y, cw, fs) + fs * 0.7;
-    y = para('The WIN box shows the round’s total; the scale’s needle shows it as a multiple of ' + T.yourAmt + '.', x0, y, cw, fs) + fs * 0.7;
+    y = para('Every catch goes into the net on the right. The tag under the net and the WIN box show the round’s total; the scale’s needle shows it as a multiple of ' + T.yourAmt + '. A bonus always ends on its total.', x0, y, cw, fs) + fs * 0.7;
     y = para(DISCLAIMER, x0, y, cw, fs * 0.85, '#3B4950');
   }
   g.restore();
@@ -1165,7 +1335,7 @@ function drawRulesPanel() {
 }
 cv.addEventListener('wheel', e => { if (panel && panel.kind === 'rules' && panel.maxScroll) { panel.scroll = clamp((panel.scroll || 0) + e.deltaY, 0, panel.maxScroll); e.preventDefault(); } }, { passive: false });
 
-// ---------------------------------------------------------------- Bet Replay panel (Engine's layout; no betting controls)
+// ---------------------------------------------------------------- Bet Replay panel (platform layout; no betting controls)
 function replayRows() {
   const T = TXT(), r = replay, cost = r.cost, base = r.amount;
   return [[T.rp[0], MODE_NAMES[r.mode] || r.mode], [T.rp[1], RG.fmtMoney(base, currency)], [T.rp[2], cost + 'x'], [T.rp[3], RG.fmtMoney(base * cost, currency)],
@@ -1189,11 +1359,11 @@ function drawReplayCompact() {
   rows.forEach(([k, v], i) => { const yy = y + fs * (2.6 + i * 1.5); text(k, x + w * 0.08, yy, fs * 0.85, '#77502F', 'left', false); text(v, x + w * 0.92, yy, fs * 0.85, C.ink, 'right', false); });
 }
 async function runReplay() {
-  busy = true; await playBook(replay.state, replay.payout); busy = false;
+  busy = true; await playBook(replay.state, replay.payout, replay.cost); busy = false; playLock = RT + 900;
   win.shown = win.value = replay.payout / 100; panel = { kind: 'replay', stage: 'end' };
 }
 
-// ---------------------------------------------------------------- playing a round: Engine's RGS when present, otherwise offline demo books
+// ---------------------------------------------------------------- playing a round: the live RGS when present, otherwise offline demo books
 let DEMO = null, demoIx = {}, msg = null;
 function demoBook(mode, kind) {
   const list = DEMO[mode]; const pool = kind ? list.filter(b => b.kind === kind) : list;
@@ -1202,21 +1372,21 @@ function demoBook(mode, kind) {
 async function nextRound(modeOverride, kind) {
   if (busy || panel || connErr) return;
   const mode = modeOverride || modeName(), cost = MODES[mode] || 1, debit = betMicro() * cost;
-  if (balanceMicro < debit) { pop(TXT().noFunds, 0, 0, C.cream, 0.7); auto = false; return; }
+  if (balanceMicro < debit) { pop(TXT().noFunds, 0, 0, C.cream, 0.7, true); auto = false; return; }
   busy = true;
   try {
     if (ONLINE) {
       const r = await RG.rgs.play(betMicro(), mode);
       balanceMicro = r.balance.amount;
-      await playBook(r.round.state, Math.round(r.round.payoutMultiplier * 100));
+      await playBook(r.round.state, Math.round(r.round.payoutMultiplier * 100), cost);
       if (r.round.active) { const e = await RG.rgs.endRound(); balanceMicro = e.balance.amount; }
     } else {
       const b = demoBook(mode, kind); balanceMicro -= debit;
-      await playBook(b.events, b.payout);
+      await playBook(b.events, b.payout, cost);
       balanceMicro += Math.round(betMicro() * b.payout / 100);
     }
-  } catch (e) { busy = false; auto = false; pop((e && e.code) ? 'Connection problem: ' + e.code : 'Something went wrong', 0, 0, C.cream); console.error(e); return; }
-  busy = false;
+  } catch (e) { busy = false; auto = false; pop((e && e.code) ? 'Connection problem: ' + e.code : 'Something went wrong', 0, 0, C.cream, 0.8, true); console.error(e); return; }
+  busy = false; playLock = RT + 900; // (SN-05) a press meant for SKIP never starts a new round
   if (auto) { autoLeft--; if (autoLeft <= 0) auto = false; }
   if (auto && !panel && !(MODES[mode] > 3)) setTimeoutGT(() => nextRound(), 700);
 }
@@ -1258,7 +1428,7 @@ cv.addEventListener('pointerdown', e => {
   if (hit(x, y, B.menu)) { openMenu(); return; }
   if (replay) { if (busy) skipping = true; return; }
   if (hit(x, y, B.turbo)) { turbo = !turbo; sfx('click'); return; }
-  if (hit(x, y, B.play)) { if (busy) skipping = true; else nextRound(); return; }
+  if (hit(x, y, B.play)) { if (busy) skipping = true; else if (RT >= playLock) nextRound(); return; }
   if (hit(x, y, B.auto)) { sfx('click'); if (auto) { auto = false; autoLeft = 0; } else panel = { kind: 'auto' }; return; }
   if (!busy && hit(x, y, B.minus)) { betIx = Math.max(0, betIx - 1); sfx('click'); return; }
   if (!busy && hit(x, y, B.plus)) { betIx = Math.min(betLevels.length - 1, betIx + 1); sfx('click'); return; }
@@ -1267,7 +1437,7 @@ cv.addEventListener('pointerdown', e => {
   if (!busy && inRect(x, y, signRect())) { const r = signRect(); changeSpot(x > r[0] + r[2] * 0.75 || !L.portrait ? 1 : 1); return; }
   if (y < H - L.barH && busy) skipping = true; // tap anywhere on the scene to skip
 });
-window.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); if (splash) { endSplash(); return; } if (panel || replay) { if (replay && busy) skipping = true; return; } if (busy) skipping = true; else nextRound(); } });
+window.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); if (splash) { endSplash(); return; } if (panel || replay) { if (replay && busy) skipping = true; return; } if (busy) skipping = true; else if (RT >= playLock) nextRound(); } });
 
 // ---------------------------------------------------------------- loop
 function resize() {
@@ -1278,15 +1448,28 @@ function resize() {
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); L = layout(); buildBg();
 }
 function step(dt) {
-  RT += dt; GT += dt * (skipping ? 6 : 1);
+  RT += dt; GT += dt * (skipping ? (bonusState ? 45 : 14) : 1); // (fix round 6 Dec, SN-05) SKIP races to the total
   runTasks(); updateIdle(dt); render();
+}
+// loading screen (fix round 6 Dec, SN-07): index.html shows it at once; the bar follows the atlas download, then it slides away
+const bootBar = f => { const b = document.getElementById('bootbar'); if (b) b.style.width = Math.round(4 + 96 * clamp(f, 0, 1)) + '%'; };
+function bootDone() { const b = document.getElementById('boot'); if (!b) return; bootBar(1); setTimeout(() => { b.classList.add('gone'); setTimeout(() => b.remove(), 400); }, 120); }
+async function fetchAtlas() {
+  // streams atlas.png so the bar moves; falls back to a plain image load
+  try {
+    const r = await fetch('atlas.png'); const n = +r.headers.get('content-length') || 250000;
+    if (!r.body || !r.body.getReader) throw 0;
+    const rd = r.body.getReader(), parts = []; let got = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; bootBar(0.85 * got / n); }
+    const im = new Image(); const u = URL.createObjectURL(new Blob(parts, { type: 'image/png' })); im.src = u; await im.decode(); return im;
+  } catch (e) { const im = new Image(); im.src = 'atlas.png'; await im.decode(); return im; }
 }
 function load() {
   // one texture atlas: a single download, cut into sprites once at start
-  const sheet = new Image(); sheet.src = 'atlas.png';
-  return Promise.all([fetch('atlas.json').then(r => r.json()), sheet.decode()]).then(([map]) => {
+  bootBar(0.05);
+  return Promise.all([fetch('atlas.json').then(r => r.json()), fetchAtlas()]).then(([map, sheet]) => {
     for (const n of ART) { const r = map[n]; if (!r) continue; const c = document.createElement('canvas'); c.width = r[2]; c.height = r[3]; c.getContext('2d').drawImage(sheet, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]); img[n] = c; }
-  }).then(() => document.fonts.load('700 20px Fredoka'));
+  }).then(() => document.fonts.load('700 20px Fredoka')).then(() => bootBar(0.92));
 }
 load().then(async () => {
   resize(); initIdle(); needle.a = needleFor(0);
@@ -1318,16 +1501,16 @@ load().then(async () => {
   window.__snag = !TEST ? { state: () => ({ busy }) } : { demo, nextRound, step: ms => step(ms), state: () => ({ busy, GT, RT, win: win.value, balance: balanceMicro, spot: curSpot, bait, panel: panel && panel.kind }), changeSpot, openBuy,
     rules: pg => { panel = { kind: 'rules', page: pg }; }, confirm: m => { panel = { kind: 'confirm', mode: m, title: MODE_NAMES[m].toUpperCase(), cost: MODES[m] }; }, drawn: () => [...DRAWN], renderAudio, logoPng: w => { const c = document.createElement('canvas'); c.width = w; c.height = Math.round(w * 0.36); const keep = g; g = c.getContext('2d'); const rt = RT; RT = 0; drawLogo(w * 0.47, c.height * 0.5, w * 0.92); RT = rt; g = keep; return c.toDataURL('image/png'); }, snd: () => ({ ctx: !!SND.ctx, state: SND.ctx && SND.ctx.state, loaded: Object.values(SND.buf).filter(b => b && !(b instanceof Promise)).length, music: SND.want, playing: !!SND.music, events: SND.log.length }), tap: (x, y) => cv.dispatchEvent(new PointerEvent('pointerdown', { clientX: x, clientY: y })) };
   if (!window.__snag.step) window.__snag.step = () => {};
-  if (CAPTURE) { render(); document.title = 'Snagged! ready'; return; }
+  if (CAPTURE) { render(); bootDone(); document.title = 'Snagged! ready'; return; }
   let last = performance.now();
   const loop = now => { const dt = Math.min(50, now - last); last = now; step(dt); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
-  document.title = 'Snagged! ready';
+  bootDone(); document.title = 'Snagged! ready';
   if (resume) {
     try {
       let bi = betLevels.indexOf(resume.amount); if (bi < 0) { betLevels = [...betLevels, resume.amount].sort((x, y) => x - y); bi = betLevels.indexOf(resume.amount); } betIx = bi;
       const m = String(resume.mode || ''); if (MODES[m] && MODES[m] <= 3) { curSpot = m.split('_')[0].toLowerCase(); bait = m.endsWith('_BAIT'); spot = SCENES[curSpot]; buildBg(); }
-      busy = true; await playBook(resume.state, Math.round(resume.payoutMultiplier * 100));
+      busy = true; await playBook(resume.state, Math.round(resume.payoutMultiplier * 100), MODES[String(resume.mode || '')] || 1);
       const e = await RG.rgs.endRound(); balanceMicro = e.balance.amount;
     } catch (e) { console.error('resume failed', e); connErr = 'The previous round could not be finished. Please reload the game.'; }
     busy = false;

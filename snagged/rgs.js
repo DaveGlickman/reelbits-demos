@@ -1,4 +1,4 @@
-// Snagged! RGS client: Engine launch parameters, wallet calls and money formatting (ported from Snow Big Deal's rgs.ts,
+// Snagged! RGS client: launch parameters, wallet calls and money formatting (ported from Snow Big Deal's rgs.ts,
 // params.ts and money.ts). Amounts from the RGS are integers with 6 decimals (1,000,000 = 1.00).
 (function (root) {
   'use strict';
