@@ -1,4 +1,4 @@
-// Launch parameters Engine adds to the game URL. Nothing here is hardcoded: the RGS host
+// Launch parameters the platform adds to the game URL. Nothing here is hardcoded: the RGS host
 // always comes from rgs_url.
 const q = new URLSearchParams(window.location.search);
 

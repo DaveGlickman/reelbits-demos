@@ -1,4 +1,4 @@
-// Sofa So Good (working folder loose-change): front end. Plays real books from the RGS (Engine or the local mock) and never decides an outcome:
+// Sofa So Good (working folder loose-change): front end. Plays real books from the RGS (the live server or the local mock) and never decides an outcome:
 // every round is rebuilt from its seed by sim/rules.js; physics (planck-det, fixed 1/60 s steps) only times and animates it.
 import * as planck from './sim/planck-det.mjs';
 import { LAYERS, SOFAS, TIER, baseRound, bonusRound, newState, tv as tvOf, MAX_WIN } from './sim/rules.js';
@@ -9,7 +9,7 @@ import { makeText } from './text.js';
 
 const cv = document.getElementById('c'), cx = cv.getContext('2d'), rulesDiv = document.getElementById('rules');
 const Q = new URLSearchParams(location.search);
-const DEMO = Q.get('autodemo') === '1';        // auto-plays rounds, for our own recordings only (Engine's demo=true/false never triggers it)
+const DEMO = Q.get('autodemo') === '1';        // auto-plays rounds, for our own recordings only (the platform's demo=true/false never triggers it)
 const IMG = {}, CLIP = {}, STEP = 1 / 60;
 const SOFA_PREFIX = { THREE_SEATER: 'gaz', FUTON: 'futon', CHESTERFIELD: 'chester' };
 const SOFA_CARD = { THREE_SEATER: 'card_three', FUTON: 'card_futon', CHESTERFIELD: 'card_chester' };
@@ -19,11 +19,12 @@ const BUYS = [
   { mode: 'DOWN_THE_BACK', label: 'DOWN THE BACK', note: 'bonus 1 in 13', icon: 'big_sock' },
   { mode: 'MATCH_DAY', label: 'MATCH DAY', note: '4 drops, TV x1', icon: 'coin_m' },
   { mode: 'CUP_FINAL', label: 'CUP FINAL', note: '4 drops, TV x2', icon: 'tin_closed' },
-  { mode: 'BIG_WIN', label: 'THE BIG WIN', note: '5 drops, TV x3', icon: 'tin_open' },
+  { mode: 'BIG_WIN', label: 'EXTRA TIME', note: '5 drops, TV x3', icon: 'tin_open' },
 ];
 const BUY_COST = { REMOTE_HUNT: 3, DOWN_THE_BACK: 20, MATCH_DAY: 100, CUP_FINAL: 300, BIG_WIN: 1000 };
 const GAZ_ACTS = ['snore', 'situp', 'fist', 'roll', 'twitch'];
-const MODE_NAME = { FUTON: 'The Futon', THREE_SEATER: 'The Three-Seater', CHESTERFIELD: 'The Chesterfield', REMOTE_HUNT: 'Remote Hunt', DOWN_THE_BACK: 'Down the Back', MATCH_DAY: 'Match Day', CUP_FINAL: 'Cup Final', BIG_WIN: 'The Big Win' };
+const MODE_NAME = { FUTON: 'The Futon', THREE_SEATER: 'The Three-Seater', CHESTERFIELD: 'The Chesterfield', REMOTE_HUNT: 'Remote Hunt', DOWN_THE_BACK: 'Down the Back', MATCH_DAY: 'Match Day', CUP_FINAL: 'Cup Final', BIG_WIN: 'Extra Time' };
+const TIER_NAME = { MATCH_DAY: 'MATCH DAY', CUP_FINAL: 'CUP FINAL', BIG_WIN: 'EXTRA TIME' };
 
 // ---------- assets (atlases from art/tools/pack.py) ----------
 const WARM = [], WARM_LO = [];   // GPU uploads: WARM (this sofa + the dog, before PLAY), WARM_LO (the rest, only between rounds)
@@ -48,6 +49,7 @@ async function loadFirst() {
   await Promise.all([statics, loadBg(portrait ? 'bg_room_p' : 'bg_room_l'), loadBg('bg_cavity'), loadClip(`${SOFA_PREFIX[S.sofa]}_snore`), loadClip('dog_wag'), document.fonts.load('24px Lilita')]);
 }
 async function streamRest() {
+  loadBg('t_extratime', true).catch(() => {});   // SG-09: the 1000x bonus title, EXTRA TIME
   for (const n of [...sofaClips(S.sofa), 'dog_ears', 'dog_run', 'dog_dig', 'dog_sock', 'dog_yawn']) await loadClip(n);
   window.__allClips = true;
   for (const n of ['bg_room_p', 'bg_room_l']) await loadBg(n, true);
@@ -70,7 +72,7 @@ const S = { t: 0, freeze: 0, phase: 'boot', phaseT: 0, sofa: 'THREE_SEATER', mod
   balance: 0, currency: params.currency || '', levels: [1e6], betIdx: 0, win: 0, winShown: 0, social: false, jur: {},
   fx: [], past: [], flights: [], plates: [], pressed: 0, turbo: false, auto: 0, panel: null, msg: null,
   cam: { z: 1, fx: 0, fy: 0, target: 0 }, tvFlash: 0, tvRock: 0, tvSlam: 0, remotes: 0, remPop: 0, scene: 'room', tier: null,
-  bonus: null, title: null, hits: 0, deadN: 0 };
+  bonus: null, title: null, hits: 0, deadN: 0, tags: [], eq: null, bonusEnd: null, roundCost: 1 };
 const bet = () => S.levels[S.betIdx];
 const SOCIAL_CUR = ['XSC', 'XGC', 'XEC', 'XRC', 'WRW'];
 let T = makeText(SOCIAL_CUR.includes((params.currency || '').toUpperCase()) || params.social); S.social = T.social;
@@ -198,7 +200,7 @@ function isSnore() { return gaz.clip === gclip('snore'); }
 function stepGaz(dt) {
   gaz.t += dt; gaz.cut += dt;
   const quiet = S.phase === 'idle' || S.phase === 'result';
-  if (isSnore() && quiet) { gaz.idle += dt; if (gaz.idle > 2.2) { gaz.idle = 0; gazPlay('twitch'); } } else gaz.idle = 0;
+  void quiet; gaz.idle = 0;
   const c = CLIP[gaz.clip]; if (!c) { gaz.clip = gclip('snore'); return; }
   const n = gaz.max || c.meta.n; if (!isSnore() && Math.floor(gaz.t * c.meta.fps) >= n) { gaz.clip = gclip('snore'); gaz.t = 0; gaz.cut = 0; gaz.snort = 0; }
 }
@@ -267,7 +269,7 @@ function applyBreak(e, opts = {}) {
   if (!opts.toward) fx('dust', p.x + (opts.small ? L.cw * 0.3 : 0), p.y - (opts.small ? L.rh * 0.3 : 0), L.cw * (opts.small ? 0.45 : 1.0), opts.small ? 0.3 : 0.42);
   S.freeze = opts.noFreeze ? 0 : 0.055;
   if (e.got === 'R') { disp.remotes++; S.flights.push({ kind: 'remote', x0: p.x, y0: p.y, t: -0.05 * S.flights.length, d: 0.7, slot: Math.min(4, disp.remotes - 1) }); }
-  else if (e.got) S.flights.push({ kind: 'coin', v: e.got, x0: p.x, y0: p.y, t: -0.05 * S.flights.length, d: 0.62 });
+  else if (e.got) { S.flights.push({ kind: 'coin', v: e.got, x0: p.x, y0: p.y, t: -0.05 * S.flights.length, d: 0.62 }); S.tags.push({ x: p.x, y: p.y, s: '+' + money(e.got * bet() / 1e6), t: 0 }); }
   if (!disp.rows[l] && disp.dug.every(col => col[l])) { disp.rows[l] = true; tvEvent(); if (isSnore()) gazPlay('twitch'); }
   else if (!opts.quiet) gazReact();
   return pcs;
@@ -404,13 +406,14 @@ function setBoard(b, tvStart = 1, seed = 1) {
 }
 function startDrop(tools, ev, opts = {}) {
   disp.tools = tools; const qs = buildQueues(ev, tools); queues = qs; groups = qs.gs; groupIdx = -1;
-  S.spin = tools.map((t, i) => ({ stopAt: (S.turbo ? 0.2 : 0.4) + i * (S.turbo ? 0.05 : 0.11), tool: t, pop: 0 }));
+  S.spin = tools.map((t, i) => ({ stopAt: (S.turbo ? 0.2 : 0.5) + i * (S.turbo ? 0.05 : 0.15), tool: t, pop: 0 }));
   S.phase = 'spin'; S.phaseT = 0; S.hits = 0; S.dropOpts = opts; S.clink = 0; sfx('spin');
   if (tools.includes('dog') && CLIP.dog_ears && dog.mode === 'sofa') { dog.clip = 'dog_ears'; dog.t = 0; }
 }
 function busy() { return tools.some(t => t.state === 'fall' || t.state === 'strike' || t.state === 'suck') || dog.mode !== 'sofa' || S.flights.length || S.plates.length || timers.length; }
 let roundDone = null;
-async function playRound(state, payoutX) {
+async function playRound(state, payoutX, cost = 1) {
+  S.roundCost = cost;
   // payoutX: the book's payout as a multiple of the base bet (from the RGS)
   S.win = 0; S.winShown = 0; clearTools();
   const digE = state.find(e => e.type === 'dig'), bonE = state.find(e => e.type === 'bonus'), trig = state.find(e => e.type === 'bonusTrigger');
@@ -421,11 +424,14 @@ async function playRound(state, payoutX) {
     setBoard(r.board, 1, digE.seed); S.remotes = 0;
     await new Promise(ok => { roundDone = ok; startDrop(r.tools, r.ev, { base: true, win: r.win, remotes: r.remotes }); });
     S.win = digE.win;
+    // SG-01/SG-04: the round's sum, shown above the sofa: coins x TV = win (the same rule the maths uses)
+    if (r.coins > 0) { S.eq = { head: 'THIS ROUND', coins: r.coins, tv: r.tv, pay: r.win, t: 0 }; await wait(S.turbo ? 0.5 : 1.3); }
   }
   if (bonE) await playBonus(bonE, !!trig);
   S.win = payoutX * bet() / 1e6; S.phase = 'result'; S.phaseT = 0;
-  if (payoutX >= 10) { const tier = payoutX >= 25000 ? 'MAX WIN' : payoutX >= 250 ? 'MEGA WIN' : payoutX >= 50 ? 'HUGE WIN' : 'BIG WIN'; S.celebrate = { tier, x: payoutX, money: S.win, t: 0, dur: tier === 'BIG WIN' ? 3.2 : tier === 'HUGE WIN' ? 4.2 : 5.2 }; gazPlay('fist'); }
-  if (S.win === 0) { deadReaction(); sfx('nowin', 1, 0.6); } else { sfx(payoutX >= 20 ? 'win_b' : payoutX >= 3 ? 'win_m' : 'win_s'); if (payoutX >= 5 && isSnore()) gazPlay('fist'); }
+  const over = payoutX > cost;   // SHARED-07: no banner, coin shower or cheer unless the win is more than the price paid
+  if (payoutX >= 10 && over) { const tier = payoutX >= 25000 ? 'MAX WIN' : payoutX >= 250 ? 'MEGA WIN' : payoutX >= 50 ? 'HUGE WIN' : 'BIG WIN'; S.celebrate = { tier, x: payoutX, money: S.win, t: 0, dur: tier === 'BIG WIN' ? 3.2 : tier === 'HUGE WIN' ? 4.2 : 5.2 }; gazPlay('fist'); }
+  if (S.win === 0) { deadReaction(); sfx('nowin', 1, 0.6); } else if (!over) sfx('win_s'); else { sfx(payoutX >= 20 ? 'win_b' : payoutX >= 3 ? 'win_m' : 'win_s'); if (payoutX >= 5 && isSnore()) gazPlay('fist'); }
 }
 function deadReaction() {
   S.deadN++; const near = disp && disp.remotes === 2; const anyTool = disp && disp.tools.some(t => t !== 'none');
@@ -437,21 +443,33 @@ async function playBonus(e, triggered) {
   const tier = e.tier, T = TIER[tier], b = bonusRound(e.seed, e.sofa, tier);
   if (S.sofa !== e.sofa) { S.sofa = e.sofa; await Promise.all(sofaClips(S.sofa).map(loadClip)); layout(); gaz.clip = gclip('snore'); }
   // trigger: remotes shake, the TV flashes, Gaz sits up, the title slams in, the room changes
-  if (triggered) { S.remPop = 1; tvEvent(); gazPlay('situp'); await wait(1.4); }
+  S.eq = null; if (triggered) { S.remPop = 1; tvEvent(); gazPlay('situp'); await wait(1.4); }
   sfx('bonus');
   music('music_bonus'); if (window.__manual) (window.__sfxLog ||= []).push([+S.t.toFixed(3), '#music', 'music_bonus']);
-  S.title = { n: tier === 'MATCH_DAY' ? 't_matchday' : tier === 'CUP_FINAL' ? 't_cupfinal' : 't_bigwin', t: 0 }; await wait(1.6);
+  if (tier === 'BIG_WIN' && !IMG.t_extratime) await loadBg('t_extratime').catch(() => {});
+  S.title = { n: tier === 'MATCH_DAY' ? 't_matchday' : tier === 'CUP_FINAL' ? 't_cupfinal' : 't_extratime', t: 0 }; await wait(1.6);
   S.scene = tier; S.tier = tier; S.title = null;
   if (board) for (let c = 0; c < 5; c++) fx('dust', L.bx + (c + 0.5) * L.cw, L.by + L.rh * 2.5, L.cw * 1.4, 0.5);
   setBoard(b.board, T.tvStart, e.seed); S.bonus = { tier, left: T.drops, total: 0, n: 0, pop: 0 };
+  let coinsBefore = 0; const ledger = [];
   for (const d of b.drops) {
-    S.bonus.left--; S.bonus.n++; const c0 = S.bonus.total;
+    S.bonus.left--; S.bonus.n++;
     await new Promise(ok => { roundDone = ok; startDrop(d.tools, d.ev, { bonus: true }); });
-    if (d.extra) { S.bonus.left += d.extra; S.bonus.pop = 1; }
+    if (d.extra) { S.bonus.left += d.extra; S.bonus.pop = 1; S.bonus.extra = { n: d.extra, t: 0 }; }   // SG-06: a remote adds a drop, and the screen says so
+    const newCoins = +(d.coins - coinsBefore).toFixed(2); coinsBefore = d.coins;
+    // SG-01: each drop pays ONLY its new coins x the TV after that drop; the sum is shown, so a high TV over few new coins reads true
+    S.eq = { head: 'DROP ' + S.bonus.n, coins: newCoins, tv: d.tv, pay: d.pay, t: 0 }; ledger.push(S.eq);
     S.bonus.total = d.total; S.bonus.payPop = d.pay > 0 ? 1 : 0; if (d.pay > 0 && tier === 'CUP_FINAL') { mates.clip = 'mates_cheer'; mates.t = 0; }
-    await wait(d.pay > 0 ? 0.9 : 0.5); void c0;
+    await wait(S.turbo ? 0.8 : d.pay > 0 ? 1.5 : 1.2);
   }
-  await wait(0.8); S.scene = 'room'; S.tier = null; S.bonus = null; music('music_room'); if (window.__manual) (window.__sfxLog ||= []).push([+S.t.toFixed(3), '#music', 'music_room']);
+  // SHARED-08: every bonus ends on its money total, with the sum of every drop (tap to move on)
+  await wait(0.4); S.eq = null;
+  S.bonusEnd = { tier, total: b.win, rows: ledger, t: 0, dur: S.turbo ? 2.4 : 4.2 };
+  await new Promise(ok => { S.bonusEnd.done = ok; });
+  S.bonusEnd = null; S.scene = 'room'; S.tier = null; S.bonus = null; music('music_room');
+  // SHARED-11: the room comes back on a fresh sofa, so the bonus TV number does not stay on screen after it has been paid
+  for (let c = 0; c < 5; c++) fx('dust', L.bx + (c + 0.5) * L.cw, L.by + L.rh * 2.5, L.cw * 1.3, 0.45);
+  setBoard(baseRound(5, S.sofa).board, 1, 5); S.remotes = 0; if (window.__manual) (window.__sfxLog ||= []).push([+S.t.toFixed(3), '#music', 'music_room']);
   if (SOFA_MODES.includes(S.mode) && S.sofa !== S.mode) { S.sofa = S.mode; await Promise.all(sofaClips(S.sofa).map(loadClip)); layout(); gaz.clip = gclip('snore'); }
 }
 const wait = s => new Promise(ok => after(s, ok));
@@ -459,7 +477,7 @@ function stepRound(dt) {
   S.phaseT += dt;
   if (S.phase === 'spin') {
     for (const s of S.spin) if (!s.stopped && S.phaseT >= s.stopAt) { s.stopped = true; s.pop = 1; sfx('stop', 0.9 + S.spin.indexOf(s) * 0.06); }
-    if (S.spin.every(s => s.stopped) && S.phaseT > S.spin[4].stopAt + 0.15) { S.phase = 'dig'; S.phaseT = 0; nextGroup(); }
+    if (S.spin.every(s => s.stopped) && S.phaseT > S.spin[4].stopAt + 0.15) { S.phase = 'dig'; S.phaseT = 0; S.eq = null; nextGroup(); }
   } else if (S.phase === 'dig') {
     if (!busy() && S.phaseT > 0.25) { if (groupIdx < groups.length - 1) nextGroup(); else { S.phase = 'settle'; S.phaseT = 0; } }
   } else if (S.phase === 'settle') {
@@ -478,7 +496,7 @@ async function boot() {
     try { S.replay = await rgs.replay(); } catch (err) { S.replayErr = 'This replay could not be loaded.'; }
     return;
   }
-  if (!params.rgsHost) { S.msg = 'Open the game through Engine (or the local test server).'; return; }
+  if (!params.rgsHost) { S.msg = 'This game could not connect. Please reopen it.'; return; }
   try {
     const a = await rgs.authenticate(); S.balance = a.balance.amount / 1e6; S.currency = a.balance.currency;
     S.levels = a.config.betLevels; S.betIdx = Math.max(0, S.levels.indexOf(a.config.defaultBetLevel)); S.jur = a.config.jurisdiction || {}; S.social = params.social || !!S.jur.socialCasino || SOCIAL_CUR.includes(S.currency); T = makeText(S.social); S.ready = true;
@@ -486,7 +504,7 @@ async function boot() {
       // an unfinished round: play it at its own bet, then go back to the chosen sofa (never leave a bought mode armed)
       const amt = a.round.amount; if (amt) { let i = S.levels.indexOf(amt); if (i < 0) { S.levels = [...S.levels, amt].sort((x, y) => x - y); i = S.levels.indexOf(amt); } S.betIdx = i; }
       if (SOFA_MODES.includes(a.round.mode) && a.round.mode !== S.sofa) { S.sofa = a.round.mode; await Promise.all(sofaClips(S.sofa).map(n => loadClip(n))); layout(); gaz.clip = gclip('snore'); }
-      S.mode = a.round.mode; await playRound(a.round.state, a.round.payoutMultiplier); if (a.round.active) { const e = await rgs.endRound(); S.balance = e.balance.amount / 1e6; }
+      S.mode = a.round.mode; await playRound(a.round.state, a.round.payoutMultiplier, BUY_COST[a.round.mode] || 1); if (a.round.active) { const e = await rgs.endRound(); S.balance = e.balance.amount / 1e6; }
       if (!SOFA_MODES.includes(S.mode)) S.mode = S.sofa;
     }
   } catch (err) { S.msg = 'Could not connect. Please reload.'; console.error(err); }
@@ -500,14 +518,14 @@ async function spin(mode = S.mode) {
   S.phase = 'wait'; S.pressed = 0.15; S.msg = null;
   try {
     const r = await rgs.play(bet(), mode); S.balance = r.balance.amount / 1e6;
-    await playRound(r.round.state, r.round.payoutMultiplier);
+    await playRound(r.round.state, r.round.payoutMultiplier, cost);
     if (r.round.active) { const e = await rgs.endRound(); S.balance = e.balance.amount / 1e6; }
   } catch (err) { S.phase = 'idle'; S.msg = err.code === 'ERR_IPB' ? 'Not enough balance.' : 'Connection problem. Please try again.'; console.error(err); }
 }
 
 async function playReplay() {
   S.phase = 'wait'; const R = S.replay; S.mode = params.mode || S.mode;
-  await playRound(R.state || [], R.payoutMultiplier); S.phase = 'replayEnd'; S.winShown = S.win;
+  await playRound(R.state || [], R.payoutMultiplier, R.costMultiplier || BUY_COST[params.mode] || 1); S.phase = 'replayEnd'; S.winShown = S.win;
   const waitCel = () => S.celebrate ? setTimeout(waitCel, 200) : (S.panel = { kind: 'replay', end: true });
   waitCel();
 }
@@ -517,7 +535,6 @@ rulesDiv.querySelector('.close').addEventListener('click', () => { rulesDiv.styl
 // ---------- update ----------
 function update(dt) {
   S.t += dt; stepGaz(dt); mates.t += dt; if (mates.clip === 'mates_cheer' && CLIP.mates_cheer && mates.t > CLIP.mates_cheer.meta.n / CLIP.mates_cheer.meta.fps) { mates.clip = 'mates_idle'; mates.t = 0; }
-  if (dog.mode === 'sofa' && dog.clip === 'dog_wag') { dog.earsAt -= dt; if (dog.earsAt <= 0 && CLIP.dog_ears) { dog.clip = 'dog_ears'; dog.t = 0; dog.earsAt = 3.2; } }
   for (const k of ['tvFlash', 'tvSlam', 'remPop', 'glassPop']) S[k] = Math.max(0, (S[k] || 0) - dt * 2.4); S.tvRock = Math.max(0, S.tvRock - dt * 0.9);
   S.pressed = Math.max(0, S.pressed - dt); if (S.bonus) { S.bonus.pop = Math.max(0, S.bonus.pop - dt * 2); S.bonus.payPop = Math.max(0, (S.bonus.payPop || 0) - dt * 2); }
   for (const s of S.spin || []) s.pop = Math.max(0, s.pop - dt * 4);
@@ -530,9 +547,12 @@ function update(dt) {
   for (const p of S.plates) p.t += dt;
   for (const p of S.plates.filter(p => p.t >= 1.3)) { const c = disp.board.tins.indexOf(p.v); for (let k = 0; k < 5; k++) if (disp.tinOpen[k] && !disp.tinsShown[k] && disp.board.tins[k] === p.v) { disp.tinsShown[k] = true; break; } tvEvent(); void c; }
   S.plates = S.plates.filter(p => p.t < 1.3);
-  S.cam.z += ((S.cam.target ? 1.6 : 1) - S.cam.z) * Math.min(1, dt * (S.cam.target ? 5 : 4));
+  const zt = S.cam.target ? (S.bonus ? 1.22 : 1.6) : 1; S.cam.z += (zt - S.cam.z) * Math.min(1, dt * (S.bonus ? 1.8 : S.cam.target ? 5 : 4));
   for (const T of timers.filter(T => T.at <= S.t)) { timers.splice(timers.indexOf(T), 1); T.f(); }
   if (S.celebrate) { S.celebrate.t += dt; if (S.celebrate.t > S.celebrate.dur) S.celebrate = null; }
+  for (const g of S.tags) g.t += dt; S.tags = S.tags.filter(g => g.t < 1.1);
+  if (S.eq) S.eq.t += dt; if (S.bonus && S.bonus.extra) { S.bonus.extra.t += dt; if (S.bonus.extra.t > 1.8) S.bonus.extra = null; }
+  if (S.bonusEnd) { S.bonusEnd.t += dt; if (S.bonusEnd.t > S.bonusEnd.dur && S.bonusEnd.done) { const f = S.bonusEnd.done; S.bonusEnd.done = null; f(); } }
   if (S.phase === 'result' && !S.celebrate) { S.phaseT += dt; S.winShown = S.win * Math.min(1, S.phaseT / 0.7); if (DEMO && S.phaseT > 1.5) spin(); if (S.auto > 0 && S.phaseT > 0.8) { S.auto--; spin(); } }
   if (S.phase === 'idle') { S.phaseT += dt; if (DEMO && S.ready && S.phaseT > 0.8 && window.__allClips && !WARM.length && !S.msg) spin(); }
   if (!disp) return;
@@ -614,13 +634,16 @@ function render() {
     let tx = g.x + gw / 2, ty = g.y + g.h * 0.2; if (f.kind === 'remote') { const r = remSlot(f.slot); tx = r.x + r.d / 2; ty = r.y + r.d / 2; }
     const x = f.x0 + (tx - f.x0) * ease.inOut(kk), y = f.y0 + (ty - f.y0) * kk - Math.sin(kk * Math.PI) * H * 0.16; const d = L.rh * (0.95 - 0.3 * kk);
     draw(f.kind === 'coin' ? 'coin_m' : 'tok_remote', x - d / 2, y - d / 2, d, d, f.kind === 'coin' ? kk * 5 : 0); }
+  for (const g of S.tags) { const kk = g.t / 1.1; cx.globalAlpha = kk < 0.7 ? 1 : Math.max(0, 1 - (kk - 0.7) / 0.3); label(g.s, g.x, g.y - L.rh * (0.5 + 0.9 * ease.out(Math.min(1, kk * 1.6))), Math.max(16, L.rh * 0.42), '#FFC72C'); cx.globalAlpha = 1; }
   // screen space
   cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (S.eq) drawEq();
   for (const p of S.past) { const kk = p.t / 0.55, c0x = W / 2, c0y = (H - L.barH) * 0.45; const sc = L.cw * (0.6 + kk * 1.5);
     draw(p.im, c0x + p.dx * W * 0.6 * kk - sc / 2, c0y + p.dy * H * 0.5 * kk + kk * kk * H * 0.3 - sc / 2, sc, null, p.a + p.rot * kk); }
   if (S.bonus) drawBonusHud();
   if (S.title) { const tt = S.title.t, im = IMG[S.title.n]; const w = Math.min(W * 0.9, 700) * (tt < 0.25 ? 1.8 - 0.8 * ease.out(tt / 0.25) : 1); draw(im, W / 2 - w / 2, (H - L.barH) * 0.42 - w * im.height / im.width / 2, w); }
   drawBar();
+  if (S.bonusEnd) drawBonusEnd();
   if (S.celebrate) drawCelebrate();
   if (S.replayMode && S.phase !== 'splash' && !S.panel) { const pw = Math.min(W * 0.42, 220), ph = 46, ry = H - L.barH - ph - 6; plate(8, ry, pw, ph); label(T.replayTitle, 8 + pw / 2, ry + 6, 13, '#A87A1C'); label(fmtMoney(params.amount || 0, S.currency) + ' · ' + (MODE_NAME[params.mode] || params.mode || ''), 8 + pw / 2, ry + 22, 12, '#2A1E1A'); }
   if (S.phase === 'splash') drawSplash();
@@ -634,6 +657,35 @@ function drawSplash() {
   cx.fillStyle = 'rgba(30,21,18,0.55)'; cx.fillRect(0, 0, W, H);
   const im = IMG.logo; const w = Math.min(W * 0.86, 620, H * 0.62 * im.width / im.height) * (1 + 0.02 * Math.sin(S.t * 2.2)); const h = w * im.height / im.width; draw(im, W / 2 - w / 2, H * 0.4 - h / 2, w, h);
   const k = 0.5 + 0.5 * Math.sin(S.t * 3.5); label(S.ready || S.replay || S.replayErr ? 'TAP TO START' : 'LOADING…', W / 2, Math.min(H * 0.4 + h / 2 + 18, H - Math.min(30, W * 0.065, H * 0.09) - 8), Math.min(30, W * 0.065, H * 0.09), k > 0.3 ? '#FFC72C' : '#FFF2D9');
+}
+// SG-01: the sum of a round or a drop, on a plate over the tool windows: coins x TV = what it pays (from the book, never decided here)
+function drawEq() {
+  const e = S.eq, k = Math.min(1, e.t / 0.22), w = 5 * L.cw * 1.02, h = Math.max(54, L.ww * 1.02), x = L.bx + 2.5 * L.cw - w / 2, y = L.wy - (h - L.ww) / 2;
+  const sc = 0.7 + 0.3 * ease.back(k); cx.save(); cx.translate(x + w / 2, y + h / 2); cx.scale(sc, sc); cx.translate(-(x + w / 2), -(y + h / 2)); cx.globalAlpha = Math.min(1, k * 1.5);
+  plate(x, y, w, h); const b = bet() / 1e6;
+  labelFit(e.head === 'THIS ROUND' ? 'THIS ROUND: COINS × TV' : e.head + ': NEW COINS × TV', x + w / 2, y + h * 0.13, h * 0.26, w * 0.86, '#A87A1C');
+  labelFit(`${money(e.coins * b)}  ×  x${e.tv}  =  ${e.pay > 0 ? '+' : ''}${money(e.pay * b)}`, x + w / 2, y + h * 0.45, h * 0.38, w * 0.9, e.pay > 0 ? '#2A1E1A' : '#7A4E32');
+  cx.restore(); cx.globalAlpha = 1;
+}
+// SHARED-08: the bonus ends on its money total, with every drop's sum listed (tap to move on)
+function drawBonusEnd() {
+  const e = S.bonusEnd, k = Math.min(1, e.t / 0.3), n = e.rows.length, b = bet() / 1e6;
+  cx.fillStyle = `rgba(30,21,18,${0.6 * k})`; cx.fillRect(0, 0, W, H);
+  const pw = L.portrait ? Math.min(W * 0.94, 560) : Math.min(W * 0.5, 600, H * 0.95);
+  let fs = clamp(H * 0.05, 18, 44), rs = clamp(H * 0.032, 12, 26);
+  const need = () => fs * 1.5 + fs * 1.8 + n * rs * 1.3 + rs * 2.6 + fs * 0.8; while (need() > (H - L.barH) * 0.94 && rs > 10) { rs *= 0.92; fs *= 0.95; }
+  const ph = need(), x = W / 2 - pw / 2, y = Math.max(4, (H - L.barH) * 0.5 - ph / 2), sc = 0.8 + 0.2 * ease.back(k);
+  cx.save(); cx.translate(W / 2, y + ph / 2); cx.scale(sc, sc); cx.translate(-W / 2, -(y + ph / 2));
+  plate(x, y, pw, ph);
+  labelFit(TIER_NAME[e.tier] + ' TOTAL', W / 2, y + fs * 0.45, fs, pw * 0.86, '#A87A1C');
+  const tot = Math.min(e.total, MAX_WIN) * b, cnt = Math.min(1, e.t / 0.9);
+  digitsMoney(tot * cnt * 1e6, W / 2, y + fs * 1.5 + fs * 0.75, fs * 1.4, pw * 0.8, cnt < 1);
+  let yy = y + fs * 3.4; cx.fillStyle = 'rgba(168,122,28,0.45)'; cx.fillRect(x + pw * 0.08, yy - rs * 0.35, pw * 0.84, 2);
+  e.rows.forEach((r, i) => { const ry = yy + i * rs * 1.3;
+    leftFit(`DROP ${i + 1}`, x + pw * 0.08, ry, rs, pw * 0.2, '#A87A1C');
+    labelFit(`${money(r.coins * b)} × x${r.tv} = ${money(r.pay * b)}`, x + pw * 0.6, ry, rs, pw * 0.66, r.pay > 0 ? '#2A1E1A' : '#7A4E32'); });
+  label('NEW COINS × TV AFTER EACH DROP · TAP TO CONTINUE', W / 2, yy + n * rs * 1.3 + rs * 0.5, Math.max(10, rs * 0.7), '#7A4E32');
+  cx.restore();
 }
 function drawCelebrate() {
   const c = S.celebrate, k = c.t, out = Math.max(0, (k - (c.dur - 0.45)) / 0.45);
@@ -665,7 +717,9 @@ function drawTV() {
   cx.globalAlpha = 0.12; cx.fillStyle = '#2E7D7A'; for (let q = 0; q < scr.h; q += Math.max(3, scr.h / 40)) cx.fillRect(scr.x, scr.y + q + (S.t * 30 % 3), scr.w, 1);
   cx.restore(); cx.globalAlpha = 1;
   const v = window.__tvForce || (disp ? tvValue() : 1); const ds = 1 + 0.9 * S.tvSlam * S.tvSlam;            // the digit slams in
-  digits('x' + (v >= 10000 ? v.toLocaleString('en-US') : String(v)), scr.x + scr.w / 2, scr.y + scr.h / 2, Math.min(scr.h * 0.7 * ds, scr.h * 1.1), scr.w * 0.95 * Math.min(ds, 1.25));   // no comma below 10,000: bigger digits
+  // SG-01: the TV says what it multiplies (in the bonus, only the coins each new drop digs up)
+  labelFit(S.bonus ? 'NEW COINS' : 'COINS', scr.x + scr.w / 2, scr.y + scr.h * 0.04, Math.max(11, scr.h * 0.17), scr.w * 0.9, '#FFC72C');
+  digits('x' + (v >= 10000 ? v.toLocaleString('en-US') : String(v)), scr.x + scr.w / 2, scr.y + scr.h * 0.6, Math.min(scr.h * 0.58 * ds, scr.h * 0.95), scr.w * 0.95 * Math.min(ds, 1.25));   // no comma below 10,000: bigger digits
   cx.restore();
 }
 function drawRemotes() {
@@ -686,9 +740,10 @@ function drawBonusHud() {
   const b = S.bonus, pw = Math.min(W * 0.46, 300), ph = pw * 0.36, x = L.portrait ? W * 0.5 - pw / 2 : Math.min(L.bx - pw - 12, W * 0.27), y = L.portrait ? L.wy - ph - 4 : 8;
   const k = 1 + 0.15 * (b.payPop || 0); cx.save(); cx.translate(x + pw / 2, y + ph / 2); cx.scale(k, k); cx.translate(-(x + pw / 2), -(y + ph / 2));
   plate(x, y, pw, ph); label('BONUS WIN', x + pw * 0.3, y + ph * 0.16, ph * 0.26, '#A87A1C'); digitsMoney(Math.min(b.total, MAX_WIN) * bet(), x + pw * 0.3, y + ph * 0.62, ph * 0.42, pw * 0.5);
-  label('DROPS', x + pw * 0.8, y + ph * 0.16, ph * 0.26, '#A87A1C'); digits(String(Math.max(0, b.left)), x + pw * 0.8, y + ph * 0.62, ph * 0.5 * (1 + 0.4 * b.pop));
+  if (b.extra) labelFit(`+${b.extra.n} DROP${b.extra.n > 1 ? 'S' : ''}!`, x + pw * 0.8, y + ph * 0.12, ph * 0.3 * (1 + 0.25 * Math.max(0, 1 - b.extra.t * 3)), pw * 0.38, '#C8483A'); else label('DROPS', x + pw * 0.8, y + ph * 0.16, ph * 0.26, '#A87A1C'); digits(String(Math.max(0, b.left)), x + pw * 0.8, y + ph * 0.62, ph * 0.5 * (1 + 0.4 * b.pop));
   cx.restore();
 }
+function winMicro() { let m = Math.round(S.winShown * 1e6); if (S.winShown < S.win) { const u = 10 ** (6 - Math.min(6, curMeta(S.currency).decimals)); m = Math.floor(m / u) * u; } return m; }
 // bet bar: balance + bet with -/+ left, win centre, turbo / PLAY / auto right; BUY on the bar; every icon labelled
 const HIT = [];
 function btn(n, x, y, d, glyph, lab, id, ls) { draw(n, x - d / 2, y, d, d); if (glyph) label(glyph, x, y + d * 0.16, d * 0.56); if (lab) label(lab, x, y + d + 1, ls || Math.max(10, d * 0.24), '#FFC72C'); HIT.push({ id, x: x - d / 2, y, w: d, h: d + (lab ? 12 : 0) }); }
@@ -696,22 +751,23 @@ function drawBar() {
   HIT.length = 0;
   const y = H - L.barH, P = IMG.plank; const ph = L.barH * 1.28, s = ph / P.height; let pw = P.width * s; if (pw < W * 1.12) pw = W * 1.12;
   blit(P, (W - pw) / 2, y - L.barH * 0.16, pw, ph);
-  if (S.replayMode) { label(T.rp.win, W / 2, y + L.barH * 0.15, 14, '#FFC72C'); label(fmtMoney(Math.round(S.winShown * 1e6), S.currency), W / 2, y + L.barH * 0.15 + 18, 24); return; }
+  if (S.replayMode) { label(T.rp.win, W / 2, y + L.barH * 0.15, 14, '#FFC72C'); label(fmtMoney(winMicro(), S.currency), W / 2, y + L.barH * 0.15 + 18, 24); return; }
   const b = L.barH, pr = S.pressed > 0, playLab = S.social ? 'PLAY' : 'PLAY';
-  const live = S.ready || S.replayMode, balT = live ? fmtBalance(Math.round(S.balance * 1e6), S.currency) : '', betT = live ? fmtMoney(bet(), S.currency) : '', winT = live ? fmtMoney(Math.round(S.winShown * 1e6), S.currency) : '';
+  const live = S.ready || S.replayMode, balT = live ? fmtBalance(Math.round(S.balance * 1e6), S.currency) : '', betT = live ? fmtMoney(bet(), S.currency) : '', winT = live ? fmtMoney(winMicro(), S.currency) : '';
   if (L.portrait) {
     const lab = 12, val = 22;
     label('BALANCE', W * 0.19, y + 4, lab, '#FFC72C'); labelFit(balT, W * 0.19, y + 4 + lab + 2, val, W * 0.3);
     label('WIN', W * 0.45, y + 4, lab, '#FFC72C'); labelFit(winT, W * 0.45, y + 4 + lab + 2, val * 1.1, W * 0.19);
     btn('ui_rb2', W * 0.66, y + 3, 40, '»', 'TURBO', 'turbo', 9);
     btn('ui_sq0', W * 0.065, y + b * 0.5, 40, '≡', 'MENU', 'menu', 9);
+    btn(S.sound ? 'ui_rb2' : 'ui_rb0', W - 30, 6, 36, S.sound ? '♪' : '✕', S.sound ? 'SOUND' : 'MUTED', 'sound', 9);   // portrait: top-right corner, clear of the WIN value
     btn('ui_rb0', W * 0.175, y + b * 0.52, 40, '−', null, 'minus'); btn('ui_rb1', W * 0.445, y + b * 0.52, 40, '+', null, 'plus');
     label(T.bet, W * 0.31, y + b * 0.5, lab, '#FFC72C'); labelFit(betT, W * 0.31, y + b * 0.5 + lab + 2, val, W * 0.17);
     btn('ui_sq0', W * 0.585, y + b * 0.5, 40, '★', T.buy, 'buy', 9);
     btn('ui_rb3', W * 0.70, y + b * 0.5, 40, '↻', S.auto ? String(S.auto) : 'AUTO', 'auto', 9);
     const pd = b * 0.84; draw(pr ? 'ui_play_down' : 'ui_play', W * 0.87 - pd / 2, y + b * 0.5 - pd / 2, pd, pd); label(playLab, W * 0.87, y + b * 0.5 - pd * 0.13, pd * 0.25); HIT.push({ id: 'play', x: W * 0.87 - pd / 2, y: y + b * 0.5 - pd / 2, w: pd, h: pd });
   } else if (H < 300) {
-    // pop-out windows (Engine's 400x225): one slim row, every control inside the screen and labelled
+    // pop-out windows (the platform's 400x225): one slim row, every control inside the screen and labelled
     const d = Math.min(30, b * 0.66), lab = 8, val = 12, ty = y + b * 0.06, cy = y + (b - d) / 2 - 3;
     btn('ui_sq0', W * 0.05, cy, d, '≡', 'MENU', 'menu', lab);
     label('BALANCE', W * 0.16, ty, lab, '#FFC72C'); labelFit(balT, W * 0.16, ty + lab + 2, val, W * 0.13);
@@ -723,15 +779,16 @@ function drawBar() {
     const pd = Math.min(b * 1.05, 46); draw(pr ? 'ui_play_down' : 'ui_play', W * 0.83 - pd / 2, y + b * 0.5 - pd * 0.55, pd, pd); label(playLab, W * 0.83, y + b * 0.5 - pd * 0.55 + pd * 0.37, pd * 0.25); HIT.push({ id: 'play', x: W * 0.83 - pd / 2, y: y + b * 0.5 - pd * 0.55, w: pd, h: pd });
     btn('ui_rb3', W * 0.945, cy, d, '↻', S.auto ? String(S.auto) : 'AUTO', 'auto', lab);
   } else {
-    const lab = Math.max(14, b * 0.19), val = Math.max(24, b * 0.36), ty = y + b * 0.08, d = Math.max(48, b * 0.6);
-    btn('ui_sq0', W * 0.035, y + b * 0.04, d * 0.9, '≡', 'MENU', 'menu', lab * 0.8);
+    const lab = Math.max(17, b * 0.22), val = Math.max(28, b * 0.4), ty = y + b * 0.06, d = Math.max(48, b * 0.6);
+    btn('ui_sq0', W * 0.035, y + b * 0.04, d * 0.9, '≡', 'MENU', 'menu', lab * 0.82);
     label('BALANCE', W * 0.12, ty, lab, '#FFC72C'); labelFit(balT, W * 0.12, ty + lab + 3, val, W * 0.095);   // long currencies shrink, never touch the − button
     btn('ui_rb0', W * 0.21, ty + 4, d * 0.85, '−', null, 'minus'); btn('ui_rb1', W * 0.345, ty + 4, d * 0.85, '+', null, 'plus');
     label(T.bet, W * 0.2775, ty, lab, '#FFC72C'); labelFit(betT, W * 0.2775, ty + lab + 3, val, Math.min(W * 0.135 - d * 0.85 - 8, W * 0.09));
-    btn('ui_sq0', W * 0.41, y + b * 0.04, d * 0.9, '★', T.buy, 'buy', lab * 0.8);
-    label('WIN', W * 0.53, ty, lab, '#FFC72C'); labelFit(winT, W * 0.53, ty + lab + 3, val * 1.15, W * 0.2);
-    btn('ui_rb2', W * 0.765, y + b * 0.04, d * 0.9, '»', 'TURBO', 'turbo', lab * 0.8);
-    btn('ui_rb3', W * 0.955, y + b * 0.04, d * 0.9, '↻', S.auto ? String(S.auto) : 'AUTO', 'auto', lab * 0.8);
+    btn('ui_sq0', W * 0.41, y + b * 0.04, d * 0.9, '★', T.buy, 'buy', lab * 0.82);
+    label('WIN', W * 0.535, ty, lab, '#FFC72C'); labelFit(winT, W * 0.535, ty + lab + 3, val * 1.1, W * 0.17);
+    btn(S.sound ? 'ui_rb2' : 'ui_rb0', W * 0.665, y + b * 0.04, d * 0.9, S.sound ? '♪' : '✕', S.sound ? 'SOUND' : 'MUTED', 'sound', lab * 0.82);
+    btn('ui_rb2', W * 0.765, y + b * 0.04, d * 0.9, '»', 'TURBO', 'turbo', lab * 0.82);
+    btn('ui_rb3', W * 0.955, y + b * 0.04, d * 0.9, '↻', S.auto ? String(S.auto) : 'AUTO', 'auto', lab * 0.82);
     const pd = Math.max(56, b * 1.3); draw(pr ? 'ui_play_down' : 'ui_play', W * 0.86 - pd / 2, y + b * 0.5 - pd * 0.6, pd, pd); label(playLab, W * 0.86, y + b * 0.5 - pd * 0.6 + pd * 0.37, pd * 0.25); HIT.push({ id: 'play', x: W * 0.86 - pd / 2, y: y + b * 0.5 - pd * 0.6, w: pd, h: pd });
   }
   const t = L.sofaTag; HIT.push({ id: 'sofa', x: t.x, y: t.y, w: t.w, h: t.h });
@@ -800,6 +857,7 @@ function drawPanel() {
     else if (S.replay) { const bw = Math.min(pw * 0.7, 300), bh = Math.min(56, ph * 0.15), bx = W / 2 - bw / 2, by = y + ph * (tiny ? 0.7 : 0.72); plate(bx, by, bw, bh); label(p.end ? 'PLAY AGAIN' : 'START REPLAY', W / 2, by + bh * 0.26, bh * 0.42, '#C8483A'); HIT.push({ id: 'startReplay', x: bx, y: by, w: bw, h: bh }); }
     label(T.replayNote, W / 2, y + ph * (tiny ? 0.88 : 0.88), fs * (tiny ? 0.42 : 0.48), '#7A4E32');
   }
+  if (p.kind === 'buy' || p.kind === 'sofa' || p.kind === 'menu') { const d = clamp(Math.min(pw, ph) * 0.11, 34, 60); btn('ui_rb0', x + pw - d * 0.62, y + d * 0.12, d, '✕', null, 'xclose'); }
   for (let i = n0; i < HIT.length; i++) HIT[i].panel = true;
 }
 
@@ -808,6 +866,7 @@ cv.addEventListener('pointerdown', e => {
   audioUnlock();
   const x = e.clientX, y = e.clientY;
   if (S.phase === 'splash') { if (!S.ready && !S.replay) return; audioUnlock(); music('music_room'); S.phase = 'idle'; S.phaseT = 0; if (params.replay) S.panel = { kind: 'replay', end: false }; return; }
+  if (S.bonusEnd) { if (S.bonusEnd.t > 0.6) S.bonusEnd.t = S.bonusEnd.dur; return; }
   if (S.celebrate) { S.celebrate.t = Math.max(S.celebrate.t, S.celebrate.dur - 0.4); return; }
   const h = [...HIT].reverse().find(r => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h && (!S.panel || r.panel));
   if (!h) return; const id = h.id; sfx('click'); const free = S.phase === 'idle' || S.phase === 'result';
@@ -833,6 +892,7 @@ cv.addEventListener('pointerdown', e => {
   else if (id === 'buy' && free && !S.jur.disabledBuyFeature) S.panel = { kind: 'buy' };
   else if (id === 'sofa' && free) S.panel = { kind: 'sofa' };
   else if (id === 'menu') S.panel = { kind: 'menu' };
+  else if (id === 'sound') setSoundOn(!S.sound);
 });
 addEventListener('keydown', e => { if (e.code === 'Space' && !S.jur.disabledSpacebar) { e.preventDefault(); if (!S.panel && S.phase !== 'splash' && rulesDiv.style.display !== 'block') spin(); } });
 

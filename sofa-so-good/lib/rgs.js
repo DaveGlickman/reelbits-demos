@@ -1,4 +1,4 @@
-// Engine RGS client (ported from Cart Wars' rgs.ts). Amounts are integers with 6 decimals (1_000_000 = 1.00).
+// RGS client (ported from Cart Wars' rgs.ts). Amounts are integers with 6 decimals (1_000_000 = 1.00).
 import { params, rgsUrl } from './params.js';
 
 export class RgsError extends Error {
