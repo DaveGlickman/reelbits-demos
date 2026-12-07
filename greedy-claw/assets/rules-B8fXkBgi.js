@@ -1,4 +1,4 @@
-import{M as i,V as r}from"./index-CjGJQDKh.js";const l=e=>`${(e/100).toLocaleString("en-US",{maximumFractionDigits:2})}x`;function c(e){const o=i.map(t=>`<tr><td>${t.name}</td><td>${t.cost}x</td><td>${t.rtp}</td><td>${t.max.toLocaleString("en-US")}x</td></tr>`).join(""),a=(t,n,s)=>`<tr><td><span class="capdot ${s}"></span>${t}</td><td>${n}</td><td>${r[s].map(l).join(", ")}</td></tr>`;return`
+import{M as i,V as r}from"./index-cuoRId8F.js";const l=e=>`${(e/100).toLocaleString("en-US",{maximumFractionDigits:2})}x`;function c(e){const o=i.map(t=>`<tr><td>${t.name}</td><td>${t.cost}x</td><td>${t.rtp}</td><td>${t.max.toLocaleString("en-US")}x</td></tr>`).join(""),a=(t,n,s)=>`<tr><td><span class="capdot ${s}"></span>${t}</td><td>${n}</td><td>${r[s].map(l).join(", ")}</td></tr>`;return`
 <h3>How to play</h3>
 <p>Choose a machine, set your ${e.amount}, then press <b>DROP</b> (or the space bar, or tap the glass). Each round's capsule pile is poured in before you drop and stays exactly as you see it: the claw drives itself to the capsules it takes, and only the capsules it touches move.</p>
 <ol>
