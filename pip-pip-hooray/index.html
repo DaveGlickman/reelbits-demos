@@ -52,11 +52,17 @@ canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block;
 #replaytag div { background: #f6e7c6; color: #3b2230; border-radius: 8px; padding: 0.25em 0.6em; font-size: clamp(10px, 1.8vmin, 17px); line-height: 1.25; }
 @media (max-height: 320px) { #panel .board { max-height: 98vh; } #panel .board > * { padding: 0.2em 0.6em; } #panel h2 { font-size: 15px; } #panel p, #panel td, #panel th, #panel small { font-size: 10px; } #panel .btn { font-size: 12px; padding: 0.15em 0.8em; } #panel .scroll { max-height: 60vh; } #panel .row { padding: 0.25em; } }
 .hit { position: absolute; pointer-events: auto; cursor: pointer; border-radius: 30%; -webkit-tap-highlight-color: transparent; }
+/* fix round 6 Dec: no browser focus box on any control; plain end-of-round line (no win / bought-mode total) */
+*:focus, *:focus-visible { outline: none !important; }
+button, .hit, .wind, .lbl { -webkit-tap-highlight-color: transparent; }
+#endline { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; pointer-events: none; color: #fff4dc; paint-order: stroke fill; -webkit-text-stroke: 0.22em #3b2230; letter-spacing: 0.04em; display: none; }
+.lbl.sign.pick { color: transparent; -webkit-text-stroke: 0; }
+.lbl.muted span { opacity: 0.55; text-decoration: line-through; text-decoration-thickness: 0.12em; }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="ui"></div>
-<script type="module" src="main.js"></script>
+<script type="module" src="main.js?v=mxck027e"></script>
 </body>
 </html>
