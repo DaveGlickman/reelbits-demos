@@ -4,6 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <!--load-guard-v1--><script>(function(){var f=window.fetch.bind(window);window.fetch=function(u,o){var t=0,g=!o||!o.method||String(o.method).toUpperCase()==="GET";function w(){t++;return new Promise(function(z){setTimeout(z,700*t)})}function go(){return f(u,o).then(function(r){if(g&&r.status>=500&&t<2)return w().then(go);return r},function(e){if(g&&t<2)return w().then(go);throw e})}return go()}})();</script><script src="./demo-rgs.js"></script><script>(function(){var q=location.search;if(/[?&]rgs_url=/.test(q)||/[?&]sessionID=/.test(q)&&!/sessionID=demo/.test(q))return;if(!window.__lgRetry){window.__lgRetry=1;document.write('<script src="./demo-rgs.js?retry=1"><\/script><script>(function(){if(!/[?&]rgs_url=/.test(location.search)){try{if(!sessionStorage.lgReload){sessionStorage.lgReload=1;location.reload()}}catch(e){}}else{try{sessionStorage.removeItem("lgReload")}catch(e){}}})()<\/script>')}})();</script>
 <title>Sofa So Good</title>
+<link rel="preload" as="image" href="./atlas/loader_logo.webp" fetchpriority="high">
 <link rel="icon" href="data:,">
 <style>
 @font-face { font-family: 'Lilita'; src: url('./lilita-one-latin-400-normal.woff2') format('woff2'); font-display: block; }
@@ -31,5 +32,12 @@ canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; }
   #rules .in { font-size: 12px; inset: 0 0 38px 0; padding: 2px 6px 4px; }
   #rules .close { font-size: 14px; min-height: 32px; min-width: 90px; padding: 4px 14px; bottom: 4px; border-width: 2px; }
 }
+#boot { position: fixed; inset: 0; z-index: 4; background: #2A1E1A; pointer-events: none; }
+#boot .lg { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); width: min(86vw, 620px, 84vh); }
+#boot img { display: block; width: 100%; height: auto; aspect-ratio: 640 / 472; }
+#boot .bar { position: absolute; left: 50%; top: calc(100% + min(3vh, 22px)); transform: translateX(-50%); width: 46%; height: 10px;
+  background: #3D2B24; border: 3px solid #FFF2D9; border-radius: 10px; overflow: hidden; }
+#boot .bar i { position: absolute; top: 0; bottom: 0; left: 0; width: 34%; background: #FFC72C; border-radius: 6px; animation: bootslide 1.3s ease-in-out infinite alternate; }
+@keyframes bootslide { from { transform: translateX(0); } to { transform: translateX(194%); } }
 </style></head>
-<body><canvas id="c"></canvas><div id="rules"><div class="in"></div><button class="close">CLOSE</button></div><script type="module" src="./main.js"></script></body></html>
+<body><div id="boot"><div class="lg"><img src="./atlas/loader_logo.webp" alt="" fetchpriority="high" decoding="async"><div class="bar"><i></i></div></div></div><canvas id="c"></canvas><div id="rules"><div class="in"></div><button class="close">CLOSE</button></div><script>(function(){var b=document.getElementById('boot');function w(){if(window.__frames>0){b.parentNode&&b.parentNode.removeChild(b);return}requestAnimationFrame(w)}requestAnimationFrame(w)})();</script><script type="module" src="./main.js"></script></body></html>
