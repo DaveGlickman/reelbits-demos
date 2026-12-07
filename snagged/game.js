@@ -310,10 +310,10 @@ function burstDebris(it) {
   for (let i = 0; i < 4; i++) debris.push({ name: names[i % 3], u: it.u, v: it.v, vu: R(-1.6, 1.6), vv: R(-1.8, -0.4), rot: R(0, 6), vr: R(-8, 8), t0: GT, life: 900, s: R(0.16, 0.24) });
   addFx(['silt_1', 'silt_2', 'silt_3'], it.u, it.v, 0.9, 420);
 }
-function pop(textv, x, y, col = C.lantern, size = 1, msg = false) {
+function pop(textv, x, y, col = C.lantern, size = 1, msg = false, life = 900) {
   // (fix round 6 Dec, SN-03) one tag at a time beside the net's mouth: a new catch replaces the last tag, so tags never pile up.
   // Messages (not enough balance, connection) sit over the middle of the board instead.
-  if (msg) { pops = pops.filter(p => !p.msg); pops.push({ text: textv, x: L.boardX + L.boardW / 2, y: L.waterTop + L.waterH * 0.45, t0: GT, col, size, msg: true }); return; }
+  if (msg) { pops = pops.filter(p => !p.msg); pops.push({ text: textv, x: L.boardX + L.boardW / 2, y: L.waterTop + L.waterH * 0.45, t0: GT, col, size, msg: true, life }); return; }
   pops = pops.filter(p => p.msg);
   const px = L.portrait ? L.netX - L.netW * 0.9 : L.netX, py = L.portrait ? L.netTop + L.netH * 0.3 : L.netTop + L.netH * 0.3;
   pops.push({ text: textv, x: px, y: py, t0: GT, col, size: size * (L.portrait ? 1 : 1.35) });
@@ -581,6 +581,7 @@ const giantChest = () => chests.length === 1 && chests[0].giant ? chests[0] : nu
 // ---------------------------------------------------------------- a whole book: base round, then the bonus if it triggered
 async function playBook(events, payout, cost = 1) {
   busy = true; skipping = false; banner = null; win.value = 0; win.shown = 0; crate.lures = 0; crate.mult = 1;
+  pops = pops.filter(p => !p.msg); // the last round's NOTHING BITING line goes as the next round starts
   await emptyNet();
   for (const e of events) {
     if (e.type === 'round') {
@@ -600,7 +601,9 @@ async function playBook(events, payout, cost = 1) {
   const celebrate = win.value >= 20 && win.value > cost;
   if (bonusState) await bonusTotal(SCENES[bonusState.scene].name, celebrate);
   else if (celebrate) await bigWin(crate.contents.some(c => c.n === 'whopper') ? 'WHOPPER!' : 'BIG CATCH!');
-  else if (win.value > 0) sfx(win.value < 2 ? 'win_s' : 'win_m', { vol: 0.8 });
+  // (fix round pass 2, 7 Dec) every base round ends on one plain line over the board: the amount paid, or NO WIN
+  else if (win.value > 0) { sfx(win.value < 2 ? 'win_s' : 'win_m', { vol: 0.8 }); pop('WIN ' + fmtM(win.value), 0, 0, C.lantern, 0.8, true, 2200); }
+  else pop('NO WIN', 0, 0, C.cream, 0.8, true, 2200);
   if (bonusState) { bonusState = null; spot = SCENES[curSpot]; buildBg(); chests = makeChests([null, null, null, null, null]); music('music_harbour'); }
   busy = false;
 }
@@ -1171,8 +1174,8 @@ function drawConnErr() {
   para(connErr, px + pw * 0.1, py + ph * 0.45, pw * 0.8, Math.max(10, ph * 0.075));
 }
 function drawPops() {
-  pops = pops.filter(p => GT - p.t0 < 900);
-  pops.forEach(p => { const k = (GT - p.t0) / 900, s = L.rowH * 0.3 * p.size * (k < 0.15 ? E.back(k / 0.15) : 1) * (k > 0.8 ? (1 - k) / 0.2 : 1); text(p.text, p.x, p.y - k * L.rowH * 0.7, s, p.col); });
+  pops = pops.filter(p => GT - p.t0 < (p.life || 900));
+  pops.forEach(p => { const k = (GT - p.t0) / (p.life || 900), s = L.rowH * 0.3 * p.size * (k < 0.15 ? E.back(k / 0.15) : 1) * (k > 0.8 ? (1 - k) / 0.2 : 1); text(p.text, p.x, p.y - k * L.rowH * 0.7, s, p.col); });
 }
 function render() {
   g.setTransform(DPR, 0, 0, DPR, 0, 0); g.imageSmoothingQuality = 'high';
@@ -1504,6 +1507,9 @@ load().then(async () => {
   if (CAPTURE) { render(); bootDone(); document.title = 'Snagged! ready'; return; }
   let last = performance.now();
   const loop = now => { const dt = Math.min(50, now - last); last = now; step(dt); requestAnimationFrame(loop); };
+  // (fix round pass 2, 7 Dec) draw the first frame now, so the scene is already on the canvas when the loading screen slides away
+  // (no blank frame even where the page is hidden and animation frames are held back)
+  render();
   requestAnimationFrame(loop);
   bootDone(); document.title = 'Snagged! ready';
   if (resume) {
