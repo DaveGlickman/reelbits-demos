@@ -431,6 +431,8 @@ async function playRound(state, payoutX, cost = 1) {
   S.win = payoutX * bet() / 1e6; S.phase = 'result'; S.phaseT = 0;
   const over = payoutX > cost;   // SHARED-07: no banner, coin shower or cheer unless the win is more than the price paid
   if (payoutX >= 10 && over) { const tier = payoutX >= 25000 ? 'MAX WIN' : payoutX >= 250 ? 'MEGA WIN' : payoutX >= 50 ? 'HUGE WIN' : 'BIG WIN'; S.celebrate = { tier, x: payoutX, money: S.win, t: 0, dur: tier === 'BIG WIN' ? 3.2 : tier === 'HUGE WIN' ? 4.2 : 5.2 }; gazPlay('fist'); }
+  // pass 2: every round ends on a plain line: NO WIN on a loss, the paid amount on a win (a base win keeps its THIS ROUND sum)
+  if (!S.eq) S.eq = { plain: S.win > 0 ? 'WIN ' + money(S.win) : 'NO WIN', t: 0 };
   if (S.win === 0) { deadReaction(); sfx('nowin', 1, 0.6); } else if (!over) sfx('win_s'); else { sfx(payoutX >= 20 ? 'win_b' : payoutX >= 3 ? 'win_m' : 'win_s'); if (payoutX >= 5 && isSnore()) gazPlay('fist'); }
 }
 function deadReaction() {
@@ -464,7 +466,7 @@ async function playBonus(e, triggered) {
   }
   // SHARED-08: every bonus ends on its money total, with the sum of every drop (tap to move on)
   await wait(0.4); S.eq = null;
-  S.bonusEnd = { tier, total: b.win, rows: ledger, t: 0, dur: S.turbo ? 2.4 : 4.2 };
+  S.bonusEnd = { tier, total: b.win, rows: ledger, t: 0, dur: S.turbo ? 3.4 : 6.5 }; // pass 2: held longer (was 4.2 s / 2.4 s turbo) so the total reads before the win banner
   await new Promise(ok => { S.bonusEnd.done = ok; });
   S.bonusEnd = null; S.scene = 'room'; S.tier = null; S.bonus = null; music('music_room');
   // SHARED-11: the room comes back on a fresh sofa, so the bonus TV number does not stay on screen after it has been paid
@@ -663,6 +665,7 @@ function drawEq() {
   const e = S.eq, k = Math.min(1, e.t / 0.22), w = 5 * L.cw * 1.02, h = Math.max(54, L.ww * 1.02), x = L.bx + 2.5 * L.cw - w / 2, y = L.wy - (h - L.ww) / 2;
   const sc = 0.7 + 0.3 * ease.back(k); cx.save(); cx.translate(x + w / 2, y + h / 2); cx.scale(sc, sc); cx.translate(-(x + w / 2), -(y + h / 2)); cx.globalAlpha = Math.min(1, k * 1.5);
   plate(x, y, w, h); const b = bet() / 1e6;
+  if (e.plain) { labelFit(e.plain, x + w / 2, y + h * 0.26, h * 0.5, w * 0.86, e.plain === 'NO WIN' ? '#7A4E32' : '#2A1E1A'); cx.restore(); cx.globalAlpha = 1; return; }
   labelFit(e.head === 'THIS ROUND' ? 'THIS ROUND: COINS × TV' : e.head + ': NEW COINS × TV', x + w / 2, y + h * 0.13, h * 0.26, w * 0.86, '#A87A1C');
   labelFit(`${money(e.coins * b)}  ×  x${e.tv}  =  ${e.pay > 0 ? '+' : ''}${money(e.pay * b)}`, x + w / 2, y + h * 0.45, h * 0.38, w * 0.9, e.pay > 0 ? '#2A1E1A' : '#7A4E32');
   cx.restore(); cx.globalAlpha = 1;
@@ -679,7 +682,7 @@ function drawBonusEnd() {
   plate(x, y, pw, ph);
   labelFit(TIER_NAME[e.tier] + ' TOTAL', W / 2, y + fs * 0.45, fs, pw * 0.86, '#A87A1C');
   const tot = Math.min(e.total, MAX_WIN) * b, cnt = Math.min(1, e.t / 0.9);
-  digitsMoney(tot * cnt * 1e6, W / 2, y + fs * 1.5 + fs * 0.75, fs * 1.4, pw * 0.8, cnt < 1);
+  if (tot > 0) digitsMoney(tot * cnt * 1e6, W / 2, y + fs * 1.5 + fs * 0.75, fs * 1.4, pw * 0.8, cnt < 1); else labelFit('NO WIN', W / 2, y + fs * 1.5, fs * 1.3, pw * 0.8, '#7A4E32'); // never a $0.00 total
   let yy = y + fs * 3.4; cx.fillStyle = 'rgba(168,122,28,0.45)'; cx.fillRect(x + pw * 0.08, yy - rs * 0.35, pw * 0.84, 2);
   e.rows.forEach((r, i) => { const ry = yy + i * rs * 1.3;
     leftFit(`DROP ${i + 1}`, x + pw * 0.08, ry, rs, pw * 0.2, '#A87A1C');
@@ -866,7 +869,7 @@ cv.addEventListener('pointerdown', e => {
   audioUnlock();
   const x = e.clientX, y = e.clientY;
   if (S.phase === 'splash') { if (!S.ready && !S.replay) return; audioUnlock(); music('music_room'); S.phase = 'idle'; S.phaseT = 0; if (params.replay) S.panel = { kind: 'replay', end: false }; return; }
-  if (S.bonusEnd) { if (S.bonusEnd.t > 0.6) S.bonusEnd.t = S.bonusEnd.dur; return; }
+  if (S.bonusEnd) { if (S.bonusEnd.t > 1.6) S.bonusEnd.t = S.bonusEnd.dur; return; }
   if (S.celebrate) { S.celebrate.t = Math.max(S.celebrate.t, S.celebrate.dur - 0.4); return; }
   const h = [...HIT].reverse().find(r => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h && (!S.panel || r.panel));
   if (!h) return; const id = h.id; sfx('click'); const free = S.phase === 'idle' || S.phase === 'result';
