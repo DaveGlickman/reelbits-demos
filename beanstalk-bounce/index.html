@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex, nofollow">
-<script src="./demo-rgs.js"></script>
+<!--load-guard-v1--><script>(function(){var f=window.fetch.bind(window);window.fetch=function(u,o){var t=0,g=!o||!o.method||String(o.method).toUpperCase()==="GET";function w(){t++;return new Promise(function(z){setTimeout(z,700*t)})}function go(){return f(u,o).then(function(r){if(g&&r.status>=500&&t<2)return w().then(go);return r},function(e){if(g&&t<2)return w().then(go);throw e})}return go()}})();</script><script src="./demo-rgs.js"></script><script>(function(){var q=location.search;if(/[?&]rgs_url=/.test(q)||/[?&]sessionID=/.test(q)&&!/sessionID=demo/.test(q))return;if(!window.__lgRetry){window.__lgRetry=1;document.write('<script src="./demo-rgs.js?retry=1"><\/script><script>(function(){if(!/[?&]rgs_url=/.test(location.search)){try{if(!sessionStorage.lgReload){sessionStorage.lgReload=1;location.reload()}}catch(e){}}else{try{sessionStorage.removeItem("lgReload")}catch(e){}}})()<\/script>')}})();</script>
 <title>Beanstalk Bounce</title>
   <script type="module" crossorigin src="./assets/index-CmgrBnZM.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/CanvasPool-BR4RsMjk.js">
