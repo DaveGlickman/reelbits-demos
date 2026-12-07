@@ -1,4 +1,4 @@
-import{w as y,j as x,k as g,l as h,f as _,u as p}from"./CanvasPool-BR4RsMjk.js";import{S as l}from"./GCManagedHash-C0he3mtg.js";import{u as I}from"./BatchableSprite-BuJvAQuj.js";const D={name:"texture-bit",vertex:{header:`
+import{w as y,j as x,k as g,l as h,f as _,u as p}from"./CanvasPool-uBi50sW5.js";import{S as l}from"./GCManagedHash-D1s3KjB6.js";import{u as I}from"./BatchableSprite-BdsLBUcm.js";const D={name:"texture-bit",vertex:{header:`
 
         struct TextureUniforms {
             uTextureMatrix:mat3x3<f32>,
