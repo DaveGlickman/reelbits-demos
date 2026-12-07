@@ -7,7 +7,8 @@
 <meta name="robots" content="noindex, nofollow">
 <!--load-guard-v1--><script>(function(){var f=window.fetch.bind(window);window.fetch=function(u,o){var t=0,g=!o||!o.method||String(o.method).toUpperCase()==="GET";function w(){t++;return new Promise(function(z){setTimeout(z,700*t)})}function go(){return f(u,o).then(function(r){if(g&&r.status>=500&&t<2)return w().then(go);return r},function(e){if(g&&t<2)return w().then(go);throw e})}return go()}})();</script><script src="./demo-rgs.js"></script><script>(function(){var q=location.search;if(/[?&]rgs_url=/.test(q)||/[?&]sessionID=/.test(q)&&!/sessionID=demo/.test(q))return;if(!window.__lgRetry){window.__lgRetry=1;document.write('<script src="./demo-rgs.js?retry=1"><\/script><script>(function(){if(!/[?&]rgs_url=/.test(location.search)){try{if(!sessionStorage.lgReload){sessionStorage.lgReload=1;location.reload()}}catch(e){}}else{try{sessionStorage.removeItem("lgReload")}catch(e){}}})()<\/script>')}})();</script>
 <title>Tiers of Joy</title>
-  <script type="module" crossorigin src="./assets/index-BjgP7WpI.js"></script>
+<link rel="preload" as="image" href="./ui/logo.webp" fetchpriority="high">
+  <script type="module" crossorigin src="./assets/index-BMmNT1YB.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/CanvasPool-X5NRv05G.js">
   <link rel="modulepreload" crossorigin href="./assets/Filter-D64Ooj7C.js">
   <link rel="modulepreload" crossorigin href="./assets/canvasUtils-JN24rb-9.js">
@@ -20,11 +21,11 @@
   <link rel="modulepreload" crossorigin href="./assets/Graphics-BMqEq3kz.js">
   <link rel="modulepreload" crossorigin href="./assets/TextStyle-DOqukD5i.js">
   <link rel="modulepreload" crossorigin href="./assets/localUniformBit-BOGrcT1E.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-BGipuGu8.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BKklVcUT.css">
 </head>
 <body>
 <div id="stage"></div>
-<div id="splash"><img id="logo" src="./ui/logo.webp" alt="Tiers of Joy"><div id="loadbar"><i></i></div><button id="start" class="hide">TAP TO START</button></div>
+<div id="splash"><img id="logo" src="./ui/logo.webp" alt="Tiers of Joy" width="1028" height="1080" fetchpriority="high" decoding="sync"><div id="loadbar"><i></i></div><button id="start" class="hide">TAP TO START</button></div>
 <div id="hud">
   <div id="sign"><span class="lab" id="t_total">CAKE</span><span id="total">0.00X</span><span id="sub"></span><span id="cherries"><i></i><i></i><i></i></span></div>
   <div id="recipes">
