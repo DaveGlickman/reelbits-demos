@@ -1,0 +1,304 @@
+{
+ "h": 1114,
+ "hip": 467.9,
+ "poses": {
+  "guard_a": {
+   "file": "poses/guard_a.webp",
+   "foot": [
+    316,
+    1126
+   ],
+   "head": [
+    367,
+    101
+   ],
+   "chin": [
+    430,
+    177
+   ],
+   "chest": [
+    329,
+    380
+   ],
+   "glove": [
+    557,
+    240
+   ],
+   "shoulder": [
+    329,
+    380
+   ]
+  },
+  "jab": {
+   "file": "poses/jab.webp",
+   "foot": [
+    268,
+    1097
+   ],
+   "head": [
+    330,
+    111
+   ],
+   "chin": [
+    379,
+    185
+   ],
+   "chest": [
+    268,
+    370
+   ],
+   "glove": [
+    712,
+    222
+   ],
+   "shoulder": [
+    268,
+    370
+   ]
+  },
+  "hook": {
+   "file": "poses/hook.webp",
+   "foot": [
+    355,
+    1118
+   ],
+   "head": [
+    305,
+    100
+   ],
+   "chin": [
+    380,
+    188
+   ],
+   "chest": [
+    318,
+    400
+   ],
+   "glove": [
+    643,
+    275
+   ],
+   "shoulder": [
+    318,
+    400
+   ]
+  },
+  "windup": {
+   "file": "poses/windup.webp",
+   "foot": [
+    349,
+    1076
+   ],
+   "head": [
+    410,
+    96
+   ],
+   "chin": [
+    470,
+    181
+   ],
+   "chest": [
+    361,
+    361
+   ],
+   "glove": [
+    578,
+    241
+   ],
+   "shoulder": [
+    361,
+    361
+   ]
+  },
+  "haymaker": {
+   "file": "poses/haymaker.webp",
+   "foot": [
+    304,
+    1042
+   ],
+   "head": [
+    363,
+    94
+   ],
+   "chin": [
+    445,
+    176
+   ],
+   "chest": [
+    304,
+    328
+   ],
+   "glove": [
+    714,
+    222
+   ],
+   "shoulder": [
+    304,
+    328
+   ]
+  },
+  "follow": {
+   "file": "poses/follow.webp",
+   "foot": [
+    320,
+    1034
+   ],
+   "head": [
+    459,
+    93
+   ],
+   "chin": [
+    541,
+    198
+   ],
+   "chest": [
+    343,
+    349
+   ],
+   "glove": [
+    692,
+    558
+   ],
+   "shoulder": [
+    343,
+    349
+   ]
+  },
+  "hit": {
+   "file": "poses/hit.webp",
+   "foot": [
+    438,
+    1097
+   ],
+   "head": [
+    130,
+    99
+   ],
+   "chin": [
+    253,
+    160
+   ],
+   "chest": [
+    302,
+    370
+   ],
+   "glove": [
+    623,
+    395
+   ],
+   "shoulder": [
+    302,
+    370
+   ]
+  },
+  "ropes": {
+   "file": "poses/ropes.webp",
+   "foot": [
+    482,
+    1136
+   ],
+   "head": [
+    240,
+    115
+   ],
+   "chin": [
+    316,
+    179
+   ],
+   "chest": [
+    418,
+    357
+   ],
+   "glove": [
+    686,
+    319
+   ],
+   "shoulder": [
+    418,
+    357
+   ]
+  },
+  "guard_b": {
+   "file": "poses/guard_b.webp",
+   "foot": [
+    288,
+    1061
+   ],
+   "head": [
+    441,
+    119
+   ],
+   "chin": [
+    508,
+    220
+   ],
+   "chest": [
+    356,
+    390
+   ],
+   "glove": [
+    627,
+    305
+   ],
+   "shoulder": [
+    356,
+    390
+   ]
+  },
+  "cheer": {
+   "file": "poses/cheer.webp",
+   "foot": [
+    244,
+    1146
+   ],
+   "head": [
+    207,
+    201
+   ],
+   "chin": [
+    262,
+    293
+   ],
+   "chest": [
+    225,
+    458
+   ],
+   "glove": [
+    445,
+    55
+   ],
+   "shoulder": [
+    225,
+    458
+   ],
+   "k": 1.2
+  },
+  "down": {
+   "file": "poses/down.webp",
+   "foot": [
+    584,
+    381
+   ],
+   "head": [
+    68,
+    118
+   ],
+   "chin": [
+    193,
+    93
+   ],
+   "chest": [
+    348,
+    124
+   ],
+   "glove": [
+    410,
+    298
+   ],
+   "shoulder": [
+    348,
+    124
+   ]
+  }
+ }
+}
