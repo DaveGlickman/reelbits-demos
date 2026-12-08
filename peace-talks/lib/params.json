@@ -1,0 +1,401 @@
+{
+ "rounding": "nearest",
+ "design": "v3 2026-12-07 (3 punches)",
+ "n_punches": 3,
+ "streak": [
+  1,
+  2,
+  3
+ ],
+ "daze": {
+  "dodge": 0,
+  "body": 0,
+  "jab": 0,
+  "hook": 1,
+  "upper": 2
+ },
+ "lives": 3,
+ "kd_hits": 10,
+ "stage_mult": [
+  1,
+  5,
+  25
+ ],
+ "max_win_x": 50000.0,
+ "world_peace_x": 50000.0,
+ "one_punch_ko_x": 25000.0,
+ "opponents": {
+  "steady": {
+   "punch_values_x": {
+    "body": 0.5167,
+    "jab": 1.0334,
+    "hook": 1.3434,
+    "upper": 1.6534
+   },
+   "flurry_unit_x": 0.0666,
+   "punch_chances": {
+    "dodge": 0.785,
+    "body": 0.055,
+    "jab": 0.1,
+    "upper": 0.01495,
+    "hook": 0.04505
+   },
+   "stun_at": 2,
+   "count_combo": false,
+   "flurry_hit_chance": [
+    0.42404657605098417,
+    0.38,
+    0.38
+   ],
+   "count": [
+    [
+     {
+      "label": "up4",
+      "mult": 2,
+      "weight": 2987
+     },
+     {
+      "label": "up5",
+      "mult": 3,
+      "weight": 1960
+     },
+     {
+      "label": "up6",
+      "mult": 5,
+      "weight": 1213
+     },
+     {
+      "label": "up7",
+      "mult": 10,
+      "weight": 560
+     },
+     {
+      "label": "up8",
+      "mult": 20,
+      "weight": 280
+     },
+     {
+      "label": "out",
+      "mult": 10,
+      "weight": 3000
+     }
+    ],
+    [
+     {
+      "label": "up4",
+      "mult": 2,
+      "weight": 3413
+     },
+     {
+      "label": "up5",
+      "mult": 3,
+      "weight": 2240
+     },
+     {
+      "label": "up6",
+      "mult": 5,
+      "weight": 1387
+     },
+     {
+      "label": "up7",
+      "mult": 10,
+      "weight": 640
+     },
+     {
+      "label": "up8",
+      "mult": 20,
+      "weight": 320
+     },
+     {
+      "label": "out",
+      "mult": 10,
+      "weight": 2000
+     }
+    ],
+    [
+     {
+      "label": "up4",
+      "mult": 2,
+      "weight": 4181
+     },
+     {
+      "label": "up5",
+      "mult": 3,
+      "weight": 2744
+     },
+     {
+      "label": "up6",
+      "mult": 5,
+      "weight": 1699
+     },
+     {
+      "label": "up7",
+      "mult": 10,
+      "weight": 784
+     },
+     {
+      "label": "up8",
+      "mult": 20,
+      "weight": 392
+     },
+     {
+      "label": "out",
+      "mult": 10,
+      "weight": 200
+     }
+    ]
+   ],
+   "one_punch_ko_chance": 1e-07,
+   "stunned_start_cost": 14,
+   "stunned_start_first_hit_chance": 0.590728
+  },
+  "mixed": {
+   "punch_values_x": {
+    "body": 0.5167,
+    "jab": 1.0333,
+    "hook": 1.55,
+    "upper": 1.8599
+   },
+   "flurry_unit_x": 0.0508,
+   "punch_chances": {
+    "dodge": 0.8,
+    "body": 0.05,
+    "jab": 0.093,
+    "upper": 0.01523,
+    "hook": 0.04177
+   },
+   "stun_at": 2,
+   "count_combo": false,
+   "flurry_hit_chance": [
+    0.43696156664089614,
+    0.4,
+    0.4
+   ],
+   "count": [
+    [
+     {
+      "label": "up4",
+      "mult": 2,
+      "weight": 2773
+     },
+     {
+      "label": "up5",
+      "mult": 3,
+      "weight": 1820
+     },
+     {
+      "label": "up6",
+      "mult": 5,
+      "weight": 1127
+     },
+     {
+      "label": "up7",
+      "mult": 10,
+      "weight": 520
+     },
+     {
+      "label": "up8",
+      "mult": 20,
+      "weight": 260
+     },
+     {
+      "label": "out",
+      "mult": 10,
+      "weight": 3500
+     }
+    ],
+    [
+     {
+      "label": "up4",
+      "mult": 2,
+      "weight": 3200
+     },
+     {
+      "label": "up5",
+      "mult": 3,
+      "weight": 2100
+     },
+     {
+      "label": "up6",
+      "mult": 5,
+      "weight": 1300
+     },
+     {
+      "label": "up7",
+      "mult": 10,
+      "weight": 600
+     },
+     {
+      "label": "up8",
+      "mult": 20,
+      "weight": 300
+     },
+     {
+      "label": "out",
+      "mult": 10,
+      "weight": 2500
+     }
+    ],
+    [
+     {
+      "label": "up4",
+      "mult": 2,
+      "weight": 3925
+     },
+     {
+      "label": "up5",
+      "mult": 3,
+      "weight": 2576
+     },
+     {
+      "label": "up6",
+      "mult": 5,
+      "weight": 1595
+     },
+     {
+      "label": "up7",
+      "mult": 10,
+      "weight": 736
+     },
+     {
+      "label": "up8",
+      "mult": 20,
+      "weight": 368
+     },
+     {
+      "label": "out",
+      "mult": 10,
+      "weight": 800
+     }
+    ]
+   ],
+   "one_punch_ko_chance": 2e-07,
+   "stunned_start_cost": 18,
+   "stunned_start_first_hit_chance": 0.67682
+  },
+  "wild": {
+   "punch_values_x": {
+    "body": 0.5139,
+    "jab": 1.0278,
+    "hook": 1.85,
+    "upper": 2.2611
+   },
+   "flurry_unit_x": 0.0471,
+   "punch_chances": {
+    "dodge": 0.83,
+    "body": 0.043,
+    "jab": 0.079,
+    "upper": 0.01593,
+    "hook": 0.03207
+   },
+   "stun_at": 2,
+   "count_combo": false,
+   "flurry_hit_chance": [
+    0.45443328069716127,
+    0.44,
+    0.44
+   ],
+   "count": [
+    [
+     {
+      "label": "up4",
+      "mult": 2,
+      "weight": 2560
+     },
+     {
+      "label": "up5",
+      "mult": 3,
+      "weight": 1680
+     },
+     {
+      "label": "up6",
+      "mult": 5,
+      "weight": 1040
+     },
+     {
+      "label": "up7",
+      "mult": 10,
+      "weight": 480
+     },
+     {
+      "label": "up8",
+      "mult": 20,
+      "weight": 240
+     },
+     {
+      "label": "out",
+      "mult": 10,
+      "weight": 4000
+     }
+    ],
+    [
+     {
+      "label": "up4",
+      "mult": 2,
+      "weight": 2987
+     },
+     {
+      "label": "up5",
+      "mult": 3,
+      "weight": 1960
+     },
+     {
+      "label": "up6",
+      "mult": 5,
+      "weight": 1213
+     },
+     {
+      "label": "up7",
+      "mult": 10,
+      "weight": 560
+     },
+     {
+      "label": "up8",
+      "mult": 20,
+      "weight": 280
+     },
+     {
+      "label": "out",
+      "mult": 10,
+      "weight": 3000
+     }
+    ],
+    [
+     {
+      "label": "up4",
+      "mult": 2,
+      "weight": 4096
+     },
+     {
+      "label": "up5",
+      "mult": 3,
+      "weight": 2688
+     },
+     {
+      "label": "up6",
+      "mult": 5,
+      "weight": 1664
+     },
+     {
+      "label": "up7",
+      "mult": 10,
+      "weight": 768
+     },
+     {
+      "label": "up8",
+      "mult": 20,
+      "weight": 384
+     },
+     {
+      "label": "out",
+      "mult": 10,
+      "weight": 400
+     }
+    ]
+   ],
+   "one_punch_ko_chance": 4e-07,
+   "stunned_start_cost": 22,
+   "stunned_start_first_hit_chance": 0.686327
+  }
+ }
+}
