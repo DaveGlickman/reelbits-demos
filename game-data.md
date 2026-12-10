@@ -44,7 +44,7 @@ Reelbit publishes 40 casino games: 6 slots, 33 burst games and 1 craps table gam
 | [Swivel!](https://reelbit.io/swivel/) | Burst game | 96.50% | 2,625x | 3 chairs to choose; After Hours bonus |
 | [Beanstalk Bounce](https://reelbit.io/beanstalk-bounce/) | Burst game | 96.50% | 2,107x | 3 beanstalks; Giant's Kitchen bonus |
 | [Sink & Drink](https://reelbit.io/sink-and-drink/) | Burst game | 96.50% | 2,050x | 3 drinks; Last Orders bonus |
-| [Rattlesnake Roll](https://reelbit.io/rattlesnake-roll/) | Table game | Snake Pit bet: 92.00% / 95.00% | Up to 1,450x (Rattler Strike) | Two-dice craps; Quick Draw + Full Table; Rattler Strike up to 1,450x; Long Ride side bet |
+| [Rattler's Roll](https://reelbit.io/rattlers-roll/) | Table game | Snake Pit bet: 92.00% / 95.00% | Up to 1,450x (Rattler Strike) | Two-dice craps; Quick Draw + Full Table; Rattler Strike up to 1,450x; Long Ride side bet |
 | [Pip Pip Hooray!](https://reelbit.io/pip-pip-hooray/) | Burst game | 96.50% | 1,254x | 3 wind-ups; Top Shelf Express bonus |
 
 CSV: https://reelbit.io/reelbit-games.csv
