@@ -1,20 +1,20 @@
 # Reelbit
 
-> Reelbit is a game studio making original slots, burst games and table games for real-money, sweeps and crypto platforms. reelbit.io hosts free play-money demos of all 40 games. Last updated: 29 November 2026.
+> Reelbit is a game studio making original slots, burst games and table games for real-money, sweeps and crypto platforms. reelbit.io hosts free play-money demos of all 41 games. Last updated: 29 November 2026.
 
 ## Pages
 - [All games](https://reelbit.io/): every Reelbit game with a free demo
 - [Burst games](https://reelbit.io/burst-games/): what a burst game is, burst games vs slots, and all 29 Reelbit burst games ([markdown](https://reelbit.io/burst-games.md))
-- [Crypto slots](https://reelbit.io/crypto-slots/): how crypto slots work, what to check, and the 6 Reelbit slots ([markdown](https://reelbit.io/crypto-slots.md))
-- [Game data](https://reelbit.io/game-data/): RTP, max win and features for all 40 games in one table
+- [Crypto slots](https://reelbit.io/crypto-slots/): how crypto slots work, what to check, and the 7 Reelbit slots ([markdown](https://reelbit.io/crypto-slots.md))
+- [Game data](https://reelbit.io/game-data/): RTP, max win and features for all 41 games in one table
 - [About](https://reelbit.io/about/): what Reelbit is, its founder (David Glickman), key facts and contact details
 - [Contact](https://reelbit.io/contact/): licensing, original builds and press. Email david@reelbit.io
 
 ## Key facts
 - Studio name: Reelbit. Website: https://reelbit.io/
-- Games: 40 (6 slots, 1 craps table game, 33 burst games)
+- Games: 41 (7 slots, 1 craps table game, 33 burst games)
 - Burst games: RTP 96.50%, max wins from 1,254x to 100,000x
-- Slots: max wins from 5,000x to 20,000x; five slots ship in two RTP versions
+- Slots: max wins from 5,000x to 25,000x; five slots ship in two RTP versions
 - All demos on reelbit.io are play-money only
 
 ---
@@ -97,7 +97,7 @@ Yes. Every game on this page has a free play-money demo that runs in the browser
 
 Last updated: 28 November 2026
 
-A crypto slot, often called a Bitcoin slot, is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes six slots built for fiat and crypto play, all with free demos.
+A crypto slot, often called a Bitcoin slot, is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes seven slots built for fiat and crypto play, all with free demos.
 
 ## What is a crypto slot?
 A crypto slot is a normal online slot with a crypto balance. The game, its RTP and its max win are set by the studio. What changes is the cashier: deposits and withdrawals move over a blockchain instead of a card network.
@@ -109,6 +109,7 @@ A crypto slot is a normal online slot with a crypto balance. The game, its RTP a
 - [Harbour Haul](https://reelbit.io/harbour-haul/): A sunny Caribbean fishing harbour. Fish land with cash prizes and Rosa, the wild, nets every one on screen, even in normal spins. In Feeding Time every Rosa adds +1 to a multiplier that lasts the whole feature. (5x3 · 10 lines; Cash fish collect; Growing multiplier free spins; Max win 10,000x; RTP 94.00% / 96.00%)
 - [Comet Charmers](https://reelbit.io/comet-charmers/): A night-sky festival above the clouds. Gems cascade on a 5x5 grid while Kiko, Saffi and Mira step in with their powers. Light up all 25 cells for Comet Spins, where your chosen heroine's multiplier never resets. (5x5 · line wins; Cascades; Heroine powers; Max win 5,000x; RTP 94.00% / 96.00%)
 - [Felony Beach](https://reelbit.io/felony-beach/): A beach-heist slot with an alligator on the towel. Symbols cascade as winners get knocked out of the grid, the heat rises with every win, and bust-outs lead into three bonus chases. (Cascading slot; Rising heat; 3 bonus chases; Max win 20,000x; RTP 96.50%)
+- [Big Fat Wolf](https://reelbit.io/big-fat-wolf/): A storybook slot with a hungry wolf beside the reels. Every win, he eats the winning symbols, chews, swallows and grows one size fatter, and his size multiplies the next win in the same spin, up to x10. Three, four or five houses start the Straw, Stick or Brick free spins, and Granny's Bed climbs a 22-rung ladder of multipliers to the 25,000x Feast. (6x5 tumble slot; Wolf grows to x10; Granny's Bed ladder; Max win 25,000x; RTP 96.50%)
 
 ## FAQ
 ### What are crypto slots?
@@ -124,10 +125,10 @@ That depends on the casino, not the game. Bitcoin, Ethereum, Litecoin and stable
 A slot's fairness comes from its maths model and its published RTP, not from the currency. Check the RTP in the game's rules page and check that the casino holds a gambling licence before you play.
 
 ### What RTP do Reelbit slots have?
-Storm Wheel, Book of Sekhara, Zoonatics, Harbour Haul and Comet Charmers each come in two RTP versions, from 94.00% to 96.65% depending on the game and the version the operator picks. Felony Beach has an RTP of 96.50%.
+Storm Wheel, Book of Sekhara, Zoonatics, Harbour Haul and Comet Charmers each come in two RTP versions, from 94.00% to 96.65% depending on the game and the version the operator picks. Felony Beach and Big Fat Wolf have an RTP of 96.50%.
 
 ### What is the biggest max win on a Reelbit slot?
-Felony Beach has the highest max win at 20,000x the play amount. Harbour Haul goes up to 10,000x, Storm Wheel to 8,000x, and Book of Sekhara, Zoonatics and Comet Charmers to 5,000x.
+Big Fat Wolf has the highest max win at 25,000x the play amount, then Felony Beach at 20,000x. Harbour Haul goes up to 10,000x, Storm Wheel to 8,000x, and Book of Sekhara, Zoonatics and Comet Charmers to 5,000x.
 
 ### Can I play Reelbit slots for free?
 Yes. Every slot on this page has a free play-money demo that runs in your browser. No sign-up, no deposit and no crypto wallet needed.
@@ -152,7 +153,7 @@ It depends on where you live. Gambling laws and rules on crypto payments differ 
 
 Last updated: 29 November 2026
 
-Reelbit publishes 40 casino games: 6 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach is 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
+Reelbit publishes 41 casino games: 7 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach and Big Fat Wolf are 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
 
 | Game | Type | RTP | Max win | Features |
 |---|---|---|---|---|
@@ -168,6 +169,7 @@ Reelbit publishes 40 casino games: 6 slots, 33 burst games and 1 craps table gam
 | [Peace Talks](https://reelbit.io/peace-talks/) | Burst game | 96.50% | 50,000x | 3 opponents to choose; Stunned Start bonus |
 | [Greedy Claw](https://reelbit.io/greedy-claw/) | Burst game | 96.50% | 20,000x | Aim-and-drop claw; 4 machines; Golden Claw bonus |
 | [Lights Out](https://reelbit.io/lights-out/) | Burst game | 96.50% | 20,000x | 3 opponents; Combo multipliers; 3 bonus bouts |
+| [Big Fat Wolf](https://reelbit.io/big-fat-wolf/) | Slot | 96.50% | 25,000x | 6x5 tumble slot; Wolf grows to x10; Granny's Bed ladder |
 | [Felony Beach](https://reelbit.io/felony-beach/) | Slot | 96.50% | 20,000x | Cascading slot; Rising heat; 3 bonus chases |
 | [Mower Derby](https://reelbit.io/mower-derby/) | Burst game | 96.50% | 15,000x | 5 racers to back; Golden Lap multipliers; Storm Race bonus |
 | [Lucky Fuse](https://reelbit.io/lucky-fuse/) | Burst game | 96.50% | 15,000x | 3 firework sets; Grand Finale bonus |

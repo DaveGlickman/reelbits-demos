@@ -1,0 +1,16 @@
+{
+"frame2": 1.8,
+"house/straw": 2.2,
+"house/stick": 2.2,
+"house/brick": 2.2,
+"house/mystery": 2.2,
+"win/plaque1": 1.3,
+"win/plaque2": 1.8,
+"win/plaque3": 1.9,
+"meter/sign": 1.2,
+"bg": 2.0,
+"bedroom": 2.0,
+"house/bg_straw": 2.0,
+"house/bg_stick": 2.0,
+"house/bg_brick": 2.0
+}

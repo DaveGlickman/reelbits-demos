@@ -2,7 +2,7 @@
 
 Last updated: 29 November 2026
 
-Reelbit publishes 40 casino games: 6 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach is 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
+Reelbit publishes 41 casino games: 7 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach and Big Fat Wolf are 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
 
 | Game | Type | RTP | Max win | Features |
 |---|---|---|---|---|
@@ -18,6 +18,7 @@ Reelbit publishes 40 casino games: 6 slots, 33 burst games and 1 craps table gam
 | [Peace Talks](https://reelbit.io/peace-talks/) | Burst game | 96.50% | 50,000x | 3 opponents to choose; Stunned Start bonus |
 | [Greedy Claw](https://reelbit.io/greedy-claw/) | Burst game | 96.50% | 20,000x | Aim-and-drop claw; 4 machines; Golden Claw bonus |
 | [Lights Out](https://reelbit.io/lights-out/) | Burst game | 96.50% | 20,000x | 3 opponents; Combo multipliers; 3 bonus bouts |
+| [Big Fat Wolf](https://reelbit.io/big-fat-wolf/) | Slot | 96.50% | 25,000x | 6x5 tumble slot; Wolf grows to x10; Granny's Bed ladder |
 | [Felony Beach](https://reelbit.io/felony-beach/) | Slot | 96.50% | 20,000x | Cascading slot; Rising heat; 3 bonus chases |
 | [Mower Derby](https://reelbit.io/mower-derby/) | Burst game | 96.50% | 15,000x | 5 racers to back; Golden Lap multipliers; Storm Race bonus |
 | [Lucky Fuse](https://reelbit.io/lucky-fuse/) | Burst game | 96.50% | 15,000x | 3 firework sets; Grand Finale bonus |

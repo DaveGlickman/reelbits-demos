@@ -2,7 +2,7 @@
 
 Last updated: 28 November 2026
 
-A crypto slot, often called a Bitcoin slot, is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes six slots built for fiat and crypto play, all with free demos.
+A crypto slot, often called a Bitcoin slot, is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes seven slots built for fiat and crypto play, all with free demos.
 
 ## What is a crypto slot?
 A crypto slot is a normal online slot with a crypto balance. The game, its RTP and its max win are set by the studio. What changes is the cashier: deposits and withdrawals move over a blockchain instead of a card network.
@@ -14,6 +14,7 @@ A crypto slot is a normal online slot with a crypto balance. The game, its RTP a
 - [Harbour Haul](https://reelbit.io/harbour-haul/): A sunny Caribbean fishing harbour. Fish land with cash prizes and Rosa, the wild, nets every one on screen, even in normal spins. In Feeding Time every Rosa adds +1 to a multiplier that lasts the whole feature. (5x3 · 10 lines; Cash fish collect; Growing multiplier free spins; Max win 10,000x; RTP 94.00% / 96.00%)
 - [Comet Charmers](https://reelbit.io/comet-charmers/): A night-sky festival above the clouds. Gems cascade on a 5x5 grid while Kiko, Saffi and Mira step in with their powers. Light up all 25 cells for Comet Spins, where your chosen heroine's multiplier never resets. (5x5 · line wins; Cascades; Heroine powers; Max win 5,000x; RTP 94.00% / 96.00%)
 - [Felony Beach](https://reelbit.io/felony-beach/): A beach-heist slot with an alligator on the towel. Symbols cascade as winners get knocked out of the grid, the heat rises with every win, and bust-outs lead into three bonus chases. (Cascading slot; Rising heat; 3 bonus chases; Max win 20,000x; RTP 96.50%)
+- [Big Fat Wolf](https://reelbit.io/big-fat-wolf/): A storybook slot with a hungry wolf beside the reels. Every win, he eats the winning symbols, chews, swallows and grows one size fatter, and his size multiplies the next win in the same spin, up to x10. Three, four or five houses start the Straw, Stick or Brick free spins, and Granny's Bed climbs a 22-rung ladder of multipliers to the 25,000x Feast. (6x5 tumble slot; Wolf grows to x10; Granny's Bed ladder; Max win 25,000x; RTP 96.50%)
 
 ## FAQ
 ### What are crypto slots?
@@ -29,10 +30,10 @@ That depends on the casino, not the game. Bitcoin, Ethereum, Litecoin and stable
 A slot's fairness comes from its maths model and its published RTP, not from the currency. Check the RTP in the game's rules page and check that the casino holds a gambling licence before you play.
 
 ### What RTP do Reelbit slots have?
-Storm Wheel, Book of Sekhara, Zoonatics, Harbour Haul and Comet Charmers each come in two RTP versions, from 94.00% to 96.65% depending on the game and the version the operator picks. Felony Beach has an RTP of 96.50%.
+Storm Wheel, Book of Sekhara, Zoonatics, Harbour Haul and Comet Charmers each come in two RTP versions, from 94.00% to 96.65% depending on the game and the version the operator picks. Felony Beach and Big Fat Wolf have an RTP of 96.50%.
 
 ### What is the biggest max win on a Reelbit slot?
-Felony Beach has the highest max win at 20,000x the play amount. Harbour Haul goes up to 10,000x, Storm Wheel to 8,000x, and Book of Sekhara, Zoonatics and Comet Charmers to 5,000x.
+Big Fat Wolf has the highest max win at 25,000x the play amount, then Felony Beach at 20,000x. Harbour Haul goes up to 10,000x, Storm Wheel to 8,000x, and Book of Sekhara, Zoonatics and Comet Charmers to 5,000x.
 
 ### Can I play Reelbit slots for free?
 Yes. Every slot on this page has a free play-money demo that runs in your browser. No sign-up, no deposit and no crypto wallet needed.

@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<script src="./demo-rgs.js"></script>
+<title>BIG FAT WOLF</title>
+<style>
+  @font-face { font-family: 'Lilita'; src: url('./k/LilitaOne-Regular.ttf'); }
+  html, body { margin: 0; height: 100%; background: #07101f; overflow: hidden; touch-action: none; }
+  canvas { display: block; position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<script type="module">
+// BIG FAT WOLF, Stage 4: the playable base game on real books (spin, tumble, snatch / full meal, sizes, snack, deep breath, burp,
+// turbo, auto). Every frame is a pure function of the game clock, so ?capture renders a scripted session frame by frame.
+import { WolfRig, loadWolf, PIXI, apply, lerp, clamp, E, key } from './rig.js';
+import { makeRound, COLS, ROWS, LADDER, SIZE_NAMES, setArmPoses } from './round.js';
+import { params, rgs, fmtMoney, meta } from './net.js';
+import { makeSound, cuesFor, musicAt } from './sound.js';
+const SND = makeSound();
+for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, () => SND.unlock(), { capture: true });
+
+const qs = new URLSearchParams(location.search);
+const CAPTURE = qs.has('capture');
+if (qs.has('painted')) globalThis.__painted = 1;   // v14 preview: painted sizes before every size has its set
+const MODE = qs.get('mode') || 'BASE';
+// ---- online (Stage 6): with rgs_url the game plays on the Engine RGS; without it, it deals from the local books (demo and captures) ----
+const ONLINE = !!params.rgsHost && !CAPTURE, REPLAY = ONLINE && params.replay;
+const COST = { BASE: 1, ANTE: 3, SUPER_ANTE: 6, EPIC_ANTE: 20, STRAW: 60, STICK: 150, BRICK: 400, MYSTERY: 300, GRANNY: 1000, GRANNY_LV: 500 };
+const costOf = k => COST[k] ?? COST[k.replace(/_LV$/, '')];
+let AUTH = null, AUTH_ERR = null, REPLAY_DATA = null;
+if (ONLINE) {
+  try { if (REPLAY) REPLAY_DATA = await rgs.replay(); else AUTH = await rgs.authenticate(); }
+  catch (e) { AUTH_ERR = e; }
+}
+const JUR = AUTH?.config?.jurisdiction || {};
+const SOCIAL = params.social || !!JUR.socialCasino;
+if (SOCIAL) {
+  // social mode: Engine's restricted words never reach the screen (every PIXI text passes through this; checked by tools/social_scan)
+  const SOC = [[/\btotal bet\b/gi, 'total play'], [/\bbets\b/gi, 'plays'], [/\bbetting\b/gi, 'playing'], [/\bbet\b/gi, 'play'], [/\b(bonus buy|buy bonus)\b/gi, 'bonus'],
+    [/\bbuy\b/gi, 'get'], [/\bbought\b/gi, 'got'], [/\bpurchase\b/gi, 'get'], [/\bpaid out\b/gi, 'won'], [/\bpay out\b/gi, 'award'], [/\bpays\b/gi, 'awards'],
+    [/\bpaid\b/gi, 'won'], [/\bpay\b/gi, 'award'], [/\bpayer\b/gi, 'winner'], [/\b(cash|money)\b/gi, 'coins'], [/\bstake\b/gi, 'play'], [/\bat the cost of\b/gi, 'for'],
+    [/\bcost of\b/gi, 'price of'], [/\bcredit\b/gi, 'coin'], [/\b(gamble|wager)\b/gi, 'play'], [/\bcurrency\b/gi, 'coins'], [/\bbe awarded\b/gi, 'get'],
+    [/\bwin feature\b/gi, 'feature'], [/\bdeposit\b/gi, 'add'], [/\bwithdraw\b/gi, 'take']];
+  const fix = v => SOC.reduce((a, [re, w]) => a.replace(re, m => m === m.toUpperCase() ? w.toUpperCase() : m[0] === m[0].toUpperCase() ? w[0].toUpperCase() + w.slice(1) : w), v);
+  window.__socialFix = fix;
+  let pr = PIXI.Text.prototype, d = null; while (pr && !(d = Object.getOwnPropertyDescriptor(pr, 'text'))) pr = Object.getPrototypeOf(pr);
+  if (d?.set) Object.defineProperty(pr, 'text', { ...d, set(v) { d.set.call(this, typeof v === 'string' ? fix(v) : v); } });
+}
+await document.fonts.load('40px Lilita');
+const app = new PIXI.Application();
+await app.init({ resizeTo: window, background: '#07101f', antialias: true, resolution: Math.min(3, window.devicePixelRatio || 1), autoDensity: true, preference: 'webgl', autoStart: false });
+document.body.appendChild(app.canvas);
+// v7 (Dave: "the wolf is pixelated"): every painted image gets mipmaps, so a 1235 px painting drawn at 250-700 px is filtered smoothly
+// instead of sparkling; the canvas now renders at up to DPR 3 (it was capped at 2, soft on a 3x phone)
+// v8 (TAG_DEFENCE "blurry"): art upscaled by tools/upscale_art.py is listed in k/hd.json { "frame2": 1.8, ... } and loads at that
+// texture resolution, so it keeps its size on screen (every layout number stays valid) but carries more pixels
+const HD = await fetch('./k/hd.json').then(r => r.ok ? r.json() : {}).catch(() => ({}));
+{ const ld = PIXI.Assets.load.bind(PIXI.Assets);
+  const hdOf = u => { const m = /\/k\/(.+)\.(png|jpe?g|webp)$/i.exec(u); return m && HD[m[1]] || 1; };
+  // v21f (Dave: phone 'not loading at all'; a bonus 'reset back' to the starting balance = the browser dropped and reloaded the tab):
+  // phones and tablets load the five big backdrops at half size (the built front end has *_lite.webp), same size on screen, 1/4 memory
+  const LITE = !qs.has('full') && (qs.has('lite') || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 1100) || (!!navigator.deviceMemory && navigator.deviceMemory <= 4));
+  const LITE_SET = /\/k\/(bg|bedroom|house\/bg_(straw|stick|brick))\.webp$/;
+  window.__lite = LITE;
+  PIXI.Assets.load = u => { if (typeof u !== 'string' || !/\.(png|jpe?g|webp)$/i.test(u)) return ld(u);
+    const lite = LITE && LITE_SET.test(u);
+    return ld({ src: lite ? u.replace(/\.webp$/, '_lite.webp') : u, data: { autoGenerateMipmaps: true, resolution: hdOf(u) / (lite ? 2 : 1) } }); }; }
+
+// ---------------- assets ----------------
+const tex = f => PIXI.Assets.load('./k/' + f);
+const FR = await (await fetch('./k/frame2.json')).json();
+const LET = { P: 'pig', S: 'sheep', G: 'goose', R: 'granny', E: 'pie', H: 'ham', B: 'basket', A: 'apple', C: 'acorn', X: 'house', K: 'sausage' };
+const symTex = {}; for (const [l, n] of Object.entries(LET)) symTex[l] = await tex(n + '.webp');
+// the 'taken' drawings: high symbols and the snack fly to his mouth flailing
+const blinkTex = { P: await tex('pig_blink.webp'), S: await tex('sheep_blink.webp'), G: await tex('goose_blink.webp'), R: await tex('granny_blink.webp') };
+const POPT = ['straw0', 'straw1', 'straw2', 'straw3', 'puff0', 'puff1', 'leaf1', 'leaf0']; const popTex = {}; for (const n of POPT) popTex[n] = await tex('pop/' + n + '.webp');
+// v16 (QB: "every win uses the same feather burst"): each symbol bursts into its own painted bits (ChatGPT particle sheet, art/src/v16)
+const PARTN = ['feather0', 'feather1', 'feather2', 'wool0', 'wool1', 'wool2', 'wool3', 'wool4', 'berry0', 'berry1', 'crumb0', 'crumb1', 'crumb2', 'leafA0', 'leafA1', 'oak0', 'oak1', 'cap0', 'cap1', 'heart', 'yarn0', 'yarn1', 'herb', 'knot', 'coin'];
+for (const n of PARTN) { try { popTex[n] = await tex('parts/' + n + '.webp'); } catch (e) { } }
+const PSET = { P: ['heart', 'knot', 'heart', 'coin'], S: ['wool0', 'wool1', 'wool2', 'wool3', 'wool4'], G: ['feather0', 'feather1', 'feather2'], R: ['yarn0', 'yarn1', 'wool2', 'yarn0'],
+  E: ['crumb0', 'berry0', 'crumb1', 'berry1', 'crumb2'], H: ['herb', 'crumb1', 'herb', 'crumb0'], B: ['straw0', 'straw1', 'knot', 'straw2', 'straw3'], A: ['leafA0', 'leafA1', 'leafA0'],
+  C: ['oak0', 'cap0', 'oak1', 'cap1'], K: ['herb', 'coin', 'herb', 'crumb2'] };
+const partsFor = L => { const a = (PSET[L] || []).filter(n => popTex[n]); return a.length ? a : null; };   // painted bits for the win pop (cut from the gust painting)
+const takenTex = { P: await tex('pig_taken.webp'), S: await tex('sheep_taken.webp'), G: await tex('goose_taken.webp'), R: await tex('granny_taken.webp'), K: await tex('sausage_grabbed.webp') };
+// v9 (TAG_DEFENCE 3): a drawn SPOTTED gasp for the high symbols, the first half of every win pop, before they are TAKEN
+const spotTex = { P: await tex('pig_spot.webp'), S: await tex('sheep_spot.webp'), G: await tex('goose_spot.webp'), R: await tex('granny_spot.webp') };
+// v9: the house scatter on the bonus trigger: door and shutters burst open, then the cottage leans in the gust (two drawings, 8 fps)
+const houseRattle = [await tex('house_open.webp'), await tex('house_lean.webp')];
+const tileT = await tex('tile_w.webp'), rimT = await tex('tile_rim.webp'), HI_SYM = new Set(['P', 'S', 'G', 'R']);   // v18 (QB: 'no high / low hierarchy'): the four characters sit on gold-rimmed tiles   // v17 (QB: 'one amber block'; pig/ham, sheep/goose, Granny/pie, acorn/basket read alike): one carved slot cut from the painted cell panel, greyed, tinted per symbol
+const TILE_TINT = { P: 0x2fae2a, S: 0x2f6cf0, G: 0xf08a0a, R: 0x10a898, E: 0xffb48a, H: 0xfff0c0, B: 0xc4b0ff, A: 0xffb0a8, C: 0xd4f0b4, K: 0xff7a4a };   /* v19: deep for the characters; no look-alike pair shares a colour (pig green / ham cream, sheep blue / goose amber, pie peach / basket lilac, Granny teal) */   // the four characters strong, the food pale
+const bgT = await tex('bg.webp'), cellsT = await tex('cells.webp'), frameT = await tex('frame2.webp'), titleT = await tex('title.webp'), furT = await tex('furfill.webp');
+const BTN = {}; for (const b of ['spin', 'minus', 'plus', 'menu', 'turbo', 'auto']) { try { BTN[b] = await tex('btn_' + b + '.webp'); } catch (e) { BTN[b] = null; } }
+const BOOKC = {}; const loadBooks = async m => ONLINE ? { mode: m, cost: costOf(m), online: true } : BOOKC[m] || (BOOKC[m] = await (await fetch(`./books/${m}.json`)).json());
+let BOOKS = await loadBooks(REPLAY ? params.mode : MODE);
+const LADT = await tex('ladder/ladder.webp'), PLATE = await tex('ladder/plate.webp');
+const MENU = {}; for (const f of ['board', 'panel', 'card', 'card_sel', 'yes', 'no', 'toggle']) MENU[f] = await tex('menu/' + f + '.webp');
+const METER = {}; for (const f of ['sign', 'pip', 'pipon']) METER[f] = await tex('meter/' + f + '.webp');
+const PLQ = []; for (const n of [1, 2, 3]) PLQ.push(await tex('win/plaque' + n + '.webp'));   // painted win plaques (panel 2: "big wins are plain text")
+// Stage 5: the three houses, their debris, Granny's bedroom and her cap and shawl
+const houseT = { straw: await tex('house/straw.webp'), stick: await tex('house/stick.webp'), brick: await tex('house/brick.webp'), mystery: await tex('house/mystery.webp') };
+const DEB = { straw: [], stick: [], brick: [] };
+for (const [h, n] of [['straw', 10], ['stick', 10], ['brick', 12]]) for (let i = 0; i < n; i++) DEB[h].push(await tex(`debris/${h}${i}.webp`));
+const hbgT = { straw: await tex('house/bg_straw.webp'), stick: await tex('house/bg_stick.webp'), brick: await tex('house/bg_brick.webp') };   // QB 8 Dec: each house bonus has its own backdrop
+const bedT = await tex('bedroom.webp'), capT = await tex('granny/cap.webp'), shawlT = await tex('granny/shawl.webp');
+const GOFF = await (await fetch('./k/granny/offsets.json')).json();
+const { rig, textures } = await loadWolf('./assets/');
+
+// symbol hierarchy (QB carry-over a): the pig is the premium symbol (bigger, gold glow); low pays sit smaller and a touch darker
+/* v19 (QB v18 item 5: 'all symbols the same size on the same pale tile'): the four characters fill and break out of a deep-coloured,
+   gold-framed tile; the food sits smaller on pale plain tiles */
+const TIER = { P: { s: 1.24, glow: 0xffc850, ga: 0.62 }, S: { s: 1.22 }, G: { s: 1.22 }, R: { s: 1.22 }, E: { s: 0.76 }, H: { s: 0.76 },
+  B: { s: 0.74, tint: 0xe4e4e4 }, A: { s: 0.74, tint: 0xe4e4e4 }, C: { s: 0.74, tint: 0xe4e4e4 }, X: { s: 1.22, glow: 0xffc26a, ga: 0.6 },
+  K: { s: 1.06, glow: 0xff6a50, ga: 0.45 } };
+// pre-rendered soft glows, one per symbol (no per-sprite filters at run time)
+const glowTex = {};
+for (const [l, t] of Object.entries(symTex)) {
+  const c = new PIXI.Container(); const s = new PIXI.Sprite(t); s.anchor.set(0.5); s.position.set(t.width * 0.6, t.height * 0.6);
+  s.tint = TIER[l].glow || 0x8fd0ff; s.filters = [new PIXI.BlurFilter({ strength: 18, quality: 4 })]; c.addChild(s);
+  glowTex[l] = app.renderer.generateTexture({ target: c, frame: new PIXI.Rectangle(0, 0, t.width * 1.2, t.height * 1.2), resolution: 0.5 });   // v21f: a soft glow needs no full resolution (1/4 the memory)
+}
+PIXI.TexturePool?.clear?.(true);   // v21f: the glow bake's scratch blur buffers are not needed again (the GPU memory goes back)
+
+// ---------------- scene graph ----------------
+const bg = new PIXI.Sprite(bgT); app.stage.addChild(bg);
+/* v20 (QB v19 item 8: 'a hard vertical edge in the night-to-sunset change'): the opening is a soft-edged disc, not a hard polygon */
+const irisTex = (() => { const cv = document.createElement('canvas'); cv.width = cv.height = 512; const g = cv.getContext('2d'), gr = g.createRadialGradient(256, 256, 0, 256, 256, 256); gr.addColorStop(0, '#fff'); gr.addColorStop(0.72, '#fff'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 512, 512); return PIXI.Texture.from(cv); })();
+const hbg = new PIXI.Sprite(hbgT.straw), hIris = new PIXI.Sprite(irisTex); hIris.anchor.set(0.5); hbg.mask = hIris; hbg.visible = hIris.visible = false; app.stage.addChild(hbg, hIris);
+const bed = new PIXI.Sprite(bedT); const iris = new PIXI.Graphics(); bed.mask = iris; app.stage.addChild(bed, iris);
+// v18 (QB: 'nothing in the backgrounds moves'): painted leaves drift down outdoors; the bedroom candle's glow flickers
+const amb = new PIXI.Container(); app.stage.addChild(amb);
+const candleGlow = new PIXI.Graphics(); amb.addChild(candleGlow);
+const leafPool = []; for (let i = 0; i < 7; i++) { const sp = new PIXI.Sprite(); sp.anchor.set(0.5); sp.visible = false; amb.addChild(sp); leafPool.push(sp); }
+const stage = new PIXI.Container(); app.stage.addChild(stage);
+const frame = new PIXI.Sprite(frameT);
+const cellsS = new PIXI.Sprite(cellsT); cellsS.tint = 0x9c8a7c;   // v17: darker and cooler, so the tinted tiles and the symbols stand out of it   // v16 (QB: cascade holes were flat navy): the painted pantry back panel, one carved slot per cell (ChatGPT, art/src/v16)
+const reels = new PIXI.Container(); const reelMask = new PIXI.Graphics(); reels.mask = reelMask;
+const wolf = new WolfRig(rig, textures);
+// v7 key paws: drawn paws on the wrist bones + each arm painting without its pads-out paw (tools/nopaw.py)
+{ const WR = { armL: { bone: 'armL3', wrist: [265, 650], ang: 153.4, off: -52, k: 0.92 }, armR: { bone: 'armR3', wrist: [1020, 650], ang: 19.7, off: -40, k: 0.92 },
+    size2armL: { bone: 'a2L3', wrist: [252, 562], ang: 155.6, off: 6, k: 1 }, size2armR: { bone: 'a2R3', wrist: [1050, 572], ang: 17.6, off: 4, k: 1 },
+    sizeEarmL: { bone: 'aEL3', wrist: [250, 562], ang: 155.0, off: 0, k: 1.05 }, sizeEarmR: { bone: 'aER3', wrist: [1082, 562], ang: 24.2, off: -12, k: 1.05 } };
+  // v9: once the painted whole-arm poses are in rig.json, the separate drawn paws are retired (Dave: "the paw sticks out"),
+  // and not even downloaded (build_dist leaves paw_* and *_np out of the build when rig.json has poses)
+  setArmPoses(wolf.armPoses());
+  if (!rig.layers.some(L => L.pose)) {
+    const NP = {}; for (const n of Object.keys(WR)) NP[n] = await PIXI.Assets.load('./assets/' + n + '_np.webp');
+    const PAWS = {}; for (const n of ['back', 'fist', 'grab', 'spread', 'cup', 'open']) PAWS[n] = await PIXI.Assets.load('./assets/paw_' + n + '.webp');
+    wolf.setPaws(PAWS, NP, WR); } }
+const shadow = new PIXI.Graphics(); shadow.filters = [new PIXI.BlurFilter({ strength: 6 })];
+const lampLight = new PIXI.Graphics(); lampLight.filters = [new PIXI.BlurFilter({ strength: 70, quality: 6 })]; lampLight.blendMode = 'add';
+const front = new PIXI.Container();         // food in flight, in wolf-art space
+const top = new PIXI.Container();           // wind / burp, in stage space
+const title = new PIXI.Sprite(titleT); title.anchor.set(0.5);
+const ladder = new PIXI.Container();
+const gLad = new PIXI.Container();   // Granny's Bed: the painted 22-rung ladder (Gemini art), a world object leaning on the frame, so it zooms with the scene
+const pops = new PIXI.Container();
+const banner = new PIXI.Container();
+const bar = new PIXI.Container();
+const dim = new PIXI.Graphics();             // the reels darken while a house scene plays
+const houseC = new PIXI.Container();          // the house standing in front of the reels
+const debC = new PIXI.Container();            // flying debris + blown tufts
+const plaque = new PIXI.Container();          // FREE SPINS n / m on the thatch
+const rain = new PIXI.Container();             // the food shower on big wins and THE FEAST
+const rainMask = new PIXI.Graphics(); rain.mask = rainMask;   // v17 (QB: ham at his feet, sausage on the bar, sheep cut by the edge): the shower falls INTO the pantry window only
+const burstC = new PIXI.Container();
+// Dave 8 Dec: the blow is a visible painted gust. v15b: drawn as a strip laid along a CURVE (out of the lips along the snout, then up and
+// over to the board), so it can reach the board without its straight body crossing his face
+const GN = 28, gustUV = new Float32Array(4 * (GN + 1)), gustIX = [];
+for (let i = 0; i <= GN; i++) { gustUV.set([i / GN, 0, i / GN, 1], 4 * i); if (i < GN) { const a = 2 * i; gustIX.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
+const gustS = new PIXI.MeshSimple({ texture: await tex('gust.webp'), vertices: new Float32Array(4 * (GN + 1)), uvs: gustUV, indices: new Uint32Array(gustIX) }); gustS.visible = false;
+stage.addChild(frame, cellsS, reels, reelMask, rainMask, dim, burstC, gLad, houseC, shadow, lampLight, wolf.view, front, top, gustS, debC, rain, title, plaque, ladder, banner, bar, pops);   // v12: the lamp glow lights the wood BEHIND the wolf (over him, its additive orange washed the reaching arm pale and ghostly)   // v10: pops after bar: a pop lands IN the WIN value, never behind the plank under its label   // v9d: the belly-meter plaque and its cause label sit above the flying food, so they always read
+// granny's cap (head bone) and shawl (chest bone), drawn over the rig in its own space
+const capC = new PIXI.Container(), shawlC = new PIXI.Container();
+const capS = new PIXI.Sprite(capT), shawlS = new PIXI.Sprite(shawlT);
+capC.addChild(capS); shawlC.addChild(shawlS); wolf.view.addChild(capC); capC.visible = shawlC.visible = false;
+// v7 (Dave: "his paws rise and vanish behind his body"): the shawl goes UNDER the arm layers, so the arms always pass in front of it
+wolf.view.addChildAt(shawlC, wolf.view.getChildIndex((wolf.layers.armRpat || wolf.layers.armL || wolf.layers.sizeEarmL || wolf.layers.size2armL).mesh));
+
+// ---- v21: the wolf's key moments as HeyGen clips (first + last frame = the rig at rest, so they join with no jump) ----
+// Each clip is one H.264 MP4, colour on top, alpha below (plays everywhere, Safari included). A small WebGL canvas of its own unpacks
+// the alpha; PIXI shows that canvas as a sprite placed in rig space. While a clip plays the rig is hidden (it still poses underneath,
+// so the food, gust and cap keep their anchors). The first two load with the page, the rest stream in after it is up. ?noclips = rig only.
+const CLIP = await (await fetch('./k/clips/clips.json')).json();
+const NOCLIPS = qs.has('noclips');
+// v21e: blob: media allowed here? (Engine's live page forbids it; then every clip loads from its own URL from the start)
+const CLIP_DIRECT = (() => { const m = document.querySelector('meta[http-equiv="Content-Security-Policy"]'); return /live\.engine\.io|stake-engine/.test(location.hostname) || !!(m && !/media-src[^;]*blob:/.test(m.content)); })();
+const CLIP_SEC = NOCLIPS ? null : Object.fromEntries(Object.entries(CLIP).map(([n, c]) => [n, c.sec]));
+const clipGL = (() => {
+  const W = Math.max(...Object.values(CLIP).map(c => c.w)), H = Math.max(...Object.values(CLIP).map(c => c.h));
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true, preserveDrawingBuffer: true, antialias: false });
+  const sh = (ty, s) => { const o = gl.createShader(ty); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 v; void main(){ v = vec2(p.x * 0.5 + 0.5, 0.5 - p.y * 0.5); gl_Position = vec4(p, 0.0, 1.0); }'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision mediump float; varying vec2 v; uniform sampler2D t; void main(){ vec3 c = texture2D(t, vec2(v.x, v.y * 0.5)).rgb; float a = texture2D(t, vec2(v.x, 0.5 + v.y * 0.5)).g; gl_FragColor = vec4(c * a, a); }'));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const ap = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+  const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  const source = new PIXI.CanvasSource({ resource: cv });
+  // draw the current video frame of clip c into the canvas's top-left w x h
+  const draw = (c, video) => { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
+    gl.viewport(0, H - c.h, c.w, c.h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); source.update(); };
+  return { draw, source };
+})();
+const clipC = new PIXI.Container(), clipS = new PIXI.Sprite(); clipC.addChild(clipS); clipC.visible = false;
+stage.addChildAt(clipC, stage.getChildIndex(wolf.view) + 1);
+for (const [n, c] of Object.entries(CLIP)) {
+  c.name = n; c.tex = new PIXI.Texture({ source: clipGL.source, frame: new PIXI.Rectangle(0, 0, c.w, c.h) });
+  // the clip frame was the 1920x1080 capture with the rig foot (620, 1236) at (960, 1062), scale 0.82: back to rig units
+  c.x = 620 + (c.crop[0] - 960) / 0.82; c.y = 1236 + (c.crop[1] - 1062) / 0.82; c.W = (c.crop[2] - c.crop[0]) / 0.82; c.H = (c.crop[3] - c.crop[1]) / 0.82;
+  const v = c.video = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.loop = false;
+  // fetched whole (each is under 1 MB) and played from memory: seeking then never depends on the server answering byte ranges
+  // v21e: Engine's page policy refuses blob: media (default-src 'self'), so there a refused blob falls back to the file's own URL
+  const url = './k/clips/' + n + '.mp4';
+  v.addEventListener('error', () => { if (v.src.startsWith('blob:') && !c.direct) { c.direct = true; v.src = url; v.load(); } });
+  c.load = () => { if (c.loading) return; c.loading = (CLIP_DIRECT ? Promise.resolve(v.src = url).then(() => { c.direct = true; v.load(); }) : fetch(url).then(x => x.blob()).then(bl => { v.src = URL.createObjectURL(bl); v.load(); })).catch(() => { c.direct = true; v.src = url; v.load(); }); };
+}
+// v21e (Dave: gusts / meals with his mouth shut on Engine): a moment is handed to a clip only if that clip is loaded when the round
+// starts; otherwise the rig plays it in full (mouth open, lips puckered). round.js holds the rig at rest under a clip it was promised.
+const readyClips = () => !CLIP_SEC ? null : CAPTURE ? CLIP_SEC : Object.fromEntries(Object.entries(CLIP_SEC).filter(([n]) => CLIP[n].video.readyState >= 2 && !CLIP[n].video.error));
+window.__clipState = () => ({ direct: CLIP_DIRECT, ready: Object.keys(readyClips() || {}), rs: Object.fromEntries(Object.entries(CLIP).map(([n, c]) => [n, [c.video.readyState, !!c.direct, c.video.error && c.video.error.code]])) });
+const CLIP_FIRST = ['meal_grow_01', 'blow_0'];   // what an early round can need; the others stream after the first screen
+for (const n of CLIP_FIRST) CLIP[n].load();
+setTimeout(() => { for (const c of Object.values(CLIP)) c.load(); }, CAPTURE ? 0 : 2500);
+// which clip covers the moment t (round.js picked them: e.clip = { n, a, b }), and where in it: { c, u, rate } or null
+function clipAt(r, t) {
+  if (!r || t < r.T0) return null;
+  for (const e of r.EV) { const k = e.clip; if (k && t >= k.a && t < k.b && CLIP[k.n]) return { c: CLIP[k.n], u: (t - k.a) / (k.b - k.a), rate: CLIP[k.n].sec / (k.b - k.a) }; }
+  return null;
+}
+// the frame time to show for u: the middle of whole frame i (never between two frames)
+const clipTime = (c, u) => (Math.min(c.n - 1, Math.floor(u * c.n)) + 0.5) / 24;
+let clipWant = null, clipLive = null;
+function drawClip(r, t) {
+  const cu = clipAt(r, t); clipWant = null;
+  if (!cu) { clipC.visible = false; wolf.view.visible = true; if (clipLive) { clipLive.video.pause(); clipLive.shown = false; clipLive = null; }
+    // v21b (Dave: 'jumpy'): cue the next clip on its first frame half a second early, so it starts on time instead of catching up
+    const nx = !CAPTURE && r && clipAt(r, t + 0.5); if (nx) { const v2 = nx.c.video, c0 = clipTime(nx.c, 0); nx.c.load();
+      if (v2.readyState >= 1 && !v2.seeking && v2.paused && Math.abs(v2.currentTime - c0) > 0.02) v2.currentTime = c0; }
+    return; }
+  const { c, u, rate } = cu, v = c.video, ct = clipTime(c, u);
+  clipS.texture = c.tex; clipS.position.set(c.x, c.y); clipS.width = c.W; clipS.height = c.H;
+  clipC.scale.copyFrom(wolf.view.scale); clipC.position.copyFrom(wolf.view.position);
+  if (CAPTURE) {   // frame by frame: seek to the exact frame; window.__clipSync() waits for it and redraws (capture tools call it)
+    clipWant = { c, ct }; clipC.visible = v.readyState >= 1; wolf.view.visible = !clipC.visible; return;
+  }
+  if (clipLive && clipLive !== c) { clipLive.video.pause(); clipLive.shown = false; }
+  if (clipLive !== c) c.shown = false;
+  clipLive = c; c.load();
+  // not streamed in yet, and nothing of it shown: the rig plays the moment. Once a clip is on screen it stays on (a seek can drop
+  // readyState for a frame; the last drawn frame is held rather than flashing the rig back in)
+  if (!c.shown && (v.readyState < 2 || u > 0.15)) { clipC.visible = false; wolf.view.visible = true; return; }   // streamed in too late: never start one halfway
+  // keep the video on the game clock: nudge its speed for small drift, seek only for a big jump (a seek stutters)
+  const drift = ct - v.currentTime;
+  if (Math.abs(drift) > 0.3) v.currentTime = ct;
+  { const pr = Math.max(0.25, Math.min(4, rate * G.speed * (1 + Math.max(-0.3, Math.min(0.3, drift * 2)))));
+    if (Math.abs(pr - v.playbackRate) > 0.04 * v.playbackRate) v.playbackRate = pr; }   // v21b: only real changes (re-setting it every frame can stutter)
+  if (v.paused && u < 0.97) v.play().catch(() => {});
+  const ok = v.readyState >= 2 && !v.seeking && Math.abs(v.currentTime - ct) < 0.3;
+  if (ok) { clipGL.draw(c, v); c.shown = true; }
+  clipC.visible = c.shown; wolf.view.visible = !c.shown;
+}
+window.__clipSync = async () => {
+  if (!clipWant) return; const { c, ct } = clipWant, v = c.video;
+  if (v.readyState < 2) await new Promise(res => v.addEventListener('loadeddata', res, { once: true }));
+  if (Math.abs(v.currentTime - ct) > 1e-3 || v.seeking) { const p = new Promise(res => v.addEventListener('seeked', res, { once: true })); v.currentTime = ct; await p; }
+  await new Promise(res => (v.requestVideoFrameCallback ? v.requestVideoFrameCallback(() => res()) : res(), setTimeout(res, 60)));
+  clipGL.draw(c, v); clipC.visible = true; wolf.view.visible = false; app.render();
+};
+
+const furFill = new PIXI.FillPattern(furT, 'repeat');
+const txt = (s, size, kind = 'value') => new PIXI.Text({ text: s, style: kind === 'value'
+  ? { fontFamily: 'Lilita', fontSize: size, fill: furFill, letterSpacing: 1, stroke: { color: 0x4a2310, width: Math.round(size * 0.17), join: 'round' },
+      dropShadow: { color: 0x120803, alpha: 0.9, blur: 2, distance: 3, angle: Math.PI / 2 } }
+  : kind === 'dim'
+  ? { fontFamily: 'Lilita', fontSize: size, fill: 0x2b1306, letterSpacing: 1, dropShadow: { color: 0xd9a066, alpha: 0.55, blur: 0, distance: 1.5, angle: Math.PI / 2 } }
+  : { fontFamily: 'Lilita', fontSize: size, fill: 0xf6c457, letterSpacing: 1, stroke: { color: 0x3a1a08, width: Math.round(size * 0.2), join: 'round' },
+      dropShadow: { color: 0x0a0402, alpha: 0.8, blur: 2, distance: 2, angle: Math.PI / 2 } } });
+
+// ---------------- game state ----------------
+// the opening board = the key still's designed board (column by column, top row first)
+const START_BOARD = 'PBSCGAXEHREGKBSSARPCCHBXEREGAH';
+let BETS = [0.2, 0.4, 0.6, 1, 2, 3, 5, 10, 20, 50, 100];
+const START_BAL = new URLSearchParams(location.search).get('bal') ? +new URLSearchParams(location.search).get('bal') : (BOOKS.cost || 1) >= 50 ? 10000 : 1000;   // bal: capture only (trailer cuts join up)
+const G = { gentle: false, mode: MODE, balance: START_BAL, betIdx: 3, turbo: false, auto: 0, rounds: [], clock: 0, speed: 1, board: START_BOARD };
+const bet = () => BETS[G.betIdx];
+let money = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+{ const q0 = new URLSearchParams(location.search);   /* v19 test hook (capture only): ?currency=MXN formats like a live account */
+  if (!ONLINE && q0.has('capture') && q0.get('currency')) { const cur = q0.get('currency'), dp = meta(cur).decimals; money = v => fmtMoney(Math.round(v * 10 ** dp) * 10 ** (6 - dp), cur); } }
+const PROBE_WIN = +(new URLSearchParams(location.search).get('probewin') || 0);   /* v19 test hook: force the WIN figure for the big-number sheet */
+let pending = false;                       // an RGS call is in flight: the bar waits
+if (ONLINE) {
+  const cur = AUTH?.balance?.currency || params.currency || 'USD', dp = meta(cur).decimals;
+  money = v => fmtMoney(Math.round(v * 10 ** dp) * 10 ** (6 - dp), cur);
+  if (AUTH) {
+    const lv = AUTH.config?.betLevels;
+    if (lv?.length) BETS = lv.map(v => v / 1e6);
+    const want = (AUTH.config?.defaultBetLevel ?? 1e6) / 1e6;
+    G.betIdx = BETS.reduce((bi, v, i) => Math.abs(v - want) < Math.abs(BETS[bi] - want) ? i : bi, 0);
+    G.balance = AUTH.balance.amount / 1e6;
+  }
+  if (REPLAY) { BETS = [(params.amount || 1e6) / 1e6]; G.betIdx = 0; G.balance = 0; }
+}
+let seed = CAPTURE ? 12345 : (Date.now() % 2147483600) + 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function pickBook(B = BOOKS) {
+  const tw = BigInt(B.totalWeight);
+  const r = BigInt(Math.floor(rnd() * 2 ** 31)) * tw / BigInt(2 ** 31);
+  let acc = 0n; for (const b of B.books) { acc += BigInt(b.weight); if (acc > r) return b; }
+  return B.books[B.books.length - 1];
+}
+const current = () => G.rounds[G.rounds.length - 1];
+const busy = () => { const r = current(); return pending || (r && G.clock < r.tEnd); };
+const lookAt = t => { const r = current(); if (!r) return 0; const e = r.EV.find(e => e.type === 'spin' && t >= e.t0 && t < e.t0 + 1.2); return e ? key(t - e.t0, [[0, 0], [0.15, 1, 'out'], [0.8, 1], [1.2, 0, 'io']]) : 0; };
+function startRound(book, t0, B = BOOKS) {
+  const r = makeRound(book, t0, { turbo: G.turbo, prevBoard: G.board, lookAt, clips: readyClips() });   // v21: clips: which moments play as HeyGen clips
+  r.bet = bet(); r.book = book; r.paid = false; r.settled = false; r.cues = cuesFor(r);
+  r.cost = B.cost || 1; r.mode = B.mode; G.balance -= r.bet * r.cost; G.board = r.lastBoard;
+  G.rounds.push(r); if (!CAPTURE && G.rounds.length > 3) G.rounds.shift();
+  return r;
+}
+function settle(r) {
+  if (r.settled) return; r.settled = true; G.balance += r.total / 10 * r.bet;
+  if (r.rgs && Math.abs(r.total / 10 - r.rgs.payoutMultiplier) > 1e-6) console.warn('book total', r.total / 10, 'vs RGS', r.rgs.payoutMultiplier);
+  if (ONLINE && r.rgs && r.rgs.active) { pending = true; rgs.endRound().then(d => { G.balance = d.balance.amount / 1e6; }).catch(rgsError).finally(() => { pending = false; }); }
+  if (REPLAY) setTimeout(() => replayPanel(true), 900);
+}
+// one RGS play: the server deals the round (its events are the same book format), the page animates it
+async function onlinePlay(B) {
+  if (pending) return; pending = true;
+  try {
+    const res = await rgs.play(Math.round(bet() * 1e6), B.mode);
+    G.speed = 1;
+    const r = startRound({ id: res.round.betID, events: res.round.state }, G.clock + 0.02, B);
+    r.rgs = res.round; G.balance = res.balance.amount / 1e6;
+  } catch (e) { G.auto = 0; rgsError(e); }
+  pending = false;
+}
+
+// ---------------- layout ----------------
+let L, K, W, H, portrait, fk, cell, gx, gy, ws, bgS;
+let ui = {};
+function layout() {
+  W = window.innerWidth; H = window.innerHeight; portrait = H > W * 1.1;
+  const LW = portrait ? 720 : 1280, LH = portrait ? 1380 : 720;
+  K = Math.min(W / LW, H / LH);
+  stage.scale.set(K); ui.stageX = (W - LW * K) / 2; ui.stageY = (H - LH * K) / 2; stage.position.set(ui.stageX, ui.stageY);
+  bgS = Math.max(W / bgT.width, H / bgT.height); bg.scale.set(bgS);
+  bg.position.set(portrait ? (W - bgT.width * bgS) * 0.25 : (W - bgT.width * bgS) / 2, (H - bgT.height * bgS) / 2);
+  // QB carry-over c: the wolf stands a little higher, so the bar labels never touch his feet and his shadow shows
+  L = portrait
+    ? { fx: 16, fy: 196, fh: 1085 * 688 / 1352, title: [360, 106, 400], wolf: [322, 1106, 0.35], bar: 1290 }   // v15c (QB: Granny's foot over the WIN '$', BALANCE touching his thigh): lifted 90 and 8 % smaller, so the widest sizes' feet clear the BALANCE / WIN figures
+    : { fx: 478, fy: 6, fh: 580, title: [146, 80, 250], wolf: [244, 568, 0.305], bar: 682 };   // v17 (QB: feet on BALANCE, Enormous/Granny cut by the left edge, SPIN on the frame corner, badge over logo and post): board 7 % smaller, wolf lifted 22 and 6 % smaller, logo smaller   // v16 (QB: his feet stood on the BALANCE label): 10 up; the bar's figures were clipped by the bottom edge: lifted 14
+  fk = L.fh / FR.h; frame.scale.set(fk); frame.position.set(L.fx, L.fy);
+  cell = 165 * fk * 0.975; gx = L.fx + FR.ox * fk + 165 * fk * 6 * 0.0125; gy = L.fy + FR.oy * fk + 165 * fk * 5 * 0.0125;   // panel 3: the right column sat under the frame post
+  cellsS.position.set(L.fx + FR.ox * fk, L.fy + FR.oy * fk); cellsS.width = FR.ow * fk; cellsS.height = FR.oh * fk;
+  reelMask.clear().rect(gx, gy - 2, cell * 6, cell * 5 + 4).fill(0xffffff);
+  rainMask.clear().rect(gx, gy - 2, cell * 6, cell * 5 + 4).fill(0xffffff);
+  ws = L.wolf[2];
+  wolf.view.scale.set(ws); wolf.view.position.set(L.wolf[0] - 620 * ws, L.wolf[1] - 1236 * ws);
+  front.scale.set(ws); front.position.copyFrom(wolf.view.position);
+  const q = ws / 0.335;
+  shadow.clear().ellipse(L.wolf[0] - 80 * q, L.wolf[1] - 2, 230 * q, 26 * q).fill({ color: 0x050302, alpha: 0.5 })
+    .ellipse(L.wolf[0] - 20 * q, L.wolf[1] - 4, 170 * q, 18 * q).fill({ color: 0x040201, alpha: 0.55 })
+    .ellipse(L.wolf[0] - 62 * q, L.wolf[1] - 6, 48 * q, 9 * q).fill({ color: 0x000000, alpha: 0.6 })
+    .ellipse(L.wolf[0] + 58 * q, L.wolf[1] - 6, 48 * q, 9 * q).fill({ color: 0x000000, alpha: 0.6 });
+  const lx = (bg.position.x + 470 * bgS - stage.position.x) / K, ly = (bg.position.y + 440 * bgS - stage.position.y) / K;
+  lampLight.clear().circle(0, 0, 230).fill({ color: 0xffa040, alpha: 0.26 }).circle(0, 0, 120).fill({ color: 0xffc070, alpha: 0.16 });
+  ui.lamp = [lx, ly, Math.hypot(lx - L.wolf[0], ly - (L.wolf[1] - 300)) < 420];
+  const bedS = Math.max(W / bedT.width, H / bedT.height); bed.scale.set(bedS);
+  bed.position.set(portrait ? (W - bedT.width * bedS) * 0.25 : (W - bedT.width * bedS) / 2, (H - bedT.height * bedS) / 2);
+  ui.candleScr = [bed.position.x + 529 * bedS, bed.position.y + 318 * bedS];
+  const cx2 = (ui.candleScr[0] - stage.position.x) / K, cy2 = (ui.candleScr[1] - stage.position.y) / K;
+  ui.candle = [cx2, cy2, Math.hypot(cx2 - L.wolf[0], cy2 - (L.wolf[1] - 300)) < 460];
+  dim.clear().rect(gx, gy - 2, cell * 6, cell * 5 + 4).fill({ color: 0x03060c, alpha: 1 });
+  buildPlaque();
+  title.scale.set(L.title[2] / titleT.width); title.position.set(L.title[0], L.title[1]);
+  buildLadder(); buildBar(); if (typeof buildMenu === 'function' && menuC) buildMenu();
+}
+
+// the BELLY METER (panel 8 Dec: the old post rail read as row multipliers): a painted sign hanging from the thatch,
+// the multiplier carved big on it, the size name under it, five meal pips that light as he grows; it swings at every size-up
+function buildLadder() {
+  ladder.removeChildren();
+  const M = portrait ? { x: 600, y: 770, w: 196 } : { x: 380, y: 64, w: 178 };   // v18 (QB: badge still touches logo and post)
+  const c = new PIXI.Container(); c.position.set(M.x, M.y); ladder.addChild(c);
+  const sg = new PIXI.Sprite(METER.sign); sg.anchor.set(0.5, 0); const k = M.w / METER.sign.width; sg.scale.set(k); c.addChild(sg);
+  const fh = METER.sign.height * k, cy = fh * 0.50;
+  // v16 (QB: "x10 / x12 sit on the label", "ENORMOUS overflows it"): the figure and the name each keep to their own band of the face
+  const big = txt('x1', 72, 'dim'); big.anchor.set(0.5); big.position.set(-M.w * 0.03, cy - fh * 0.15); c.addChild(big);
+  const name = txt('LEAN', 34, 'dim'); name.anchor.set(0.5); name.position.set(-M.w * 0.03, cy + fh * 0.23); c.addChild(name);
+  const pips = []; const ps = M.w * 0.205;
+  for (let i = 0; i < 5; i++) {
+    const p = new PIXI.Sprite(METER.pip); p.anchor.set(0.5); p.position.set((i - 2) * ps * 1.02, fh + ps * 0.42); p.scale.set(ps / METER.pip.width); c.addChild(p); pips.push(p);
+  }
+  // v12 (QB: the reach paw lands under "MEAL +1"): the cause shows ON the sign, in the size-name line, for its 1.4 s
+  // v16 (QB: "the plaque does two jobs"): the cause is no longer written on the sign; it pops out on its own little plank tag that hangs under the pips
+  /* v19 (QB: 'MEAL +1 lands in a different place each time'): the tag hangs at one fixed spot under the sign, not on the swinging sign */
+  const causeC = new PIXI.Container(); causeC.position.set(M.x, portrait ? M.y - 58 : M.y - 56); ladder.addChild(causeC);   /* v20 (QB v19 item 4: the +1 tags sat across his muzzle and hand): above the belly sign, clear of him */
+  const ck = 46 / PLQ[0].height, cpl = new PIXI.NineSliceSprite({ texture: PLQ[0], leftWidth: 120, rightWidth: 120, topWidth: 0, bottomWidth: 0 }); cpl.scale.set(ck); causeC.addChild(cpl);
+  const cause = txt('', 30, 'label'); cause.anchor.set(0.5); cause.position.set(0, 23); causeC.addChild(cause); cause.pl = cpl; cause.ck = ck;
+  /* v19 (QB: 'one size, one format'): the figure and the name are sized once for the widest they can be, never per value */
+  const bigFit = Math.min(1, M.w * 0.64 / txt('x1000', 72, 'dim').width), nameFit = Math.min(1, M.w * 0.8 / txt('NEXT x1000', 34, 'dim').width);
+  ui.meter = { c, big, name, pips, ps, M, cause, causeC, bigFit, nameFit };
+  // the painted ladder: rung n of 22 sits at LAD_RY[22 - n] in the art (rung 21 = the straw rung, 22 = the feast sign)
+  gLad.removeChildren();
+  const LG = portrait ? { x: 64, top: 740, bot: 1140, rot: 0.03, wx: 1.4 } : { x: 1204, top: 120, bot: 560, rot: 0.004, wx: 1.2 };   // v18 (QB: 'ladder cut off by the right edge through the whole Granny round'): fully on screen   // v17 (QB: on the post and into the HUD): in the strip right of the board, over the room's dark edge   // v16 (QB: "half hidden behind him, marker too small"): on the frame post, clear of his arms, wider
+  const lk = (LG.bot - LG.top) / LADT.height;
+  const lc = new PIXI.Container(); lc.position.set(LG.x, LG.bot); lc.rotation = LG.rot; gLad.addChild(lc);
+  const ls = new PIXI.Sprite(LADT); ls.anchor.set(0.5, 1); ls.scale.set(lk * LG.wx, lk); lc.addChild(ls);   // a little wider than painted so the rungs read at 400x225
+  const mk = new PIXI.Sprite(METER.pipon); mk.anchor.set(0.5); const ms = 92 / METER.pipon.width * (portrait ? 1.1 : 1); mk.scale.set(ms); lc.addChild(mk);   /* v19 (QB: 'a tiny marker') */
+  /* v19 (QB: 'no values on the rungs'): the next three rungs carry their multipliers on little straw-tied planks */
+  const tags = [0, 1, 2].map(() => { const c = new PIXI.Container(), pk = 40 / PLQ[0].height, pl = new PIXI.NineSliceSprite({ texture: PLQ[0], leftWidth: 120, rightWidth: 120, topWidth: 0, bottomWidth: 0 }); pl.scale.set(pk); pl.width = 86 / pk; pl.height = PLQ[0].height; pl.position.set(-43, -20);
+    const v = txt('', portrait ? 26 : 25); v.anchor.set(0.5); c.addChild(pl, v); c.v = v; lc.addChild(c); return c; });
+  lc.addChild(mk);
+  ui.lad = { lc, ls, mk, ms, lk, h: LADT.height, tags };
+}
+const LAD_RY = [95, 232, 330, 412, 493, 574, 656, 737, 818, 900, 982, 1065, 1147, 1227, 1308, 1389, 1472, 1554, 1636, 1717, 1800, 1882];   // v9: re-painted ladder (ChatGPT), re-measured
+
+function button(name, size, x, y, label, onTap) {
+  const c = new PIXI.Container(); c.position.set(x, y);
+  const s = new PIXI.Sprite(BTN[name]); s.anchor.set(0.5); s.scale.set(size / BTN[name].width); c.addChild(s);
+  if (label) { const l = txt(label, portrait ? 24 : 30, 'label'); l.anchor.set(0.5, 0); l.position.set(0, size / 2 - 2); c.addChild(l); c.label = l; }
+  c.eventMode = 'static'; c.cursor = 'pointer'; c.hitArea = new PIXI.Circle(0, 0, size * 0.62);
+  c.on('pointerdown', () => { c.scale.set(0.9); SND.play(name === 'spin' ? 'ui_confirm' : 'ui_click', 0.9); onTap && onTap(); }); c.on('pointerup', () => c.scale.set(1)); c.on('pointerupoutside', () => c.scale.set(1));
+  c.icon = s; bar.addChild(c); return c;
+}
+function readout(label, value, x, y, anchor = 0, vs = 38, pw = 0) {
+  const l = txt(label, portrait ? 24 : 27, 'label'); l.anchor.set(anchor, 1); l.position.set(x, y + 4);
+  const v = txt(value, vs + 6); v.anchor.set(anchor, 0); v.position.set(x, y);
+  if (pw) {   // QB 8 Dec: the painted straw-tied plank of the win boards behind each value (landscape)
+    const k = 76 / PLQ[0].height, n = new PIXI.NineSliceSprite({ texture: PLQ[0], leftWidth: 120, rightWidth: 120, topWidth: 0, bottomWidth: 0 });   /* v20 (QB v19 item 7: fields too faint): taller planks */
+    n.scale.set(k); n.width = pw / k; n.height = PLQ[0].height; n.position.set(x - pw / 2, y - 9); n.forV = v; bar.addChild(n);
+    l.position.set(x, y - 2); v.position.set(x, y + 4);
+  }
+  bar.addChild(l, v); return v;
+}
+function buildBar() {
+  bar.removeChildren();
+  const onSpin = () => pressSpin();
+  if (!portrait) {
+    const y = L.bar - 18;
+    /* v19 (QB v18 bet bar: values ran into each other on big numbers, small labels): fixed backed fields with gaps between them; bigger icons and labels */
+    ui.menu = button('menu', 62, 66, y - 26, 'MENU', openMenu);   // v16 (QB: MENU and AUTO touched the screen edges): 30 px clear of each edge   // v8: in from the edge, lifted off the bottom   // v6: MENU / TURBO / AUTO icons 48 -> 58, labels 28 -> 34; -/+ 70 -> 80; SPIN 118 -> 132
+    ui.bal = readout('BALANCE', '', 226, y - 18, 0.5, 40, 240);
+    ui.bet = readout('BET', '', 428, y - 18, 0.5, 40, 140);
+    ui.minus = button('minus', 70, 540, y + 8, null, () => changeBet(-1)); ui.plus = button('plus', 70, 614, y + 8, null, () => changeBet(1));   // panel 3: -/+ and SPIN read small
+    ui.win = readout('WIN', '', 806, y - 18, 0.5, 40, 270);
+    ui.turbo = button('turbo', 60, 1002, y - 26, 'TURBO', toggleTurbo);   // v18 (QB: TURBO crowded by SPIN)
+    ui.spin = button('spin', 116, 1104, y - 6, null, onSpin);   // v17: lower and a little smaller, clear of the frame's corner log
+    ui.auto = button('auto', 60, 1192, y - 26, 'AUTO', toggleAuto);   // v17: 56 px clear of the right edge
+    ui.modeTag = txt('', 22, 'label'); ui.modeTag.anchor.set(1, 0.5); ui.modeTag.position.set(796, y - 34); bar.addChild(ui.modeTag);
+  } else {
+    const y = L.bar;
+    ui.bal = readout('BALANCE', '', 184, y - 118, 0.5, 40, 296);
+    ui.win = readout('WIN', '', 536, y - 118, 0.5, 40, 296);
+    ui.menu = button('menu', 62, 66, y + 14, 'MENU', openMenu);   // v16: clear of the edge
+    ui.minus = button('minus', 66, 166, y + 20, null, () => changeBet(-1));
+    { const k = 62 / PLQ[0].height, n = new PIXI.NineSliceSprite({ texture: PLQ[0], leftWidth: 120, rightWidth: 120, topWidth: 0, bottomWidth: 0 }); n.scale.set(k); n.width = 112 / k; n.height = PLQ[0].height; n.position.set(244 - 56, y - 6); bar.addChild(n); }
+    ui.bet = txt('', 40); ui.bet.anchor.set(0.5); ui.bet.position.set(244, y + 20); bar.addChild(ui.bet);
+    const bl = txt('BET', 24, 'label'); bl.anchor.set(0.5, 1); bl.position.set(244, y - 2); bar.addChild(bl); ui.bet.style.fontSize = 44;
+    ui.plus = button('plus', 68, 328, y + 20, null, () => changeBet(1));
+    ui.spin = button('spin', 136, 468, y + 16, null, onSpin);   /* v19: clear of the WIN plank */
+    ui.turbo = button('turbo', 62, 580, y + 14, 'TURBO', toggleTurbo);
+    ui.auto = button('auto', 62, 656, y + 14, 'AUTO', toggleAuto);
+    ui.modeTag = txt('', 19, 'label'); ui.modeTag.anchor.set(0.5, 0.5); ui.modeTag.position.set(262, y + 66); bar.addChild(ui.modeTag);
+  }
+  /* v19 (QB v18 item 4: 'no buy button in the base game'): a BUY FEAST plank opens the feast menu (the menu still has every mode) */
+  ui.buy = plank(SOCIAL ? 'PICK A FEAST' : 'BUY FEAST', portrait ? 168 : 150, portrait ? 66 : 58, portrait ? 618 : 100, portrait ? 102 : 176, openMenu);   /* v20 (QB v19 item 6: it sat on his foot and tail): under the logo */ ui.buy.children[1].style.fontSize = portrait ? 25 : 23; bar.addChild(ui.buy);
+  if (JUR.disabledBuyFeature || JUR.disabledBuyBonus) ui.buy.visible = false;
+  if (JUR.disabledTurbo) ui.turbo.visible = false;
+  if (JUR.disabledAutoplay) ui.auto.visible = false;
+  // replay: no betting control is ever shown; only the WIN readout stays
+  if (REPLAY) for (const o of bar.children) o.visible = o === ui.win || o.forV === ui.win || (o instanceof PIXI.Text && o.text === 'WIN');
+}
+function changeBet(d) { if (busy() || G.auto) return; G.betIdx = clamp(G.betIdx + d, 0, BETS.length - 1); }
+function toggleTurbo() { G.turbo = !G.turbo; }
+function toggleAuto() { if (G.auto) { G.auto = 0; return; } G.auto = 10; if (!busy()) pressSpin(true); }
+function pressSpin(fromAuto) {
+  if (CAPTURE || menuOpen()) return;
+  if (busy()) { G.speed = 4; return; }                    // skip: the round plays out fast
+  if (G.balance < bet() * (BOOKS.cost || 1)) { const was = G.auto; G.auto = 0; if (!fromAuto || was) rgsError({ code: 'ERR_IPB' }); return; }
+  if (!fromAuto && G.auto) G.auto = 0;
+  if (REPLAY) return;
+  if (ONLINE) { onlinePlay(BOOKS); return; }
+  G.speed = 1;
+  startRound(pickBook(), G.clock + 0.02);
+}
+// ================= Stage 5: the mode menu (a carved notice board) and the confirm step =================
+const MODES = [
+  { sec: 'EVERY SPIN', items: [
+    { k: 'BASE', name: 'BASE GAME', icon: ['P'], desc: ['The game: he eats the winners,', 'grows, and burps them back.'] },
+    { k: 'ANTE', name: 'ANTE', icon: ['X'], desc: ['More houses land:', 'the house bonuses come round more often.'] },
+    { k: 'SUPER_ANTE', name: 'SUPER ANTE', icon: ['X', 'X'], desc: ['Many more houses land:', 'a bonus about every 43 spins.'] },
+    { k: 'EPIC_ANTE', name: 'EPIC ANTE', icon: ['K'], desc: ['Every spin starts STUFFED x5,', 'with a Deep Breath on every spin.'] }] },
+  { sec: 'BLOW A HOUSE DOWN', buy: true, items: [
+    { k: 'STRAW', name: 'STRAW HOUSE', icon: ['straw'], desc: ['8 free spins, starts PECKISH x2.', 'He never shrinks.'], descLV: ['12 free spins, starts LEAN x1.', 'He never shrinks.'] },
+    { k: 'STICK', name: 'STICK HOUSE', icon: ['stick'], desc: ['10 free spins, starts PLUMP x3.', 'One Deep Breath guaranteed.'] },
+    { k: 'BRICK', name: 'BRICK HOUSE', icon: ['brick'], desc: ['12 free spins, starts STUFFED x5.', 'A Deep Breath on every spin.'] },
+    { k: 'MYSTERY', name: 'MYSTERY HOUSE', icon: ['mystery'], desc: ['One of the three houses,', 'picked at random.'] }] },
+  { sec: "GRANNY'S BED", buy: true, items: [
+    { k: 'GRANNY', name: "GRANNY'S BED", icon: ['R'], desc: ['14 free spins at ENORMOUS x10.', 'Every meal climbs: x12, x15 ... x1,000, THE FEAST.'],
+      descLV: ['14 free spins, starts PECKISH x2.', 'Every meal climbs: x3, x4 ... x40, THE FEAST.'] }] }];
+const LV = { BASE: 'BASE_LV', ANTE: 'ANTE_LV', SUPER_ANTE: 'SUPER_ANTE_LV', EPIC_ANTE: 'EPIC_ANTE_LV', STRAW: 'STRAW_LV', GRANNY: 'GRANNY_LV' };   // maths v3: GRANNY_LV replaces MAX
+const modeKey = it => G.gentle && LV[it.k] ? LV[it.k] : it.k;
+const baseKey = k => k.replace(/_LV$/, '');
+const findItem = k => { for (const s of MODES) for (const it of s.items) if (it.k === baseKey(k)) return { it, buy: !!s.buy }; return null; };
+const M = { open: false, confirm: null, rules: false, scroll: 0 };
+const menuOpen = () => M.open;
+const menuC = new PIXI.Container(); menuC.visible = false; stage.addChild(menuC);
+function openMenu() { if (busy() || G.auto) return; SND.play('ui_open'); M.open = true; M.confirm = null; buildMenu(); }
+function closeMenu() { M.open = false; M.confirm = null; M.rules = false; buildMenu(); }
+async function chooseMode(k) {
+  const f = findItem(k); const B = await loadBooks(k);
+  if (f.buy) {
+    closeMenu();
+    if (G.balance < bet() * B.cost) { rgsError({ code: 'ERR_IPB' }); return; }
+    if (ONLINE) { onlinePlay(B); return; }
+    G.speed = 1; startRound(pickBook(B), G.clock + 0.02, B);
+  } else { G.mode = k; BOOKS = B; closeMenu(); }
+}
+function tapCard(it) {
+  const k = modeKey(it), f = findItem(k);
+  if (!f.buy && COST[it.k] <= 2) { chooseMode(k); return; }     // 2x or less: no confirm step
+  M.confirm = k; buildMenu();
+}
+function mkBtn(texture, size, x, y, onTap) {
+  const c = new PIXI.Container(); c.position.set(x, y);
+  const s = new PIXI.Sprite(texture); s.anchor.set(0.5); s.scale.set(size / texture.width); c.addChild(s);
+  c.eventMode = 'static'; c.cursor = 'pointer'; c.hitArea = new PIXI.Rectangle(-texture.width * s.scale.x / 2, -texture.height * s.scale.y / 2, texture.width * s.scale.x, texture.height * s.scale.y);
+  c.on('pointerdown', () => { c.scale.set(0.92); }); c.on('pointerup', () => { c.scale.set(1); SND.play(texture === MENU.yes ? 'ui_confirm' : 'ui_click'); onTap && onTap(); }); c.on('pointerupoutside', () => c.scale.set(1));
+  return c;
+}
+function iconFor(code, size) {
+  const c = new PIXI.Container();
+  const one = (t, sz, x, y, rot = 0) => { const s = new PIXI.Sprite(t); s.anchor.set(0.5); s.scale.set(sz / Math.max(t.width, t.height)); s.position.set(x, y); s.rotation = rot; c.addChild(s); };
+  if (code.length === 1) {
+    const k = code[0];
+    if (houseT[k]) one(houseT[k], size, 0, 0);
+    else if (k === 'cap') one(capT, size * 1.05, 0, 4);
+    else one(symTex[k], size, 0, 0);
+  } else if (code[0] === 'X') { one(symTex.X, size * 0.8, -size * 0.2, 4, -0.12); one(symTex.X, size * 0.8, size * 0.2, -4, 0.12); }
+  else { one(houseT.straw, size * 0.62, -size * 0.3, 6, -0.15); one(houseT.brick, size * 0.62, size * 0.3, 6, 0.15); one(houseT.stick, size * 0.7, 0, -4); }
+  return c;
+}
+// ---------------- RULES (Stage 6 item, built early): opens with the mode | cost | RTP | max win table ----------------
+const DISCLAIMER = 'Malfunction voids all wins and plays. A consistent internet connection is required. In the event of a disconnection, ' +
+  'reload the game to finish any uncompleted rounds. The expected return is calculated over many plays. The game display is ' +
+  'not representative of any physical device and is for illustrative purposes only. Winnings are settled according to the ' +
+  'amount received from the Remote Game Server and not from events within the web browser. TM and © 2026 Engine.';
+const PAYS = [['P', 9, 22, 44], ['S', 2.2, 9, 22], ['G', 1.8, 4.5, 13], ['R', 1.5, 1.8, 11], ['E', 0.9, 1.5, 9], ['H', 0.7, 1.1, 6.5], ['B', 0.4, 0.9, 4.5], ['A', 0.3, 0.7, 3.5], ['C', 0.2, 0.6, 1.8]];
+const RULE_MODES = [['BASE GAME', 'BASE', 1, 25000], ['ANTE', 'ANTE', 3, 25000], ['SUPER ANTE', 'SUPER_ANTE', 6, 25000], ['EPIC ANTE', 'EPIC_ANTE', 20, 25000],
+  ['STRAW HOUSE', 'STRAW', 60, 863], ['STICK HOUSE', 'STICK', 150, 1216], ['BRICK HOUSE', 'BRICK', 400, 1600.5], ['MYSTERY HOUSE', 'MYSTERY', 300, 1913.5],
+  ["GRANNY'S BED", 'GRANNY', 1000, 25000], ['GENTLE BASE GAME', 'BASE_LV', 1, 5000], ['GENTLE ANTE', 'ANTE_LV', 3, 5000], ['GENTLE SUPER ANTE', 'SUPER_ANTE_LV', 6, 5000],
+  ['GENTLE EPIC ANTE', 'EPIC_ANTE_LV', 20, 5000], ['GENTLE STRAW HOUSE', 'STRAW_LV', 60, 536.8], ["GENTLE GRANNY'S BED", 'GRANNY_LV', 500, 5000]];
+const RULE_TEXT = [
+  ['THE WOLF EATS THE WINNERS', 'Eight or more of the same symbol anywhere on the 6x5 board pays. Every winning symbol flies off the reels into his mouth, the symbols above drop and new ones fall in. All pays are multiples of the base bet.'],
+  ['EVERY MEAL, HE GROWS', 'Each meal makes him one size fatter, and his size multiplies the NEXT win: LEAN x1, PECKISH x2, PLUMP x3, STUFFED x5, ENORMOUS x10. The belly meter shows his size now. When the spin ends he burps everyone back out, unharmed, and shrinks to LEAN.'],
+  ['THE SNACK', 'The string of sausages pays nothing: he grabs every snack on the board before any win is counted, and grows one size.'],
+  ['DEEP BREATH', 'Sometimes, when no win is left, he takes a deep breath and blows every basket, apple and acorn off the board. New symbols fall in and the spin goes on.'],
+  ['BLOW A HOUSE DOWN', '3 or more houses anywhere start a free-spins bonus: 3 houses STRAW (8 free spins, starts PECKISH x2), 4 houses STICK (10 free spins, starts PLUMP x3, a Deep Breath guaranteed), 5 or more BRICK (12 free spins, starts STUFFED x5, a Deep Breath on every spin). He blows the house down first. In the bonus he never shrinks. 3 or more houses on a free spin add 4 more free spins (up to 40 in all).'],
+  ["GRANNY'S BED", "6 or more houses, or 4 or more while he is PLUMP or bigger, take him to Granny's Bed: 14 free spins, he starts ENORMOUS x10 and every meal climbs the ladder: x12, x15, x20 ... x1,000, then THE FEAST, which pays the maximum win at once. 3 or more houses on a free spin add 2 more free spins. GENTLE Granny's Bed starts at x2 and climbs x3, x4 ... x40, then THE FEAST (5,000x)."],
+  ['MODES', 'Spin modes (ANTE, SUPER ANTE, EPIC ANTE) cost more per spin and stay on until changed. Bought bonuses (the houses, Mystery, Granny\'s Bed) start at once for the price shown. GENTLE switches a mode to a lower-volatility version with more frequent, smaller wins and a 5,000x maximum win. Every mode returns 96.50%.'],
+  ['MAXIMUM WIN', 'The game caps a round at 25,000x the base bet (5,000x in GENTLE modes): a round ends as soon as its total reaches the cap. The MAX WIN column above is the biggest win each mode can actually pay; the house bonuses pay less than the cap.'],
+  ['GENERAL', 'TURBO plays faster. AUTO plays a number of rounds in a row and stops if the balance runs out. Space also spins.'],
+  ['DISCLAIMER', DISCLAIMER]];
+function buildRules(SW, SH, bx, by, bw, bh) {
+  const ix = bx + (portrait ? 70 : 150), iw = bw - (portrait ? 140 : 300), top = by + (portrait ? 215 : 182), vh = by + bh - (portrait ? 110 : 80) - top;
+  const view = new PIXI.Container(); view.position.set(0, top); menuC.addChild(view);
+  const mask = new PIXI.Graphics().rect(ix - 20, top, iw + 40, vh).fill(0xffffff); menuC.addChild(mask); view.mask = mask;
+  const C = new PIXI.Container(); view.addChild(C);
+  const F = portrait ? 1.25 : 1; let y = 0;
+  const T = (s2, size, kind, x, anchor = 0, wrap = 0) => { const o = txt(s2, size * F, kind); o.anchor.set(anchor, 0); o.position.set(x, y);
+    if (wrap) { o.style.wordWrap = true; o.style.wordWrapWidth = wrap; o.style.lineHeight = size * F * 1.32; } C.addChild(o); return o; };
+  const head = s2 => { y += 10 * F; const o = T(s2, 26, 'value', ix + iw / 2, 0.5); o.scale.set(Math.min(1, iw / o.width)); y += o.height + 8 * F; };
+  { const o = T(portrait ? 'Every win, he eats. Every meal, he grows.\nBigger wolf, bigger wins.' : 'Every win, he eats. Every meal, he grows. Bigger wolf, bigger wins.', 22, 'label', ix + iw / 2, 0.5); o.style.align = 'center'; y += o.height + 16 * F; }
+  head('MODES');
+  const cols = [ix, ix + iw * 0.52, ix + iw * 0.70, ix + iw];
+  const row = (a, b2, c, d, kind = 'label', sz = 18) => { T(a, sz, kind, cols[0]); T(b2, sz, kind, cols[1], 0.5); T(c, sz, kind, cols[2], 0.5); T(d, sz, kind, cols[3], 1); y += sz * F * 1.55; };
+  row('MODE', 'COST', 'RTP', 'MAX WIN', 'value', 19);
+  for (const [n, , c, mx] of RULE_MODES) row(n, c.toLocaleString('en-US') + 'x', '96.50%', mx.toLocaleString('en-US') + 'x');
+  y += 12 * F; head(portrait ? 'PAYS, 8 OR MORE ANYWHERE' : 'PAYS (x the base bet), 8 OR MORE ANYWHERE');
+  const pc = portrait ? 2 : 3, pw = iw / pc, ps = 64 * F;
+  PAYS.forEach(([l, a, b2, c], i) => {
+    const cx = ix + (i % pc) * pw, cy = y + Math.floor(i / pc) * (ps + 14 * F);
+    const sp = new PIXI.Sprite(symTex[l]); sp.anchor.set(0.5); sp.scale.set(ps / Math.max(symTex[l].width, symTex[l].height)); sp.position.set(cx + ps / 2, cy + ps / 2); C.addChild(sp);
+    const lines = ['12+   ' + c + 'x', '10-11   ' + b2 + 'x', '8-9   ' + a + 'x'];
+    lines.forEach((s3, j) => { const o = txt(s3, 18 * F, 'label'); o.position.set(cx + ps + 12, cy + j * 21 * F); C.addChild(o); });
+  });
+  y += Math.ceil(PAYS.length / pc) * (ps + 14 * F) + 6 * F;
+  { const sp = new PIXI.Sprite(symTex.X); sp.anchor.set(0, 0); sp.scale.set(ps / Math.max(symTex.X.width, symTex.X.height)); sp.position.set(ix, y); C.addChild(sp);
+    const sp2 = new PIXI.Sprite(symTex.K); sp2.scale.set(ps / Math.max(symTex.K.width, symTex.K.height)); sp2.position.set(ix + iw / 2, y); C.addChild(sp2);
+    const t1 = txt('HOUSE: starts the bonus.\nNever pays, never eaten.', 16 * F, 'label'); t1.position.set(ix + ps + 12, y + 8); C.addChild(t1);
+    const t2 = txt('SNACK: he grabs it\nand grows. Pays nothing.', 16 * F, 'label'); t2.position.set(ix + iw / 2 + ps + 12, y + 8); C.addChild(t2); y += ps + 18 * F; }
+  for (const [h, body] of RULE_TEXT) { head(h); const o = T(body, h === 'DISCLAIMER' ? 15 : 17, 'label', ix, 0, iw); y += o.height + 10 * F; }
+  y += 20;
+  const maxS = Math.max(0, y - vh);
+  const setS = v => { M.scroll = clamp(v, 0, maxS); C.y = -M.scroll; bar2.y = top + (vh - 60) * (maxS ? M.scroll / maxS : 0); };
+  // the scroll: drag anywhere on the text, or the mouse wheel; a small carved thumb on the right shows where you are
+  const bar2 = new PIXI.Graphics().roundRect(0, 0, 8, 60, 4).fill({ color: 0x3a1a08, alpha: 0.6 }); bar2.x = ix + iw + 26; menuC.addChild(bar2);
+  const hit = new PIXI.Container(); hit.eventMode = 'static'; hit.hitArea = new PIXI.Rectangle(ix - 20, top, iw + 40, vh); menuC.addChild(hit);
+  let drag = null;
+  hit.on('pointerdown', e => { drag = [e.global.y, M.scroll]; });
+  hit.on('globalpointermove', e => { if (drag) setS(drag[1] - (e.global.y - drag[0]) / K); });
+  hit.on('pointerup', () => drag = null); hit.on('pointerupoutside', () => drag = null);
+  hit.on('wheel', e => setS(M.scroll + e.deltaY * 0.6));
+  setS(M.scroll);
+}
+function buildMenu() {
+  menuC.removeChildren(); menuC.visible = M.open; if (!M.open) return;
+  const SW = portrait ? 720 : 1280, SH = portrait ? 1380 : 720;
+  const shade = new PIXI.Graphics().rect(-200, -200, SW + 400, SH + 400).fill({ color: 0x120a04, alpha: 0.5 }); shade.eventMode = 'static'; menuC.addChild(shade);   // v18 (QB: 'the menu floats on flat black'): the game shows, dimmed, behind
+  // the board: a nine-slice of the painted notice board, so the log frame keeps its thickness at any size
+  const bw = portrait ? 700 : 1180, bh = portrait ? 1330 : 700, bx = (SW - bw) / 2, by = portrait ? 25 : 10;
+  const board = new PIXI.NineSliceSprite({ texture: MENU.board, leftWidth: 120, rightWidth: 120, topWidth: 140, bottomWidth: 100 });
+  board.width = bw; board.height = bh; board.position.set(bx, by); menuC.addChild(board);
+  const title = txt(M.rules ? 'HOW TO PLAY' : 'PICK YOUR FEAST', portrait ? 48 : 44); title.anchor.set(0.5); title.position.set(SW / 2, by + (portrait ? 150 : 128)); menuC.addChild(title);
+  const close = mkBtn(MENU.no, portrait ? 74 : 62, bx + bw - (portrait ? 70 : 74), by + (portrait ? 150 : 128), M.rules ? () => { M.rules = false; buildMenu(); } : closeMenu); menuC.addChild(close);
+  if (M.rules) { buildRules(SW, SH, bx, by, bw, bh); return; }
+  // RULES: a small plank on the board's top-left, mirroring the close button
+  { const rb = new PIXI.Container(); rb.position.set(bx + (portrait ? 96 : 120), by + (portrait ? 150 : 128));
+    const pl = new PIXI.Sprite(MENU.card); pl.anchor.set(0.5); pl.width = portrait ? 132 : 118; pl.height = portrait ? 64 : 56; rb.addChild(pl);
+    const lt = txt('RULES', portrait ? 26 : 23, 'label'); lt.anchor.set(0.5); rb.addChild(lt);
+    rb.eventMode = 'static'; rb.cursor = 'pointer'; rb.hitArea = new PIXI.Rectangle(-pl.width / 2, -pl.height / 2, pl.width, pl.height);
+    rb.on('pointerdown', () => rb.scale.set(0.92)); rb.on('pointerupoutside', () => rb.scale.set(1));
+    rb.on('pointerup', () => { rb.scale.set(1); SND.play('ui_click'); M.rules = true; M.scroll = 0; buildMenu(); }); menuC.addChild(rb); }
+  // SOUND on / off, a plank like RULES (remembered on this device)
+  { const sb = new PIXI.Container(); sb.position.set(portrait ? SW / 2 : bx + 268, portrait ? by + bh - 78 : by + 128);
+    const pl = new PIXI.Sprite(SND.on ? MENU.card_sel : MENU.card); pl.anchor.set(0.5); pl.width = portrait ? 220 : 160; pl.height = portrait ? 64 : 56; sb.addChild(pl);
+    const lt = txt(SND.on ? 'SOUND: ON' : 'SOUND: OFF', portrait ? 26 : 22, 'label'); lt.anchor.set(0.5); sb.addChild(lt);
+    sb.eventMode = 'static'; sb.cursor = 'pointer'; sb.hitArea = new PIXI.Rectangle(-pl.width / 2, -pl.height / 2, pl.width, pl.height);
+    sb.on('pointerdown', () => sb.scale.set(0.92)); sb.on('pointerupoutside', () => sb.scale.set(1));
+    sb.on('pointerup', () => { sb.scale.set(1); SND.setOn(!SND.on); SND.play('ui_click'); buildMenu(); }); menuC.addChild(sb); }
+  // cards, one row per section
+  // landscape: the group name sits left of its row; portrait: above it
+  const cs = portrait ? 150 : 142, gap = portrait ? 26 : 20, x0 = bx + (portrait ? 92 : 345), rowH = cs + (portrait ? 58 : 12), per = portrait ? 3 : 4;
+  let y = by + (portrait ? 236 : 172);
+  for (const sec of MODES) {
+    const lab = txt(portrait ? sec.sec : sec.sec.replace(' A HOUSE', '\nA HOUSE').replace("GRANNY'S BED", "GRANNY'S\nBED").replace('EVERY SPIN', 'EVERY\nSPIN'), portrait ? 26 : 30, 'label');
+    lab.style.align = 'right'; lab.anchor.set(portrait ? 0 : 1, 0.5); lab.position.set(portrait ? x0 : x0 - 28, portrait ? y : y + 16 + cs / 2); menuC.addChild(lab);
+    sec.items.forEach((it, i) => {
+      const k = modeKey(it), sel = baseKey(G.mode) === it.k && !!LV[it.k] === !!LV[it.k] && (G.gentle ? G.mode.endsWith('_LV') || !LV[it.k] : !G.mode.endsWith('_LV'));
+      const c = new PIXI.Container(); c.position.set(x0 + (i % per) * (cs + gap) + cs / 2, y + 16 + cs / 2 + Math.floor(i / per) * (cs + 18));
+      const card = new PIXI.Sprite(sel ? MENU.card_sel : MENU.card); card.anchor.set(0.5); card.scale.set(cs * (sel ? 1.1 : 1) / MENU.card.width); c.addChild(card);
+      const ic = iconFor(it.icon, cs * 0.5); ic.position.set(0, -cs * 0.14); c.addChild(ic);
+      const nm = txt(it.name, portrait ? 21 : 17, 'label'); nm.anchor.set(0.5); nm.position.set(0, cs * 0.17); c.addChild(nm);
+      const co = txt(costOf(modeKey(it)).toLocaleString('en-US') + 'x', portrait ? 38 : 31); co.anchor.set(0.5); co.position.set(0, cs * 0.36); c.addChild(co);
+      if (G.gentle && LV[it.k]) { const g2 = txt('GENTLE', 13, 'label'); g2.anchor.set(0.5); g2.position.set(0, -cs * 0.43); c.addChild(g2); }
+      c.eventMode = 'static'; c.cursor = 'pointer'; c.hitArea = new PIXI.Rectangle(-cs / 2, -cs / 2, cs, cs);
+      c.on('pointerdown', () => c.scale.set(0.94)); c.on('pointerupoutside', () => c.scale.set(1)); c.on('pointerup', () => { c.scale.set(1); SND.play('ui_click'); tapCard(it); });
+      menuC.addChild(c);
+    });
+    y += rowH + Math.floor((sec.items.length - 1) / per) * (cs + 18);
+  }
+  // the GENTLE switch: low-volatility copies of the base game, the antes and the Straw House
+  const ty = y - rowH + 16 + cs / 2, tx = x0 + (portrait ? 1.2 : 2) * (cs + gap) + cs * 0.4;
+  const tg = mkBtn(MENU.toggle, portrait ? 110 : 100, tx, ty, () => { G.gentle = !G.gentle; buildMenu(); }); tg.children[0].scale.x *= G.gentle ? -1 : 1; menuC.addChild(tg);
+  const tl = txt(G.gentle ? 'GENTLE: ON' : 'GENTLE: OFF', portrait ? 30 : 24, 'label'); tl.anchor.set(0, 0.5); tl.position.set(tx + (portrait ? 64 : 60), ty - 12); menuC.addChild(tl);
+  const tl2 = txt('smaller wins,\nmore often', portrait ? 20 : 16, 'label'); tl2.anchor.set(0, 0.5); tl2.position.set(tx + (portrait ? 64 : 60), ty + 16); menuC.addChild(tl2);
+  // ---- the confirm step: a parchment pinned to the board ----
+  if (M.confirm) {
+    for (const ch of menuC.children) if (ch !== shade) ch.visible = false;   // v18 (QB: clipped 'EVERY SPIN', 'GENTLE: OFF' peeking out behind the confirm): only the dimmed game behind the card
+    const k = M.confirm, f = findItem(k), it = f.it, cost = costOf(k), lv = k.endsWith('_LV');
+    const sh2 = new PIXI.Graphics().rect(-200, -200, SW + 400, SH + 400).fill({ color: 0x120a04, alpha: 0.25 }); sh2.eventMode = 'static'; menuC.addChild(sh2);
+    const ph = portrait ? 860 : 560, pw = ph * MENU.panel.width / MENU.panel.height;   /* v19 (QB: the card hung over the bet bar): smaller, and always clear of the bar */
+    const p = new PIXI.Sprite(MENU.panel); p.anchor.set(0.5); p.scale.set(ph / MENU.panel.height); p.position.set(SW / 2, Math.min(by + bh / 2, L.bar - (portrait ? 190 : 96) - ph / 2)); menuC.addChild(p);
+    const dk = { fontFamily: 'Lilita', fill: 0x4a2a12, letterSpacing: 0.5 };
+    const T = (s2, size, yy, col) => { const o = new PIXI.Text({ text: s2, style: { ...dk, fontSize: size, fill: col || dk.fill, align: 'center', wordWrap: true, wordWrapWidth: pw * 0.78 } }); o.anchor.set(0.5); o.position.set(SW / 2, p.y + yy); menuC.addChild(o); return o; };
+    const ic = iconFor(it.icon, ph * 0.17); ic.position.set(SW / 2, p.y - ph * 0.27); menuC.addChild(ic);
+    T((f.buy ? 'BUY ' : 'PLAY ') + it.name + (lv ? ' (GENTLE)' : '') + '?', ph * 0.05, -ph * 0.13);
+    T(money(bet() * cost) + (f.buy ? '' : ' A SPIN'), ph * 0.075, -ph * 0.04, 0x7a2e10);
+    T(cost.toLocaleString('en-US') + 'x your ' + money(bet()) + ' bet', ph * 0.044, ph * 0.02);   // v18 (QB: unreadable small print): every line larger
+    const dsc = T((lv && it.descLV ? it.descLV : it.desc).join(' '), ph * 0.041, ph * 0.05); dsc.anchor.set(0.5, 0); dsc.style.wordWrapWidth = pw * 0.84; dsc.style.lineHeight = ph * 0.047;   /* v19: flows down from under the price; RTP follows it */
+    { const mw = (RULE_MODES.find(m => m[1] === k) || [0, 0, 0, lv ? 5000 : 25000])[3]; const rt = T('RTP 96.50%  ·  MAX ' + mw.toLocaleString('en-US') + 'x', ph * 0.036, 0, 0x7a2e10); rt.anchor.set(0.5, 0); rt.y = dsc.y + dsc.height + ph * 0.012; }
+    menuC.addChild(mkBtn(MENU.no, ph * 0.13, SW / 2 - pw * 0.2, p.y + ph * 0.33, () => { M.confirm = null; buildMenu(); }));
+    menuC.addChild(M.yesBtn = mkBtn(MENU.yes, ph * 0.13, SW / 2 + pw * 0.2, p.y + ph * 0.33, () => chooseMode(k)));
+    for (const [lab, xx] of [['BACK', -1], [f.buy ? 'BUY' : 'PLAY', 1]]) { const l = txt(lab, ph * 0.042, 'label'); l.anchor.set(0.5, 0); l.position.set(SW / 2 + xx * pw * 0.2, p.y + ph * 0.33 + ph * 0.075); menuC.addChild(l); }   /* v19 (QB: label the tick and cross) */
+  }
+}
+
+window.addEventListener('keydown', e => { if (e.code === 'Space' && !JUR.disabledSpacebar) { e.preventDefault(); if (!DLG) pressSpin(); } });
+// ---------------- painted dialogs: RGS errors and the Bet Replay panel (the confirm parchment, a plank button) ----------------
+const dlgC = new PIXI.Container(); stage.addChild(dlgC);
+let DLG = null, rpMini = null;
+function plank(label, w, h, x, y, onTap) {
+  const b = new PIXI.Container(); b.position.set(x, y);
+  const pl = new PIXI.Sprite(MENU.card_sel); pl.anchor.set(0.5); pl.width = w; pl.height = h; b.addChild(pl);
+  const lt = txt(label, h * 0.42); lt.anchor.set(0.5); b.addChild(lt);
+  b.eventMode = 'static'; b.cursor = 'pointer'; b.hitArea = new PIXI.Rectangle(-w / 2, -h / 2, w, h);
+  b.on('pointerdown', () => b.scale.set(0.93)); b.on('pointerupoutside', () => b.scale.set(1)); b.on('pointerup', () => { b.scale.set(1); SND.play('ui_confirm'); onTap(); });
+  return b;
+}
+function buildDialog() {
+  dlgC.removeChildren(); if (!DLG) return;
+  const SW = portrait ? 720 : 1280, SH = portrait ? 1380 : 720;
+  const sh = new PIXI.Graphics().rect(-200, -200, SW + 400, SH + 400).fill({ color: 0x020408, alpha: 0.6 }); sh.eventMode = 'static'; dlgC.addChild(sh);
+  const ph = portrait ? 860 : 620, pw = ph * MENU.panel.width / MENU.panel.height, cy = SH / 2 - (portrait ? 40 : 0);
+  const p = new PIXI.Sprite(MENU.panel); p.anchor.set(0.5); p.scale.set(ph / MENU.panel.height); p.position.set(SW / 2, cy); dlgC.addChild(p);
+  const dk = { fontFamily: 'Lilita', fill: 0x4a2a12, letterSpacing: 0.5, align: 'center', wordWrap: true, wordWrapWidth: pw * 0.74 };
+  const T = (s2, size, x, yy, ax = 0.5, col) => { const o = new PIXI.Text({ text: s2, style: { ...dk, fontSize: size, fill: col || dk.fill } }); o.anchor.set(ax, 0.5); o.position.set(x, cy + yy); dlgC.addChild(o); return o; };
+  { const tt = T(DLG.title, ph * 0.06, SW / 2, -ph * 0.3); tt.style.wordWrap = false; if (tt.width > pw * 0.62) tt.scale.set(pw * 0.62 / tt.width); }
+  if (DLG.rows) DLG.rows.forEach(([a, b2], i) => { const x = SW / 2 + (i % 2 ? 1 : -1) * pw * 0.19, yy = -ph * 0.17 + Math.floor(i / 2) * ph * 0.15;
+    T(a, ph * 0.028, x, yy - ph * 0.03); const v = T(b2, ph * 0.046, x, yy + ph * 0.022, 0.5, 0x7a2e10); v.style.wordWrap = false; if (v.width > pw * 0.36) v.scale.set(pw * 0.36 / v.width); });
+  if (DLG.text) T(DLG.text, ph * 0.04, SW / 2, -ph * 0.05);
+  if (DLG.note) T(DLG.note, ph * 0.026, SW / 2, ph * 0.215);
+  if (DLG.btn) dlgC.addChild(plank(DLG.btn, pw * 0.5, ph * 0.1, SW / 2, cy + ph * 0.32, () => { const f = DLG.onTap; DLG = null; buildDialog(); f && f(); }));
+}
+function rgsError(e) {
+  const c = e?.code || '';
+  const text = c === 'ERR_IPB' ? 'Not enough balance for this bet. Lower the bet and try again.'
+    : c === 'NETWORK' ? 'The connection dropped. Check your internet, then reload the game to finish any round in play.'
+    : c === 'ERR_IS' || c === 'ERR_ATE' || c === 'HTTP_401' ? 'Your session has ended. Please reload the game.'
+    : c === 'ERR_GLE' ? 'You have reached a play limit set on your account.'
+    : c === 'ERR_LOC' ? 'This game is not available in your location.'
+    : 'Something went wrong. Please reload the game.' + (c ? ' (' + c + ')' : '');
+  DLG = { title: c === 'ERR_IPB' ? 'LOW BALANCE' : 'HOLD ON', text, btn: 'OK' }; buildDialog();
+}
+// Engine's Bet Replay panel: the round's facts, then START REPLAY (and PLAY AGAIN when it has played)
+function replayPanel(again) {
+  if (!REPLAY_DATA) return;
+  const b = (params.amount || 1e6) / 1e6, cm = REPLAY_DATA.costMultiplier ?? costOf(params.mode) ?? 1, pm = REPLAY_DATA.payoutMultiplier ?? 0;
+  const it = findItem(params.mode), mname = it ? it.it.name + (params.mode.endsWith('_LV') ? ' (GENTLE)' : '') : params.mode;
+  const Lb = SOCIAL ? ['REPLAY', 'MODE', 'PLAY AMOUNT', 'PLAY MULTIPLIER', 'TOTAL PLAY', 'WIN MULTIPLIER', 'TOTAL WIN']
+    : ['BET REPLAY', 'MODE', 'BASE BET', 'COST MULTIPLIER', 'TOTAL BET COST', 'PAYOUT MULTIPLIER', 'TOTAL WIN'];
+  const pmS = (+pm).toLocaleString('en-US', { maximumFractionDigits: 2 }) + 'x';
+  if (rpMini) { rpMini.destroy({ children: true }); rpMini = null; }
+  DLG = { title: Lb[0], rows: [[Lb[1], mname], [Lb[2], money(b)], [Lb[3], cm + 'x'], [Lb[4], money(b * cm)], [Lb[5], pmS], [Lb[6], money(b * pm)]],
+    note: 'This is a replay of a previous round. No bets will be placed.',
+    btn: again ? 'PLAY AGAIN' : 'START REPLAY', onTap: () => {
+      G.balance = 0; G.speed = 1;
+      // a compact copy of the panel stays in a corner while the round plays
+      rpMini = new PIXI.Container(); stage.addChild(rpMini);
+      const pl = new PIXI.Sprite(MENU.card_sel); rpMini.addChild(pl);
+      const t1 = txt(Lb[0], 22), t2 = txt(mname + '  ·  ' + money(b) + '  ·  ' + Lb[6] + ' ' + money(b * pm), 16, 'label');
+      t1.position.set(22, 12); t2.position.set(22, 44); rpMini.addChild(t1, t2);
+      pl.width = Math.max(t1.width, t2.width) + 44; pl.height = 84;
+      rpMini.position.set(portrait ? (720 - pl.width) / 2 : 14, portrait ? 6 : 8);
+      const r = startRound({ id: +params.event || 1, events: REPLAY_DATA.state }, G.clock + 0.05, { mode: params.mode, cost: cm }); r.replay = true; G.balance = 0;
+    } };
+  buildDialog();
+}
+window.addEventListener('resize', () => { layout(); buildDialog(); if (CAPTURE && window.__lastT != null) render(window.__lastT); });   // v15b: a capture redraws its frame after a resize (the rebuilt HUD showed x1 LEAN and blank figures in clipped stills)
+layout();
+
+// ---------------- per-frame drawing ----------------
+const pool = new Map();     // block id -> {s, g}
+function sym(id, L) {
+  let o = pool.get(id);
+  if (!o) { o = { g: new PIXI.Sprite(glowTex[L]), s: new PIXI.Sprite(symTex[L]), p: new PIXI.Sprite(PLATE), c: new PIXI.Sprite(tileT), r: new PIXI.Sprite(rimT) }; o.g.anchor.set(0.5); o.s.anchor.set(0.5); o.p.anchor.set(0.5); o.c.anchor.set(0.5); o.r.anchor.set(0.5); reels.addChild(o.c, o.p, o.g, o.s, o.r); /* v18: the gold rim frames the character, over its art */ pool.set(id, o); }
+  if (o.g.texture !== glowTex[L]) o.g.texture = glowTex[L];
+  return o;
+}
+const flyPool = []; function flySprite(i) { while (flyPool.length <= i) { const s = new PIXI.Sprite(); s.anchor.set(0.5); flyPool.push(s); } return flyPool[i]; }
+const ENTRY = [692, 296], THROAT = [640, 272], LIPS = [858, 236];   // v15b: LIPS = the puckered lips of the blow face (the gust's base)
+
+// the win pop: where each winner stood, a burst of painted straw, crumbs, puffs and leaves flies out as it leaves for his mouth
+const burstPos = new Map(), burstSym = new Map(), burstPool = [];
+const mixHex = (a, b, k) => { const c = (x, sh) => (x >> sh) & 255, m = sh => Math.round(c(a, sh) + (c(b, sh) - c(a, sh)) * k); return (m(16) << 16) | (m(8) << 8) | m(0); };
+function drawBursts(r, t) {
+  let n = 0;
+  if (r) for (const e of r.EV) {
+    if (e.type !== 'winflash') continue; const t0 = e.t0 + e.D * 0.7; if (t < e.t0 || t > t0 + 0.6) continue;
+    const u = (t - t0) / 0.6; if (u < 0) continue;
+    e.ids.forEach((id, j) => { const p = burstPos.get(id); if (!p) return;
+      for (let i = 0; i < 4; i++) {   // v18 (QB: 'offset purple duplicates over their neighbours'): three small bits, not five big ones
+        let s = burstPool[n]; if (!s) { s = new PIXI.Sprite(popTex.straw0); s.anchor.set(0.5); burstC.addChild(s); burstPool[n] = s; } n++;
+        const h = ((j * 7 + i) * 2654435761 >>> 0) % 1000 / 1000, h2 = ((j * 13 + i * 5) * 40503 >>> 0) % 1000 / 1000;
+        const ps = partsFor(burstSym.get(id));
+        const tx = i === 0 ? popTex.puff0 : ps ? popTex[ps[(i + j) % ps.length]] : popTex[POPT[(i + j) % 4 + (i === 5 ? 4 : 0) + (i === 4 && j % 3 === 0 ? 2 : 0)]];
+        if (s.texture !== tx) s.texture = tx;
+        if (i === 0) { s.visible = false; continue; }   // v17 (QB: 'win bursts hide the symbols, white popcorn'): no white puff over the winner; only its own painted bits fly
+        else { const a = (i / 5 + h * 0.2) * Math.PI * 2, nm = ps ? ps[(i + j) % ps.length] : '', light = /feather|wool|leaf|oak|heart|herb/.test(nm);
+          // v16: light bits (feathers, wool, leaves) float out and see-saw down slowly; heavy bits (berries, crumbs, caps, coins) burst out and drop
+          const d = cell * (light ? 0.45 + 0.3 * h2 : 0.6 + 0.4 * h2) * E.out(Math.min(1, u * (light ? 1.1 : 1.5)));
+          s.position.set(p[0] + Math.cos(a) * d + (light ? Math.sin(u * 9 + h * 6) * cell * 0.12 * u : 0), p[1] + Math.sin(a) * d * 0.8 + u * u * cell * (light ? 0.12 : 0.6));
+          s.rotation = light ? h * 6 + Math.sin(u * 8 + h2 * 6) * 0.7 : h * 6 + (h2 - 0.5) * 12 * u;
+          s.scale.set(cell * (0.3 + 0.08 * h) / Math.max(tx.width, tx.height) * key(u, [[0, 0.2], [0.15, 1.1, 'out'], [0.6, 0.7], [1, 0, 'in']])); }
+        s.visible = true; } });
+  }
+  for (let i = n; i < burstPool.length; i++) burstPool[i].visible = false;
+}
+function drawReels(r, t) {
+  const seen = new Set();
+  const flash = r ? r.flashAt(t) : new Map();
+  const list = r ? r.gridAt(t) : [...G.board].map((L, i) => ({ col: Math.floor(i / ROWS), row: i % ROWS, L, id: 'b' + i }));
+  for (const b of list) {
+    const key2 = (r ? r.T0 + ':' : '') + b.id; seen.add(key2);
+    const o = sym(key2, b.L), T = TIER[b.L], t0 = symTex[b.L];
+    let dx2 = 0; const cx0 = gx + (b.col + 0.5) * cell, cy = gy + (b.row + 0.5) * cell; let cx = cx0;
+    let sc = cell * T.s * 1.08 / Math.max(t0.width, t0.height);   // panel 8 Dec: symbols fill more of the cell
+    // idle: a slow breath for every symbol; the high symbols get a stronger, offset bob (drawn idles come in Stage 5)
+    const ph = (b.col * 1.7 + b.row * 2.3), br = Math.sin(t / 2.5 * 6.283 + ph);
+    const hi = 'PSGRKX'.includes(b.L) ? 1.6 : 1;
+    let sx = sc * (1 + br * 0.012 * hi), sy = sc * (1 - br * 0.012 * hi), dy = br * 1.2 * hi;
+    let xRattle = null;
+    if (b.L === 'X' && r) { const tq = evAt(r, 'tease', t); if (tq && b.col <= tq.c2 && !b.fall) { const v = t - tq.t0; xRattle = houseRattle[Math.floor(v * 10) % 2]; const k2 = 1.12 + 0.07 * Math.sin(v * 14); sx *= k2; sy *= k2; dy -= Math.abs(Math.sin(v * 7)) * cell * 0.05; } }   // v16: two houses down: they rattle and hop while the rest drops late
+    if (b.L === 'X' && r) { const tg = r.EV.find(e => (e.type === 'trigger' || e.type === 'retrigger') && t >= e.t0 && t < e.t0 + e.D); if (tg) { xRattle = houseRattle[Math.floor((t - tg.t0) * 8) % 2]; const u = (t - tg.t0) / tg.D, k2 = key(u, [[0, 1], [0.2, 1.38, 'out'], [0.8, 1.3], [1, 1, 'io']]) * (1 + 0.05 * Math.sin(t * 18)); sx *= k2; sy *= k2; } }
+    // the refill: stretched while it falls, a squash-and-bounce as it lands (Dave 8 Dec)
+    if (b.fall) { sy *= 1.07; sx *= 0.95; }
+    if (b.land >= 0) { const q = Math.exp(-b.land * 13) * Math.cos(b.land * 32) * 0.17; sx *= 1 + q; sy *= 1 - q; dy += q * cell * 0.22; }
+    const f = flash.get(b.id);
+    if (f !== undefined) { const k = key(f, [[0, 1], [0.35, 1.2, 'out'], [0.7, 1.12], [1, 1.16]]); sx *= k; sy *= k;
+      // Dave 8 Dec: the winner pops: a squash down, then it springs up tall just before it bursts and flies
+      sx *= key(f, [[0, 1], [0.3, 1.14, 'out'], [0.65, 0.9, 'io'], [1, 0.94]]); sy *= key(f, [[0, 1], [0.3, 0.86, 'out'], [0.65, 1.16, 'io'], [1, 1.1]]);
+      burstPos.set(b.id, [cx, cy + dy]); burstSym.set(b.id, b.L); }
+    // v16 (QB: "every win uses the same feather burst"): each symbol has its own win move before it leaves
+    let wrot = 0;
+    if (f !== undefined) { const env = Math.sin(Math.PI * Math.min(1, f)), dec = 1 - f;
+      switch (b.L) {
+        case 'A': wrot = 6.283 * E.io(clamp((f - 0.12) / 0.62)); dy -= env * cell * 0.2; break;                      // apple: hops and spins a full turn
+        case 'C': wrot = 0.38 * Math.sin(f * 44) * dec; dx2 = 0.05 * cell * Math.sin(f * 51) * dec; break;          // acorn: rattles
+        case 'E': { const j = 0.14 * Math.sin(f * 26) * dec; sx *= 1 + j; sy *= 1 - j; dy -= env * cell * 0.06; break; }   // pie: jelly wobble
+        case 'H': wrot = 0.55 * Math.sin(f * 13) * Math.exp(-f * 1.6); break;                                       // ham: swings on its bone
+        case 'B': wrot = -0.32 * env; dy -= env * cell * 0.14; break;                                                // basket: tips up and hops
+        case 'K': wrot = 0.7 * Math.sin(f * 17) * dec; break;                                                       // sausage: twirls
+        case 'P': dy -= Math.abs(Math.sin(f * 2 * Math.PI)) * cell * 0.14; break;                                   // pig: two little bounces
+        case 'S': dx2 = 0.045 * cell * Math.sin(f * 60) * dec; break;                                               // sheep: shivers
+        case 'G': wrot = 0.22 * Math.sin(f * 9) * dec; dy -= env * cell * 0.1; break;                               // goose: rears up, flapping
+        case 'R': wrot = -0.18 * Math.sin(f * 15) * dec; break;                                                     // granny: shakes her rolling pin
+      } }
+    // drawn blink: each character on its own irregular timer, 2-3 frames with the eyes shut
+    let tx = symTex[b.L];
+    if (f !== undefined && f <= 0.45 && spotTex[b.L]) tx = spotTex[b.L];
+    if (xRattle) tx = xRattle;
+    if (f !== undefined && f > 0.45 && takenTex[b.L]) tx = takenTex[b.L];
+    // v9d: the TAKEN drawings are painted on bigger canvases (550-660 px vs 360): size them to the cell, not by the base symbol's scale,
+    // the same size the base symbol has
+    if (tx !== symTex[b.L] && tx === takenTex[b.L]) { const fit = cell * T.s * 1.08 / Math.max(tx.width, tx.height); sx = sx / sc * fit; sy = sy / sc * fit; }
+    // and every winning frame (calm, SPOTTED, TAKEN) keeps its pop but is eased in at the top: ~1.0-1.1 cells by tier at the peak
+    if (f !== undefined) { const m = Math.max(tx.width, tx.height), lim = cell * T.s, soft = v => v <= lim ? v : lim + (v - lim) * 0.3;
+      sx = Math.sign(sx) * soft(Math.abs(sx) * m) / m; sy = Math.sign(sy) * soft(Math.abs(sy) * m) / m; }
+    if (blinkTex[b.L] && f === undefined) { const per = 3.3 + (ph * 0.37) % 2.9, w = (t + ph * 1.3) % per; if (w < 0.13) tx = blinkTex[b.L]; }
+    if (o.s.texture !== tx) o.s.texture = tx;
+    cx = cx0 + dx2;
+    o.s.scale.set(sx, sy); o.s.position.set(cx, cy + dy); o.s.tint = T.tint || 0xffffff;
+    o.g.scale.set(sc * 1.06 / 1.2 * 1.2); o.g.position.set(cx, cy + dy);
+    o.g.alpha = (b.L === 'X' ? 1 : 0.35) * (T.ga || 0.28) * (b.L === 'X' ? 0.85 + 0.15 * Math.sin(t / 1.25 * 6.283 + ph) : 1) + (f !== undefined ? 0.4 : 0);
+    o.s.visible = o.g.visible = true;
+    // v6 (panel 4: "the house scatter blends into the food"): the house sits on its own painted wooden tile with a warm gold rim,
+    // smaller inside it, and bobs and rocks gently on its own clock, so it reads as a different kind of symbol at a glance
+    o.p.visible = b.L === 'X'; o.g.visible = true;
+    // v17: the symbol's own tinted tile rides with it (falls, lands, squashes); a winner's tile shrinks away as the symbol is taken
+    { const tk = f === undefined ? 1 : f < (b.L === 'K' ? 0.8 : 0.5) ? 1 : Math.max(0, 1 - (f - (b.L === 'K' ? 0.8 : 0.5)) / 0.2); o.c.visible = b.L !== 'X' && tk > 0.01;   /* v19 (QB: 'the sausage has no tile'): the snack keeps its tile until he has it */
+      if (o.c.visible) { o.c.tint = TILE_TINT[b.L] || 0xffffff; o.c.scale.set(cell * 0.94 / tileT.width * tk * (sx / sc) ** 0.5, cell * 0.94 / tileT.height * tk * (sy / sc) ** 0.5); o.c.position.set(cx0, cy + dy * 0.5); o.c.rotation = 0;
+        // v18 (QB: 'replace with highlight, the symbol's own move, then its bits'): a winner's tile lights warm gold while it plays its move
+        if (f !== undefined && f < 0.5) { o.c.tint = mixHex(o.c.tint, 0xffffff, 0.3); } }
+      o.r.visible = o.c.visible && (HI_SYM.has(b.L) || b.L === 'K');
+      /* v19 (QB: 'highlight is a flat magenta tint in one place, flat white in another'): every winner, food included, is outlined in a
+         bright gold frame that springs out a little, and lifts */
+      const win = f !== undefined && f < 0.5;
+      if (win) o.r.visible = true;
+      if (o.r.visible) { const ks = win ? 1.1 + 0.04 * Math.sin(f * 30) : 1.05; o.r.scale.set(o.c.scale.x * ks, o.c.scale.y * ks); o.r.position.copyFrom(o.c.position); o.r.tint = win ? 0xfff4b0 : 0xffe08a; o.r.alpha = 1;
+        if (win) { o.c.y -= cell * 0.04; o.r.y -= cell * 0.04; } } }
+    if (b.L === 'X') { const k3 = sx / sc, bob = Math.sin(t * 2.1 + ph) * cell * 0.03;
+      /* v19 (QB: 'the scatter is just another small tile'): the house is bigger than its cell, framed in bright gold, and every ~2.6 s it
+         hops: crouch, jump, land with a squash, the plate jolting under it */
+      const hp = ((t + ph * 0.7) % 2.6) / 0.55, hop = hp < 1 ? Math.sin(Math.PI * clamp((hp - 0.25) / 0.6)) : 0, sq = hp < 0.25 ? hp / 0.25 : hp < 1.25 && hp > 0.85 ? 1 - Math.abs(hp - 1.05) / 0.2 : 0;
+      o.p.scale.set(cell * 1.02 / PLATE.width * k3, cell * 1.02 / PLATE.height * (sy / sc) * (1 - 0.04 * sq)); o.p.position.set(cx, cy + dy * 0.4);
+      o.s.scale.set(o.s.scale.x * (1 + 0.08 * sq), o.s.scale.y * (1 - 0.1 * sq + 0.06 * hop));
+      o.s.position.set(cx, cy + dy + bob - cell * 0.04 - hop * cell * 0.13); o.s.rotation = 0.045 * Math.sin(t * 1.6 + ph * 1.3);
+      o.r.visible = true; o.r.scale.set(o.p.scale.x * PLATE.width / rimT.width * 1.04, o.p.scale.y * PLATE.height / rimT.height * 1.04); o.r.position.copyFrom(o.p.position); o.r.tint = 0xffc838; o.p.tint = 0xff8a5c; reels.addChild(o.r); reels.addChild(o.s); }   /* v19b (QB: 'a tile of its own colour', glow): a warm red plate and its own glow */
+    else o.s.rotation = wrot;
+  }
+  for (const [k2, o] of pool) if (!seen.has(k2)) { o.s.destroy(); o.g.destroy(); o.p.destroy(); o.c.destroy(); o.r.destroy(); pool.delete(k2); }
+}
+function drawFood(r, t) {
+  let n = 0;
+  const toLocal = (x, y) => [(x - wolf.view.position.x) / ws, (y - wolf.view.position.y) / ws];
+  const Hm = wolf.M[wolf.bi.head], Ew = apply(Hm, ...ENTRY);
+  const BL = cell * 0.92 / ws;
+  for (const s of flyPool) s.visible = false;
+  if (!r) return;
+  r.food.forEach((f, i) => {
+    const st = r.foodState(f, t); if (!st) return;
+    const s = flySprite(n++); s.visible = true; const tk = takenTex[f.L]; s.texture = tk || symTex[f.L];
+    const asp = s.texture.width / s.texture.height;
+    if (f.kind === 'eat') {
+      const [sx, sy] = toLocal(gx + (f.col + 0.5) * cell, gy + (f.row + 0.5) * cell);
+      if (st.phase === 'fly') {
+        if (s.parent !== front) front.addChild(s);
+        const u = E.in(st.u) * 0.35 + st.u * 0.65;
+        const C = [lerp(sx, Ew[0], 0.45), Math.min(sy, Ew[1]) - 260 - (i % 3) * 40];
+        const a = (1 - u) * (1 - u), b2 = 2 * u * (1 - u), c = u * u;
+        s.position.set(a * sx + b2 * C[0] + c * Ew[0], a * sy + b2 * C[1] + c * Ew[1]);
+        const k = lerp(1, 0.42, E.io(clamp((st.u - 0.35) / 0.65)));
+        s.width = BL * k * Math.min(1, asp); s.height = BL * k / Math.max(1, asp);
+        // characters wriggle (flail) instead of spinning like coins; objects tumble
+        s.rotation = tk ? Math.sin(st.u * 22 + i) * 0.35 + st.u * 0.8 * (i % 2 ? 1 : -1) : st.u * (2.2 + (i % 4) * 0.5) * (i % 2 ? 1 : -1);
+      } else {
+        if (s.parent !== wolf.pigSlot) wolf.pigSlot.addChild(s);
+        const u = E.in(st.u);
+        const p = apply(Hm, lerp(ENTRY[0], THROAT[0], u), lerp(ENTRY[1], THROAT[1], u));
+        s.position.set(p[0], p[1]);
+        const k = lerp(0.42, 0.12, u); s.width = BL * k * Math.min(1, asp); s.height = BL * k / Math.max(1, asp);
+      }
+    } else if (f.kind === 'wind') {
+      if (s.parent !== top) top.addChild(s);
+      const x0 = gx + (f.col + 0.5) * cell, y0 = gy + (f.row + 0.5) * cell, u = st.u;
+      s.position.set(x0 + E.in(u) * (700 + (f.i % 4) * 60), y0 - E.out(u) * (120 + (f.i % 5) * 30) + E.in(u) * 80);
+      s.rotation = u * (5 + f.i % 3) * (f.i % 2 ? 1 : -1);
+      s.width = cell * 0.86 * (1 - u * 0.2) * Math.min(1, asp); s.height = cell * 0.86 * (1 - u * 0.2) / Math.max(1, asp);
+    } else {
+      if (s.parent !== front) front.addChild(s);
+      // v16 (QB: "flying food lands on the spin button, BALANCE / BET"): what he burps up sails up and out, and shrinks away in the air
+      const u = st.u, vx = 700 + (f.i % 5) * 140, vy = -1300 - (f.i % 3) * 200;
+      s.position.set(Ew[0] + vx * u, Ew[1] + vy * u + 900 * u * u);
+      s.rotation = tk ? Math.sin(u * 18 + f.i) * 0.4 + u * 2 * (f.i % 2 ? 1 : -1) : u * (6 + f.i % 4) * (f.i % 2 ? 1 : -1);
+      const k = lerp(0.18, 1, E.io(clamp(u / 0.55))) * (1 - E.in(clamp((u - 0.7) / 0.3))); s.width = BL * k * Math.min(1, asp); s.height = BL * k / Math.max(1, asp);
+    }
+  });
+}
+// pay pop: the amount bursts out over the reels at the snap, rises, then shrinks away
+const popPool = [];
+// a pop holds on the reels for 0.3 s (less if the next win comes sooner), then takes 0.34 s to fly into the WIN box
+const popFly = (r, i) => { const p = r.pays[i], nx = r.pays[i + 1]; const h = Math.max(0.12, Math.min(0.2, nx ? nx[0] - p[0] - 0.05 : 0.2)); return [h, h + 0.34]; };
+// v16 (QB: "FREE SPIN 1 / 14 with WIN at $0.00 while $15, $216 and $27 pop on the board"): a pay whose spin ends in a big-win board is held out of
+// the WIN box until the board's count; its pop no longer flies into the box (which did not take it), it gathers into the middle of the board
+const heldBy = (r, p) => r.EV.find(b => b.type === 'bigwin' && !b.merged && b.payT0 != null && p[0] >= b.payT0 && p[0] < b.t0);
+const winLanded = (r, t) => r.pays.reduce((a, p, i) => a + (p[2] === 0 ? (t >= p[0] ? p[1] : 0) : (t >= p[0] + popFly(r, i)[1] ? p[1] : 0)), 0);
+let popFrames = 0;
+let colPop = null;
+function drawPops(r, t) {
+  for (const p of popPool) if (p) p.c.visible = false;
+  if (colPop) colPop.c.visible = false;
+  if (popFrames++ < 1 || !r) return;   // the first frame has no stage transform yet to aim at the WIN box
+  { const bw = evAt(r, 'bigwin', t); if (false && bw && bw.at && t < bw.t0 + bw.lead) {   // v14c: no collect flight (it carried the final figure into the board before the count)
+    if (!colPop) { colPop = { c: new PIXI.Container(), v: txt('', 66) }; colPop.v.anchor.set(0.5); colPop.c.addChild(colPop.v); stage.addChild(colPop.c); }   // on top of the board
+    const v = clamp((t - bw.t0) / bw.lead), src = { x: (ui.stageX + K * ui.win.x - stage.position.x) / stage.scale.x, y: (ui.stageY + K * ui.win.y - stage.position.y) / stage.scale.y }, dx = gx + cell * 3, dy = gy + cell * 2.4 + 34, e2 = E.io(v);
+    colPop.v.text = money(bw.win / 10 * r.bet); colPop.c.position.set(src.x + (dx - src.x) * e2, src.y + (dy - src.y) * e2 - Math.sin(v * Math.PI) * 30);
+    colPop.c.scale.set(key(v, [[0, 0.6], [0.3, 1.1, 'out'], [1, 0.7, 'in']])); colPop.c.visible = true; } }
+  r.pays.forEach((p, i) => {
+    if (t < p[0] || p[2] === 0) return;   // the FEAST pay has its own banner
+    let o = popPool[i]; if (!o) { o = { c: new PIXI.Container(), v: txt('', 66), m: txt('', 40, 'label') }; o.v.anchor.set(0.5); o.m.anchor.set(0.5);
+      // v16 (QB: "win amounts sit on the symbols with no plate"): each amount pops on the painted straw-tied plank of the win boards
+      o.pk = 84 / PLQ[0].height; o.pl = new PIXI.NineSliceSprite({ texture: PLQ[0], leftWidth: 120, rightWidth: 120, topWidth: 0, bottomWidth: 0 }); o.pl.scale.set(o.pk);
+      o.c.addChild(o.pl, o.v, o.m); pops.addChild(o.c); popPool[i] = o; o.c.visible = false; }   // v9d: a pop made after its flight (a late frame or a seek) stayed visible, unplaced, at the top-left corner
+    o.v.text = money(p[1] / 10 * r.bet); o.m.text = p[2] === 0 ? 'THE FEAST!' : p[2] > 1 ? 'x' + p[2] + (LADDER.includes(p[2]) ? ' ' + SIZE_NAMES[LADDER.indexOf(p[2])] : '') : '';
+    o.m.position.set(0, 66);
+    { const pw = Math.max(o.v.width, o.m.text ? o.m.width : 0) + 110, ph = o.m.text ? 150 : 84; o.pl.width = pw / o.pk; o.pl.height = Math.max(PLQ[0].height, ph / o.pk); o.pl.position.set(-pw / 2, -46); }
+    // Dave 8 Dec, ONE win figure: the amount pops up on the reels, then flies into the WIN box, which adds it as it lands
+    const fl = popFly(r, i), d = t - p[0]; if (d >= fl[1]) return;   // v10: gone the frame the WIN box takes it (it lingered 0.02 s on the plank: two figures)
+    const v0 = ui.win.visible; ui.win.visible = true; const wb = ui.win.getBounds(); ui.win.visible = v0; const x0 = gx + cell * 3, y0 = gy + cell * 4.5;   /* v19 (QB: 'the win plank sits on the cluster that paid'): it pops on the frame's bottom log, under the board, never over the winners */
+    const held = heldBy(r, p), tgt = held ? { x: x0, y: gy + cell * 2.4 } : stage.toLocal({ x: wb.x + wb.width / 2, y: wb.y + wb.height * 0.45 });   // v10: the value's real centre
+    const v = clamp((d - fl[0]) / (fl[1] - fl[0]));
+    const sc = d < fl[0] ? key(d, [[0, 0.2], [0.12, 1.15, 'out'], [0.22, 1]]) : key(v, [[0, 1], [0.25, 1.08, 'out'], [0.75, 0.5, 'in'], [1, 0, 'in']]);   // v10: it shrinks into the value (was 0.45: read as a 2nd figure)
+    const ev2 = E.io(v); o.m.visible = v < 0.3; o.pl.visible = v < 0.45;   /* v20 (QB v19 item 5: the plank dropped onto the bar over the WIN label): it pops inside the frame and the plank folds away before it reaches the bar */   // v18 (QB: 'a plain white $9.00 floating between board and WIN bar'): the plank rides with the figure into the box
+    o.c.scale.set(sc); o.c.position.set(x0 + (tgt.x - x0) * ev2, y0 - 26 * clamp(d / 0.3) * (1 - ev2) + (tgt.y - y0) * ev2 - Math.sin(v * Math.PI) * 30);
+    o.c.visible = true;
+  });
+}
+// bonus intro (Stage 5 replaces this with the house scenes)
+const bannerT = txt('', 64), bannerS = txt('', 34, 'label'); bannerT.anchor.set(0.5); bannerS.anchor.set(0.5); banner.addChild(bannerT, bannerS);
+function drawBanner(r, t) {
+  banner.visible = false; if (!r) return;
+  const e = r.EV.find(e => e.type === 'bonusIntro' && t >= e.t0 && t < e.t0 + e.D);
+  let fs = null; for (const x of r.EV) if (x.type === 'freeSpinLabel' && t >= x.t0) fs = x;
+  if (e) {
+    const u = (t - e.t0) / e.D;
+    bannerT.text = e.house.toUpperCase() + ' HOUSE!'; bannerS.text = e.spins + ' FREE SPINS'; bannerS.position.set(0, 56);
+    banner.scale.set(key(u, [[0, 0.2], [0.15, 1.12, 'out'], [0.3, 1], [0.85, 1], [1, 0, 'in']]));
+    banner.position.set(gx + cell * 3, gy + cell * 2.3); banner.visible = true;
+  } else if (fs && t < r.tEnd) {
+    bannerT.text = ''; bannerS.text = 'FREE SPIN ' + fs.n + ' / ' + fs.of; bannerS.position.set(0, 0);
+    banner.scale.set(0.8); banner.position.set(gx + cell * 3, gy - 18); banner.visible = true;
+  }
+}
+function drawLadder(r, t) {
+  // the meter shows his multiplier now; it pops and swings when it changes (times come from the round: a pure function of t)
+  let m = 1, tc = -9;
+  let why = null, nst = 1;
+  let pm = 1;
+  if (r) for (const [t0, v, w, n] of r.MT) { if (t0 > t) break; if (v !== m) { tc = t0; why = w; nst = n || 1; pm = m; } m = v; }
+  const gl = r && r.granStart != null && t >= r.granStart + 2.0 && grannyAmount(r, t).iris > 0.5;
+  const vals = gl ? r.ladderAt() : LADDER;
+  let ci = vals.indexOf(m); if (ci < 0) ci = m === 0 ? vals.length - 1 : 0;
+  const U = ui.meter, d = t - tc;
+  const lab = m === 0 ? 'FEAST' : 'x' + m;
+  if (U.big.text !== lab) U.big.text = lab;
+  // Granny's Bed: the climb is spelled out on the sign (panel 3, 3 of 3: "the ladder never appears"): RUNG n / 22, pips fill with the climb
+  const onL = gl && (m === 0 || vals.indexOf(m) >= 0);   // after the burp (x1) he is off the ladder: plain size name again
+  const nx = vals[ci + 1];   // v16 (QB: 'about 8 drawn rungs for RUNG x/22'): name the next prize, not a rung count the drawing cannot show
+  const nm = onL ? (m === 0 ? 'TOP RUNG' : nx === 0 || nx == null ? 'NEXT FEAST' : 'NEXT x' + nx) : SIZE_NAMES[Math.min(4, LADDER.indexOf(m) >= 0 ? LADDER.indexOf(m) : 0)];
+  if (U.name.text !== nm) U.name.text = nm;
+  const fit = U.bigFit;   // v17 (QB: 'NEXT x12' too small to read): the face is wider than the old fit allowed
+  U.big.scale.set(fit * key(d, [[0, 0.6], [0.16, 1.14, 'out'], [0.45, 1, 'io']]));   /* v19: a smaller pop (it crowded the logo and roof) */
+  U.name.scale.set(U.nameFit);
+  // why it moved, for 1.4 s on the sign in place of the size name: "SAUSAGE +1", "MEAL +2", "BURP!" (panel 4: the meter jumped with no visible cause)
+  { const cd = t - tc, on = why && cd >= 0 && cd < 1.4;
+    U.causeC.visible = !!on && cd < 1.38; U.name.visible = true;
+    if (on) { const unit = '';   /* v16: 'MEAL +1 RUNG' ran off the phone edge; the sign above already names the next prize */ const s2 = why === 'BURP' ? 'BURP!' : why + ' +' + nst + unit; if (U.cause.text !== s2) U.cause.text = s2;
+      const pw = U.cause.width + 70; U.cause.pl.width = pw / U.cause.ck; U.cause.pl.height = PLQ[0].height; U.cause.pl.position.set(-pw / 2, 0);
+      U.causeC.scale.set(key(cd, [[0, 0.7], [0.1, 1.12, 'out'], [0.25, 1], [1.25, 1], [1.4, 0.6, 'in']])); /* v17 (QB: 'a tiny unreadable xx glyph beside the pips'): never caught tiny */ U.causeC.rotation = 0.06 * Math.sin(cd * 9) * Math.exp(-cd * 3); } }
+  // swing: a slow idle sway, plus a kick at every change that dies away
+  const kick = d >= 0 && d < 2.5 ? Math.sin(d * 9) * Math.exp(-d * 2.2) * 0.16 : 0;
+  U.c.rotation = Math.sin(t * 1.1) * 0.018 + kick;
+  // the painted ladder: a marker hops up to his rung; it shakes on every climb, FEAST at the top sign
+  { const A = ui.lad, show = gl && r.granStart != null;
+    gLad.visible = !!show;
+    if (show) {
+      const rungOf = v => v === 0 ? 22 : (vals.indexOf(v) >= 0 ? vals.indexOf(v) + 1 : 0);
+      const yOf = n => n <= 0 ? -A.h * 0.01 * A.lk : -(A.h - LAD_RY[22 - n]) * A.lk;
+      const n1 = rungOf(m), n0 = d < 0.6 ? rungOf(pm) : n1, u = E.out(clamp(d / 0.5));
+      const y = yOf(n0) + (yOf(n1) - yOf(n0)) * u - Math.sin(clamp(d / 0.5) * Math.PI) * (portrait ? 40 : 30);
+      A.mk.position.set(0, y);
+      A.tags.forEach((g, j) => { const n = j === 2 ? 22 : n1 + [3, 6][j]; g.visible = n <= 22 && n1 > 0 && (j === 2 || n < 21); if (!g.visible) return; const val = n === 22 || vals[n - 1] == null || vals[n - 1] === 0 ? 'FEAST' : 'x' + vals[n - 1]; if (g.v.text !== val) g.v.text = val; g.v.scale.set(Math.min(1, 74 / Math.max(1, g.v.width / g.v.scale.x))); g.position.set(0, yOf(n)); g.alpha = 1; });
+      A.mk.scale.set(A.ms * (n1 === 22 ? 1.35 : 1) * key(d, [[0, 1], [0.5, 1], [0.62, 1.4, 'out'], [0.9, 1, 'io']]));
+      const up = clamp((t - r.granStart - 2.0) / 0.45);
+      A.lc.scale.set(1, key(up, [[0, 0.05], [0.7, 1.08, 'out'], [1, 1, 'io']]));
+      A.lc.skew.x = d >= 0 && d < 1.5 ? Math.sin(d * 14) * Math.exp(-d * 3) * 0.05 : Math.sin(t * 0.9) * 0.004;
+    } }
+  const lit = onL ? Math.max(1, Math.ceil((ci + 1) / vals.length * 5)) : (LADDER.indexOf(m) >= 0 ? LADDER.indexOf(m) : 0) + 1;
+  U.pips.forEach((p, i) => {
+    const on = i < lit, tx = on ? METER.pipon : METER.pip; if (p.texture !== tx) p.texture = tx;
+    const pd = i === lit - 1 ? d : 9;
+    p.scale.set(U.ps / METER.pip.width * (on ? 1.06 : 0.94) * key(pd, [[0, 0.4], [0.18, 1.45, 'out'], [0.5, 1, 'io']]));
+  });
+}
+// v8: long currencies stay readable in the bar: first drop zero decimals (0.010000 BTC -> 0.01 BTC), then shorten big amounts
+// (MX$10,000.00 -> MX$10K, 1,000,000.00 GC -> 1M GC; rounded down so the bar never shows more than is there), and only then shrink
+function shortMoney(o, w) {
+  const m = /^(\D*?)([\d,]+)(?:\.(\d+))?(\D*)$/.exec(o.text); if (!m) return;
+  const [, pre, whole, frac = '', post] = m;
+  let f2 = frac.replace(/0+$/, ''); if (f2) f2 = f2.padEnd(Math.min(2, frac.length), '0'); o.text = pre + whole + (f2 ? '.' + f2 : '') + post; if (o.width <= w * 1.55) return;   // v9d: keep cents ($24,311.10, never $24,311.1)
+  const n = +whole.replace(/,/g, '') + (frac ? +('0.' + frac) : 0); if (n < 10000) return;
+  const [d, u] = n >= 1e6 ? [1e6, 'M'] : [1e3, 'K'], v = Math.floor(n / d * 100) / 100;
+  o.text = pre + v.toLocaleString('en-US', { maximumFractionDigits: 2 }) + u + post;
+}
+function drawBar(r, t) {
+  // balance: the bet leaves at the press; the win arrives as it is counted
+  const winAll = r ? Math.min(r.total, winLanded(r, t)) : 0;
+  // v14c (QB: "the WIN box already shows the finished total, then drops and counts back up"): a spin that ends in a big-win board keeps
+  // its pays out of the WIN box and the balance until the board's count starts; then both rise with the board
+  let winNow = winAll;
+  if (r) for (const b of r.EV) if (b.type === 'bigwin' && !b.merged && b.payT0 != null && t >= b.payT0 && t < b.t0 + b.D)   // through the count: the WIN box is set from the board below, the balance follows it
+    winNow -= r.pays.reduce((a, p, i) => a + (p[0] >= b.payT0 && p[0] < b.t0 && t >= p[0] + (p[2] === 0 ? 0 : popFly(r, i)[1]) ? p[1] : 0), 0);
+  winNow = Math.max(0, winNow);
+  ui.bet.text = money(bet());
+  { const it = findItem(G.mode); const c = costOf(G.mode) || 1;
+    ui.modeTag.text = G.mode === 'BASE' || it.buy ? '' : it.it.name + (G.mode.endsWith('_LV') ? ' GENTLE' : '') + (c > 1 ? (portrait ? ' ' : '  ') + money(bet() * c) + (portrait ? '/SPIN' : ' A SPIN') : ''); }
+  // one readout: while a big-win or bonus-total banner counts up, the WIN box shows the same figure
+  let winShown = r ? winNow / 10 * r.bet : 0;
+  { const fe = evAt(r, 'feast', t); if (fe) winShown = (t < fe.show ? fe.from : fe.from + (fe.to - fe.from) * E.out(clamp((t - fe.show) / (fe.t0 + fe.D - fe.show) / 0.55))) / 10 * r.bet; }
+  { const bw = evAt(r, 'bonusEnd', t); if (bw && !bw.name) winShown = Math.min(winShown, ((bw.base || 0) + (bw.from || 0) + (bw.win - (bw.from || 0)) * E.out(clamp((t - bw.t0) / bw.D / 0.6))) / 10 * r.bet); }   // base: the trigger spin's win, already in the box
+  const balWin = winShown;   // the balance keeps what has landed; only the WIN box hands its figure to a big-win board
+  { const bw = evAt(r, 'bigwin', t); if (bw && bw.at && !bw.merged) { const base = Math.max(0, winAll - bw.win), a = bw.at(t); winShown = (base + (t < bw.t0 + bw.lead ? 0 : a.v)) / 10 * r.bet; } }   // merged (after a bonus): every spin was already counted into the box, so it holds the total and never dips
+  ui.win.text = money(PROBE_WIN || winShown);
+  // the balance takes the win as the WIN box counts it (never ahead of it, so a FEAST does not jump the balance before the count-up)
+  ui.bal.text = money(G.balance + (r && !r.settled ? Math.max(winShown, balWin) : 0));
+  // long currencies (BTC 0.000020, MXN, JPY) shrink to their slot and push the -/+ buttons along, never overlapping
+  { const fit = (o, w) => { o.scale.set(1); /* v19b (QB: 'never abbreviate money in the bar'): always the exact figure, scaled to its field */   /* v19: full figures (scaled) up to 2.1x the field, same rule for every field */   // v9d: 1.55 keeps $25,039.60 whole (scale ~0.7) before shortening
+    if (o.width > w) o.scale.set(w / o.width); };
+    if (!portrait) { fit(ui.bal, 196); fit(ui.bet, 104); fit(ui.win, 214); fit(ui.modeTag, 400); }
+    else { fit(ui.bal, 250); fit(ui.win, 250); fit(ui.bet, 92); } }
+  // the WIN figure jumps as each flying amount lands in it
+  ui.win.visible = true;
+  if (r) { let la = -9; r.pays.forEach((p, i) => { if (p[2] === 0 || heldBy(r, p)) return; const ta = p[0] + popFly(r, i)[1]; if (ta <= t && ta > la) la = ta; });
+    const d = t - la; if (d < 0.35) ui.win.scale.set(Math.min(ui.win.scale.x * key(d, [[0, 1.28], [0.35, 1, 'out']]), ui.win.scale.x * (portrait ? 262 : 232) / Math.max(1, ui.win.width)));   /* v19: the landing jump never pushes the figure out of its plank */
+    const flying = r.pays.some((p, i) => p[2] !== 0 && !heldBy(r, p) && t >= p[0] && t < p[0] + popFly(r, i)[1]); ui.win.tint = 0xffffff; void flying;   // v17 (QB: 'WIN dimmed and unreadable while an amount sits on the board'): never dimmed
+    // v10 (QB: two figures on the plank): for the last 0.07 s of a fly-in the pop IS the figure on the plank; the old value steps aside
+    // and comes back, with the landing jump, as the new total. One figure on the plank, always
+    ui.win.visible = true; }   // v17 (QB: '$7.50 floats above an empty plate'): the WIN figure never steps aside; the pop shrinks to nothing as it reaches it   // v10: 0.12 (at 0.07 the shrinking pop already sat on the plank for two frames)
+  ui.turbo.icon.tint = G.turbo ? 0xffffff : 0xd8c8b2; ui.turbo.label.tint = G.turbo ? 0xffe6a0 : 0xffffff;   // v18 (QB: 'TURBO dim'): off reads as a live button; on glows gold
+  ui.turbo.scale.set(G.turbo ? 1.08 : 1);
+  if (ui.buy) ui.buy.visible = !REPLAY && !(r && r.granStart != null && t >= r.granStart) && !(r && r.EV.some(e => e.type === 'bonusIntro' && t >= e.t0 && t < r.tEnd)) && !(JUR.disabledBuyFeature || JUR.disabledBuyBonus) && !menuOpen() && !M.open;   /* v19: only in the base game; v20: never under the menu or the buy card */
+  ui.auto.label.text = G.auto ? String(G.auto) : 'AUTO';
+  const dim = busy() || G.auto; ui.minus.alpha = ui.plus.alpha = dim ? 0.8 : 1;
+  { const lo = G.betIdx <= 0, hi = G.betIdx >= BETS.length - 1;   /* v19 (QB: 'minus dimmer than plus'): only a locked end greys out, and clearly */
+    ui.minus.icon.tint = lo ? 0x7a6e62 : 0xffffff; ui.plus.icon.tint = hi ? 0x7a6e62 : 0xffffff; }
+  ui.spin.icon.rotation = r && t < r.tEnd ? (t - r.T0) * (G.turbo ? 14 : 8) : 0;
+}
+
+// ================= Stage 5: the bonus scenes =================
+const evAt = (r, type, t) => r ? r.EV.find(e => e.type === type && t >= e.t0 && t < e.t0 + e.D) : null;
+const evLast = (r, type, t) => { let o = null; if (r) for (const e of r.EV) if (e.type === type && t >= e.t0) o = e; return o; };
+// seeded random, so every bonus scene is the same each time it is drawn (pure function of t)
+const mkRnd = sd => () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+
+// where the house stands: centred in the reel window, its foot on the bottom of the reels
+const houseBox = h => { const ht = cell * (h === 'brick' ? 3.5 : 3.3), T = houseT[h]; return { w: ht * T.width / T.height, h: ht, x: gx + cell * 3, y: gy + cell * 5 - cell * 0.12 }; };
+
+// debris: a deterministic little physics run (gravity, the wolf's wind pushing right, one bounce on the reel floor, spin)
+const debrisCache = new Map();
+function debrisFor(e, blow) {
+  const id = e.t0 + ':' + blow + ':' + cell.toFixed(2);
+  if (debrisCache.has(id)) return debrisCache.get(id);
+  const rnd = mkRnd(e.seed + blow * 101 + 3), hb = houseBox(e.house), tx = DEB[e.house];
+  const partial = e.house === 'brick' && blow === 0 && e.breakAt.length > 1;
+  const n = partial ? 9 : e.house === 'brick' ? 30 : 26;
+  const floor = gy + cell * 5 + cell * 0.2, dt = 1 / 120, steps = 360, out = [];
+  for (let i = 0; i < n; i++) {
+    let ti = partial ? [9, 7, 8, 6, 0, 1, 3, 2, 4][i] : Math.floor(rnd() * tx.length);
+    if (!partial && e.house === 'brick' && i < 3) ti = [11, 10, 9][i];   // the door, the chimney top and a slab go too
+    // spawn inside the house (partial: from the roof and chimney only)
+    const fx = partial ? 0.15 + rnd() * 0.7 : rnd(), fy = partial ? rnd() * 0.35 : rnd();
+    let x = hb.x - hb.w / 2 + fx * hb.w, y = hb.y - hb.h + fy * hb.h;
+    let vx = 260 + rnd() * 820 + (1 - fy) * 260, vy = -(260 + rnd() * 760) * (partial ? 1.2 : 1), rot = (rnd() - 0.5) * 0.6, w = (rnd() - 0.5) * 14;
+    const sc = (partial ? 1 : 0.75 + rnd() * 0.45) * cell * 1.05 / 160;
+    const tr = new Float32Array(steps * 3); let bounced = 0;
+    for (let k = 0; k < steps; k++) {
+      const tt = k * dt;
+      vx += (tt < 0.7 ? 900 : 120) * dt; vy += 1900 * dt; x += vx * dt; y += vy * dt; rot += w * dt;
+      if (y > floor && vy > 0 && bounced < 1) { y = floor; vy *= -0.38; vx *= 0.7; w *= 0.6; bounced++; }
+      tr[k * 3] = x; tr[k * 3 + 1] = y; tr[k * 3 + 2] = rot;
+    }
+    out.push({ tex: tx[ti], sc, tr, delay: rnd() * 0.08 });
+  }
+  debrisCache.set(id, out); if (debrisCache.size > 40) debrisCache.delete(debrisCache.keys().next().value);
+  return out;
+}
+const debPool = []; const debSprite = i => { while (debPool.length <= i) { const s = new PIXI.Sprite(); s.anchor.set(0.5); debC.addChild(s); debPool.push(s); } return debPool[i]; };
+const houseS = new PIXI.Sprite(); houseS.anchor.set(0.5, 1); houseC.addChild(houseS);
+const chimneyCut = new PIXI.Graphics(); houseC.addChild(chimneyCut);
+const quiltS = new PIXI.Sprite(houseT.mystery); quiltS.anchor.set(0.5, 0.75); houseC.addChild(quiltS);   // MYSTERY: the quilt whipped off on landing
+const bText = { a: txt('', 84), b: txt('', 52, 'label'), c: txt('', 50, 'label') }; /* v17 (QB: the third line was too small to read): 38 -> 50, and every third line is short */ for (const x of Object.values(bText)) { x.anchor.set(0.5); banner.addChild(x); }
+// the plaque behind the banner words: top band (straw / thatch / the feast pile) and bottom edge kept, the plain wood face stretched to fit
+const PLQ_SL = [[31, 24], [80, 27], [117, 28]];
+const plqS = PLQ.map((tx, i) => { const n = new PIXI.NineSliceSprite({ texture: tx, leftWidth: 0, rightWidth: 0, topWidth: PLQ_SL[i][0], bottomWidth: PLQ_SL[i][1] }); n.visible = false; banner.addChildAt(n, 0); return n; });
+// v18 (QB: 'STRAW HOUSE TOTAL', 'MAX WIN 25,000x BET' unbacked over the symbols): the third line sits on its own straw-tied plank
+const cPlK = 78 / PLQ[0].height, cPl = new PIXI.NineSliceSprite({ texture: PLQ[0], leftWidth: 120, rightWidth: 120, topWidth: 0, bottomWidth: 0 });
+cPl.scale.set(cPlK); cPl.visible = false; banner.addChildAt(cPl, banner.getChildIndex(bText.c));
+const RAIN_T = ['P', 'S', 'G', 'R'].map(k => takenTex[k]).concat(['E', 'H', 'A', 'K', 'E', 'H'].map(k => symTex[k]));
+const rainPool = []; for (let i = 0; i < 48; i++) { const sp = new PIXI.Sprite(RAIN_T[i % RAIN_T.length]); sp.anchor.set(0.5); sp.visible = false; rain.addChild(sp); rainPool.push(sp); }
+// the food shower: n pieces tumbling down the whole screen from t0, a pure function of t (so captures and play match)
+function drawRain(t0, t, n, D) {
+  const SW = portrait ? 720 : 1280, SH = portrait ? 1380 : 720;
+  rainPool.forEach((sp, i) => {
+    const h1 = ((i * 7919) % 1000) / 1000, h2 = ((i * 104729) % 1000) / 1000, h3 = ((i * 15485863) % 1000) / 1000;
+    const ti = t0 + (i / Math.max(1, n)) * Math.min(1.6, D * 0.5) + h2 * 0.15, u = t - ti;
+    if (i >= n || u < 0 || t > t0 + D) { sp.visible = false; return; }
+    const y = gy - cell * 0.8 + u * (300 + 260 * h3) * cell / 96 + 0.5 * 900 * u * u * 0.35 * cell / 96, x = gx + cell * 6 * (0.06 + 0.88 * h1) + Math.sin(u * 2.2 + i) * cell * 0.3;
+    if (y > gy + cell * 6) { sp.visible = false; return; } void SW; void SH;
+    sp.visible = true; sp.position.set(x, y); sp.rotation = (h2 - 0.5) * 6 * u + h3;
+    const sz = cell * (0.75 + 0.4 * h3); sp.scale.set(sz / Math.max(sp.texture.width, sp.texture.height));
+  });
+}
+let shake = [0, 0];
+
+function drawBonusScene(r, t) {
+  for (const s of debPool) s.visible = false;
+  houseS.visible = false; houseS.mask = null; chimneyCut.visible = false; quiltS.visible = false; dim.alpha = 0; shake = [0, 0];
+  if (!r) return;
+  const e = r.EV.find(x => x.type === 'bonusIntro' && t >= x.t0 && t < x.t0 + x.D);
+  // the reels darken through the intro and the bonus total, and come back for the free spins
+  const be = evAt(r, 'bonusEnd', t);
+  if (e) { const u = (t - e.t0) / e.D; dim.alpha = key(u, [[0, 0], [0.08, 0.72, 'io'], [0.88, 0.72], [1, 0, 'io']]); }
+  if (be) { const u = (t - be.t0) / be.D; dim.alpha = key(u, [[0, 0], [0.12, 0.6, 'io'], [0.85, 0.6], [1, 0, 'io']]); }
+  { const bw = evAt(r, 'bigwin', t); if (bw && !bw.merged) { const u = (t - bw.t0) / bw.D; dim.alpha = Math.max(dim.alpha, key(u, [[0, 0], [0.1, 0.5, 'io'], [0.88, 0.5], [1, 0, 'io']])); } }   // the reels step back under a big-win board
+  if (!e || e.house === 'granny') return;
+  const k = e.k, tt = t - e.t0, hb = houseBox(e.house), last = e.breakAt[e.breakAt.length - 1];
+  // ---- the house: drops in, lands with a squash, trembles while he inhales, then goes ----
+  if (t < last) {
+    houseS.visible = true; houseS.texture = houseT[e.house];
+    // MYSTERY: it falls in under Granny's quilt; the landing thump shakes the quilt off and shows which house it is
+    const myst = (r.mode || '').startsWith('MYSTERY') && tt < 0.4 * k; if (myst) houseS.texture = houseT.mystery;
+    const drop = key(tt, [[0, -hb.h * 2.2], [0.38 * k, 0, 'in'], [0.48 * k, -hb.h * 0.06, 'out'], [0.56 * k, 0, 'in']]);
+    const sq = key(tt, [[0.36 * k, 1], [0.4 * k, 0.86, 'out'], [0.5 * k, 1.05, 'io'], [0.62 * k, 1, 'io']]);
+    // tremble ramps up as the breath comes in, hardest during the blow
+    let tr = 0; for (const b of e.breakAt) { const v = t - (b - 0.75 * k); tr = Math.max(tr, v > 0 && t < b + 0.05 ? Math.min(1, v / (0.75 * k)) : 0); }
+    // panel 5: the house must strain before it goes: as he inhales it is sucked toward him (leans and slides his way) and rattles harder
+    houseS.position.set(hb.x + Math.sin(t * 47) * 9 * tr - 22 * tr * tr, hb.y + drop);
+    houseS.rotation = Math.sin(t * 31) * 0.05 * tr - 0.11 * tr * tr;
+    if (e.breakAt.length > 1) { const v = t - e.breakAt[0]; if (v > 0 && t < last - 0.9 * k) { const d = Math.exp(-v * 3.2) * Math.sin(v * 13); houseS.rotation += 0.09 * d; houseS.x += 26 * d; } }   // it held: rocks back at him and settles
+    houseS.width = hb.w * (2 - sq); houseS.height = hb.h * sq;
+    // the landing thump throws the quilt up and off to the side, spinning, uncovering the real house (no fade: it flies out of shot)
+    const qu = (tt - 0.4 * k) / (0.55 * k);
+    if ((r.mode || '').startsWith('MYSTERY') && qu >= 0 && qu < 1) {
+      quiltS.visible = true; const sw = houseS.width / houseT.mystery.width;
+      quiltS.position.set(hb.x + key(qu, [[0, 0], [1, hb.w * 1.6, 'in']]), hb.y - hb.h * 0.75 + key(qu, [[0, 0], [0.35, -hb.h * 0.7, 'out'], [1, -hb.h * 2.6, 'in']]));
+      quiltS.rotation = key(qu, [[0, 0], [1, 1.9, 'in']]); quiltS.scale.set(sw * key(qu, [[0, 1], [0.2, 1.12, 'out'], [1, 0.8]]), houseS.height / houseT.mystery.height * key(qu, [[0, 1], [0.12, 0.7, 'out'], [0.4, 1.05, 'io'], [1, 0.9]]));
+    }
+    // brick: the first blow takes the chimney and some roof off; it stays standing (a mask cuts that corner away)
+    if (e.breakAt.length > 1 && t >= e.breakAt[0]) {
+      chimneyCut.visible = true;
+      const T = houseT.brick, sx = houseS.width / T.width, sy = houseS.height / T.height;
+      chimneyCut.clear().poly([0, 0, T.width * 0.66, 0, T.width * 0.66, T.height * 0.27, T.width, T.height * 0.27, T.width, T.height, 0, T.height]).fill(0xffffff);
+      chimneyCut.position.set(houseS.position.x - houseS.width / 2, houseS.position.y - houseS.height); chimneyCut.scale.set(sx, sy); chimneyCut.rotation = 0;
+      houseS.mask = chimneyCut;
+    }
+  }
+  // ---- debris from each blow ----
+  let n = 0;
+  e.breakAt.forEach((b, bi) => {
+    if (t < b) return;
+    for (const p of debrisFor(e, bi)) {
+      const v = t - b - p.delay; if (v < 0) continue;
+      const kk = Math.floor(v * 120); if (kk >= p.tr.length / 3) continue;
+      const s = debSprite(n++); s.visible = true; s.texture = p.tex;
+      s.position.set(p.tr[kk * 3], p.tr[kk * 3 + 1]); s.rotation = p.tr[kk * 3 + 2]; s.scale.set(p.sc);
+    }
+    // camera shake at each break
+    const v = t - b; if (v < 0.45) { const a = (1 - v / 0.45) * (bi === e.breakAt.length - 1 ? 9 : 5); shake = [Math.sin(v * 83) * a, Math.cos(v * 67) * a * 0.7]; }
+  });
+  // ---- the blow itself: straw tufts and leaves stream from his mouth to the house ----
+  const Hm = wolf.M[wolf.bi.head];
+  for (const [bi, b] of e.breakAt.entries()) {
+    const kb = k * 1.2 * (bi ? 1.1 : 1), s0 = b - 0.02 * kb, s1 = b + 0.55 * kb;
+    if (t < s0 - 0.1 || t > s1 + 0.5) continue;
+    const m = apply(Hm, 850, 236), mx = wolf.view.position.x + m[0] * ws, my = wolf.view.position.y + m[1] * ws;
+    for (let i = 0; i < 16; i++) {
+      const born = s0 + (i / 16) * (s1 - s0), u = (t - born) / 0.55; if (u < 0 || u > 1) continue;
+      const s = debSprite(n++); s.visible = true; s.texture = DEB.straw[4 + (i % 3)];
+      const tx = hb.x - hb.w * 0.25 + (i % 5) * hb.w * 0.12, ty = hb.y - hb.h * (0.25 + (i % 4) * 0.17);
+      s.position.set(lerp(mx, tx + 160 * u, E.in(u)), lerp(my, ty, u) + Math.sin(u * 9 + i) * 14);
+      s.rotation = -0.4 + Math.sin(u * 6 + i) * 0.5; s.scale.set(cell * 0.55 / 130 * (0.5 + u * 0.6));
+    }
+  }
+}
+
+// ---- Granny's Bed: the bedroom opens from the candle; the cap and shawl drop onto him; all of it closes again at the end ----
+function grannyAmount(r, t) {
+  if (!r || r.granStart == null) return { iris: 0, cap: null, shawl: null };
+  const e = r.EV.find(x => x.type === 'bonusIntro' && x.house === 'granny'); const k = e.k;
+  const out = r.EV.find(x => x.type === 'bedroomOut'), off = r.EV.find(x => x.type === 'undress');
+  let iris = key(t - e.t0, [[0, 0], [1.0 * k, 1, 'in']]);
+  if (out && t >= out.t0) iris = key(t - out.t0, [[0, 1], [out.D, 0, 'io']]);
+  if (t < e.t0) iris = 0;
+  const cap = t < e.t0 + 1.0 * k ? null : { u: t - e.t0 - 1.0 * k }, shawl = t < e.t0 + 1.45 * k ? null : { u: t - e.t0 - 1.45 * k };
+  const offU = off && t >= off.t0 ? (t - off.t0) / off.D : -1;
+  if (offU > 1) return { iris, cap: null, shawl: null };
+  return { iris, cap, shawl, offU, k };
+}
+// ---- the house bonuses: the wood opens onto the house's own place (straw field, stick copse, brick yard) from where the
+// house lands, with the same wobbling painted edge as Granny's bedroom; it closes back to the wood as the bonus total ends ----
+function drawHouseBg(r, t) {
+  hbg.visible = hIris.visible = false;
+  if (!r) return;
+  const e = r.EV.find(x => x.type === 'bonusIntro' && x.house !== 'granny' && t >= x.t0); if (!e || !hbgT[e.house]) return;
+  const be = r.EV.find(x => x.type === 'bonusEnd'), k = e.k;
+  let o = key(t - e.t0 - 0.3 * k, [[0, 0], [1.5 * k, 1, 'io']]);   // v18 (QB: 'the night-to-sunset change is a hard cut'): the evening opens out slowly from the house
+  if (be && t >= be.t0) o = Math.min(o, key((t - be.t0) / be.D, [[0.82, 1], [1, 0, 'io']]));
+  if (o <= 0) return;
+  hbg.texture = hbgT[e.house]; const s = Math.max(W / hbg.texture.width, H / hbg.texture.height); hbg.scale.set(s);
+  hbg.position.set(portrait ? (W - hbg.texture.width * s) * 0.25 : (W - hbg.texture.width * s) / 2, (H - hbg.texture.height * s) / 2);
+  const hb = houseBox(e.house), cx = stage.position.x + hb.x * K, cy = stage.position.y + (hb.y - hb.h * 0.5) * K;
+  const R = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.05, rr = R * E.io(o), pts = [];
+  void pts; hIris.position.set(cx, cy); hIris.scale.set(Math.max(0.001, rr * 2 / 0.72 / 512)); hbg.visible = hIris.visible = true;
+}
+function drawAmbient(t, bedOn) {
+  const LT = ['leaf0', 'leaf1', 'oak0', 'oak1'].map(n => popTex[n]).filter(Boolean);
+  leafPool.forEach((sp, i) => {
+    const h1 = ((i * 7919 + 13) % 1000) / 1000, h2 = ((i * 104729 + 7) % 1000) / 1000, P = 9 + 5 * h2, u = ((t + h1 * P) % P) / P;
+    sp.visible = !bedOn && LT.length > 0; if (!sp.visible) return;
+    sp.texture = LT[i % LT.length];
+    const x = W * (0.04 + 0.92 * ((h1 + 0.37 * i) % 1)) + Math.sin(u * 6.283 * 2 + i) * 40 * K + u * 90 * K, y = -40 * K + u * (H + 80 * K);
+    sp.position.set(x, y); sp.rotation = Math.sin(u * 6.283 * 1.5 + h2 * 6) * 1.1 + u * 2;
+    const sz = (40 + 20 * h2) * K; sp.scale.set(sz / Math.max(sp.texture.width, sp.texture.height));
+    sp.scale.x *= Math.cos(u * 6.283 * 2.5 + i);   // tumbling: the leaf turns over as it falls
+  });
+  candleGlow.visible = bedOn;
+  if (bedOn) { const [cx, cy] = ui.candleScr, f = 1 + 0.12 * Math.sin(t * 11) + 0.07 * Math.sin(t * 23 + 1) + 0.05 * Math.sin(t * 4.3);
+    candleGlow.clear().circle(cx, cy, 150 * K * f).fill({ color: 0xffa040, alpha: 0.13 }).circle(cx, cy, 70 * K * f).fill({ color: 0xffd080, alpha: 0.16 }); }
+}
+function drawGranny(r, t) {
+  const g = grannyAmount(r, t);
+  bed.visible = iris.visible = g.iris > 0;
+  drawAmbient(t, g.iris >= 0.999);
+  if (g.iris > 0) {
+    const [cx, cy] = ui.candleScr, R = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.05;
+    // the opening edge wobbles like candle light, so it is a painted-looking reveal, not a hard circle
+    const rr = R * E.io(g.iris), pts = [];
+    for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2; const w = 1 + 0.05 * Math.sin(a * 5 + t * 3) * (1 - g.iris); pts.push(cx + Math.cos(a) * rr * w, cy + Math.sin(a) * rr * w); }
+    iris.clear().poly(pts).fill(0xffffff);
+  }
+  // the light source: lantern in the wood, candle in the bedroom
+  const useC = g.iris > 0.5, Lp = useC ? ui.candle : ui.lamp;
+  lampLight.position.set(Lp[0], Lp[1]); lampLight.visible = Lp[2];
+  return g;
+}
+function dressWolf(g) {
+  capC.visible = !!g.cap; shawlC.visible = !!g.shawl && wolf.sizeShown !== 'sizeG';   // v14: once it lands, the shawl is painted on Granny's own painting
+  const set = (C, S, bone, off, st, isCap) => {
+    if (!st) return;
+    const m = wolf.M[wolf.bi[bone]]; C.setFromMatrix(new PIXI.Matrix(m[0], m[1], m[2], m[3], m[4], m[5]));
+    const k = g.k || 1, u = st.u / k;
+    // drop from above, land with a squash, settle
+    // Dave 8 Dec: slower, so the drop reads (it looked like a one-frame swap): it floats down swaying like cloth, then lands and squashes
+    let dy = key(u, [[0, -1000], [0.56, 0, 'in'], [0.67, isCap ? -10 : -36, 'out'], [0.78, 0, 'in']]), sq = key(u, [[0.54, 1], [0.59, 0.82, 'out'], [0.71, 1.06, 'io'], [0.86, 1, 'io']]);
+    let rot = key(u, [[0, isCap ? -0.5 : 0.3], [0.56, 0, 'out']]) + 0.18 * Math.sin(u * 9) * clamp(1 - u / 0.56), dx = 46 * Math.sin(u * 7 + (isCap ? 0 : 2)) * clamp(1 - u / 0.56);
+    // at the burp they fly off up and away, spinning
+    if (g.offU >= 0) { const v = g.offU; dy += -E.out(v) * 900 + v * v * 300; dx += v * (isCap ? 520 : -380); rot += v * (isCap ? 5 : -3); }
+    S.anchor.set(0.5, 1); S.position.set(off[0] + S.texture.width / 2 + dx, off[1] + S.texture.height + dy); S.scale.set(2 - sq, sq); S.rotation = rot;
+  };
+  // v14c (QB: two pairs of ears at the cap landing): cap.webp has its painted ears cut out (tools/granny_cap_noears.py), so his own
+  // ears always show through the ear holes, and the cap lands with a squash and only a 10 px rebound instead of a 36 px hop.
+  // v14b (QB: "the cap bow lands over his snout and mouth and the ribbon cuts across his eye"): the bow hangs at the bottom of the
+  // cap, so on the way down it crossed his face. While it falls the cap is drawn BEHIND his head (only its top shows over the crown);
+  // at the landing squash it comes to the front with the bow already under his chin. At the undress it flies off in front.
+  // v14c: the falling shawl got the same treatment (its tails crossed his eye and snout at 2.87 s on the way down).
+  const zBehind = (C, st, front) => { if (!st) return; const behind = g.offU < 0 && st.u / (g.k || 1) < 0.56, hd = wolf.layers.bodyHead && wolf.layers.bodyHead.mesh;
+    const ref = behind ? hd : front; if (!ref) return; wolf.view.removeChild(C); wolf.view.addChildAt(C, ref === 'top' ? wolf.view.children.length : wolf.view.getChildIndex(ref)); };
+  const armM = (wolf.layers.armRpat || wolf.layers.armL || wolf.layers.sizeEarmL || wolf.layers.size2armL || {}).mesh;
+  zBehind(shawlC, g.shawl, armM); zBehind(capC, g.cap, 'top');   // landed: the shawl goes back under his arms, the cap on top
+  set(capC, capS, 'head', GOFF.cap, g.cap, true);
+  set(shawlC, shawlS, 'chest', GOFF.shawl, g.shawl, false);
+}
+
+// FREE SPINS n / m carved on the thatch
+function buildPlaque() {
+  plaque.removeChildren(); ui.plq = txt('', portrait ? 40 : 38, 'label');   // panel 3: FREE SPIN n / m read tiny at 1280x720
+  /* v19 (QB: 'cream on yellow thatch: back it'): the counter sits on a straw-tied plank */
+  { const pk = 58 / PLQ[0].height; ui.plqPl = new PIXI.NineSliceSprite({ texture: PLQ[0], leftWidth: 120, rightWidth: 120, topWidth: 0, bottomWidth: 0 }); ui.plqPl.scale.set(pk); ui.plqPl.pk = pk; plaque.addChild(ui.plqPl); }
+  ui.plq.anchor.set(0.5); plaque.addChild(ui.plq);
+  plaque.position.set(gx + cell * 3, gy - (portrait ? 36 : 31));   // v18 (QB: dropping symbols cross the FREE SPIN header): fully on the thatch, clear of the window
+}
+function drawPlaque(r, t) {
+  plaque.visible = false; if (!r || !r.bonus) return;
+  const fs = evLast(r, 'freeSpinLabel', t); const be = r.EV.find(x => x.type === 'bonusEnd');
+  const fe = r.EV.find(x => x.type === 'feast');   // after THE FEAST there is no bonus total: the counter goes when the feast ends
+  if (!fs || (be && t >= be.t0) || (fe && t >= fe.show - 0.1)) return;   // panel 3: THE FEAST board covered the counter
+  plaque.visible = true; ui.plq.text = 'FREE SPIN ' + fs.n + ' / ' + fs.of;
+  { const pw = ui.plq.width + 90, P = ui.plqPl; P.width = pw / P.pk; P.height = PLQ[0].height; P.position.set(-pw / 2, -29); }
+  const rt = evAt(r, 'retrigger', t);
+  plaque.scale.set(rt ? key((t - rt.t0) / rt.D, [[0, 1], [0.2, 1.35, 'out'], [0.8, 1.3], [1, 1, 'io']]) : 1);
+}
+const HNAME = { straw: 'STRAW HOUSE!', stick: 'STICK HOUSE!', brick: 'BRICK HOUSE!', granny: "GRANNY'S BED!" };
+// v14e (QB: "FROM HERE HE NEVER SHRINKS" showed while he dropped from STUFFED to PECKISH at the bonus start): the line names the size he starts at
+// v16: when he was bigger a moment ago, say why he is smaller now
+const HSUB = { straw: e => e.shrunk ? 'BLOWN THIN! NOW HE ONLY GROWS' : 'STARTS ' + SIZE_NAMES[Math.min(4, e.start)] + ', NEVER SHRINKS', stick: 'A DEEP BREATH GUARANTEED', brick: 'DEEP BREATH EVERY SPIN', granny: 'EVERY MEAL CLIMBS!' };
+function drawBanners(r, t) {
+  banner.visible = false; if (!r) return;
+  const stamp = u => key(u, [[0, 0.2], [0.12, 1.14, 'out'], [0.22, 1], [0.88, 1], [1, 0, 'in']]);
+  for (const sp of rainPool) sp.visible = false;
+  // pl: which painted plaque sits behind the title and the figure (0 plank, 1 thatched sign, 2 the feast table); the third line goes under it
+  const show = (a, b, c, sc, y, pl = -1) => {
+    bText.a.text = a; bText.b.text = b; bText.c.text = c;
+    const two = !!b, ay = two ? -40 : 0, by2 = 44;
+    bText.a.position.set(0, ay); bText.b.position.set(0, by2);
+    const tw = Math.max(bText.a.width, bText.b.width);
+    let bottom = two ? by2 + 30 : 46;
+    plqS.forEach(n => n.visible = false);
+    if (pl >= 0) {
+      const n = plqS[pl], tx = PLQ[pl], [T2, B2] = PLQ_SL[pl];
+      const Wp = Math.max(tw + 230, 640), k = Wp / tx.width, face = (two ? 200 : 130) / k;
+      n.width = tx.width; n.height = Math.max(tx.height, T2 + B2 + face); n.scale.set(k);
+      const faceMid = (T2 + (n.height - T2 - B2) / 2) * k, mid = two ? (ay + by2) / 2 : 0;
+      n.position.set(-Wp / 2, mid - faceMid); n.visible = true; bottom = n.y + n.height * k;
+    }
+    bText.c.position.set(0, bottom + 34);
+    cPl.visible = !!c && c.trim() !== ''; if (cPl.visible) { const pw = bText.c.width + 190; cPl.width = pw / cPlK;   /* v19 (QB: 'straps fill their ribbons edge to edge'): padded */ cPl.height = PLQ[0].height; cPl.position.set(-pw / 2, bottom + 34 - 78 / 2 - 2); }
+    const wmax = Math.max(tw + (pl >= 0 ? 230 : 0), pl >= 0 ? 640 : 0, bText.c.width + 190), fit = Math.min(1, cell * (pl >= 0 ? 5.7 : 5.5) / wmax);
+    // v16 (QB: "BIG FEAST runs off the right edge and covers the plaque"): however hard a tier punches, the board never grows past the reel window
+    banner.scale.set(Math.min(sc * fit * (1 + 0.018 * Math.sin(t * 3.1)), cell * 6.1 / wmax)); banner.position.set(gx + cell * 3, (y ?? gy + cell * 2.4) + 5 * Math.sin(t * 2.3)); banner.visible = sc > 0.01;
+    banner.rotation = 0.022 * Math.sin(t * 1.9);   // Dave 8 Dec: the boards stay alive through the hold (a slow rock, a breath, the figure pulsing)
+    bText.b.scale.set(1 + 0.05 * Math.max(0, Math.sin(t * 6.2))); bText.a.rotation = 0.03 * Math.sin(t * 2.7 + 1); };
+  const e = evAt(r, 'bonusIntro', t);
+  if (e) {
+    // Granny (panel 3, 2 of 3: "1.6 s of dimmed, empty board" and "a tiny plaque flashes"): the board stamps in as soon as the bedroom is in,
+    // while he dresses, and pops in from 55% size, not from a speck; it is 12% bigger than the house boards
+    const gr = e.house === 'granny', t0 = gr ? e.t0 + 1.0 * e.k : e.breakAt[e.breakAt.length - 1] + 0.45 * e.k, u = (t - t0) / (e.t0 + e.D - t0);
+    if (e.breakAt && e.breakAt.length > 1) { const v = (t - e.breakAt[0] - 0.3 * e.k) / (1.5 * e.k); if (v >= 0 && v < 1) show('TOO STRONG!', '', '', stamp(v) * 0.7, gy + cell * 0.55, 0); }
+    if (u >= 0) { const st = e.house === 'granny' ? ((v => v >= 10 ? 'ENORMOUS x' + v : 'STARTS x' + v)(e.ladder ? e.ladder[e.start] : 10)) : SIZE_NAMES[Math.min(4, e.start)] + ' x' + LADDER[Math.min(4, e.start)];
+      drawRain(t0 + 0.1, t, e.house === 'granny' ? 14 : 10, e.t0 + e.D - t0); show(HNAME[e.house], e.spins + ' FREE SPINS · ' + st, (typeof HSUB[e.house] === 'function' ? HSUB[e.house](e) : HSUB[e.house]), gr ? 1.12 * key(u, [[0, 0.55], [0.07, 1.16, 'out'], [0.14, 1], [0.9, 1], [1, 0, 'in']]) : stamp(u), undefined, 1); }
+    return;
+  }
+  const tg = evAt(r, 'trigger', t);
+  if (tg) { const u = (t - tg.t0) / tg.D; show(tg.houses + ' HOUSES!', '', '', key(u, [[0, 0.2], [0.25, 1.1, 'out'], [0.4, 1], [1, 1]]), undefined, 0); return; }
+  const rt = evAt(r, 'retrigger', t);
+  if (rt) { show('+' + rt.extra, 'FREE SPINS', '', stamp((t - rt.t0) / rt.D), undefined, 0); return; }
+  const be = evAt(r, 'bonusEnd', t);
+  // one figure: the bonus total counts the round's whole win, exactly the number the WIN box shows (panel 2, 3 of 3)
+  // the big-win board climbs: the figure runs up from 0, the tier name stamps over itself at 50x, 200x, 1000x (panel 3, 3 of 3)
+  const climb = (bw, sub) => { const a = bw.at(t), u = a.u, top = bw.tier;
+    drawRain(bw.t0 + 0.15, t, [8, 16, 28, 44][a.tier], bw.D);
+    const punch = a.tier > 0 ? 1 + 0.32 * Math.exp(-a.since * 7) * Math.cos(a.since * 18) : 1;
+    // v16 (QB: "STRAW HOUSE TOTAL $15.29 while WIN reads $40.60"): after a bonus every spin is already in the WIN box, so the total board shows that
+    // same figure from its first frame; the tier names still stamp in one after another
+    show(bw.names[a.tier], t < bw.t0 + bw.lead && !bw.merged ? ' ' : money((bw.merged ? bw.win : a.v) / 10 * r.bet), typeof sub === 'function' ? sub(a) : sub, key(u, [[0, 0.2], [0.08, 1.2, 'out'], [0.16, 1], [0.82, 1], [0.89, 0, 'in']]) * (1 + 0.08 * a.tier) * punch * (1 + 0.03 * Math.sin(t * 9)), undefined, [0, 1, 1, 2][a.tier]);
+    void top; };
+  if (be && be.name) { const bw = r.EV.find(x => x.type === 'bigwin' && x.merged); climb(bw, (HNAME[be.house] || '').replace('!', '') + ' TOTAL'); return; }
+  if (be) { const u = (t - be.t0) / be.D, c = clamp(u / 0.6); show(money(((be.base || 0) + (be.from || 0) + (be.win - (be.from || 0)) * E.out(c)) / 10 * r.bet), 'TOTAL WIN', (HNAME[be.house] || '').replace('!', ''), stamp(u), undefined, 1); return; }
+  const bw = evAt(r, 'bigwin', t);
+  if (bw) { climb(bw, a => t < bw.t0 + bw.lead ? ' ' : (bw.mid ? 'ONE SPIN · ' : '') + Math.round(a.v / 10).toLocaleString('en-US') + 'x BET'); return; }   // panel 4: the final multiple gave the count away
+  const fe = evAt(r, 'feast', t);
+  if (fe) {
+    // while he eats the table: the camera rumbles harder as the wave runs; then the stamp and the count-up
+    const v = t - fe.t0; if (v < 1.1) { const a = 2 + v * 6; shake = [Math.sin(v * 71) * a, Math.cos(v * 59) * a * 0.7]; }
+    if (t >= fe.show) { const u = (t - fe.show) / (fe.t0 + fe.D - fe.show), c = clamp(u / 0.55); drawRain(fe.show + 0.1, t, 48, fe.t0 + fe.D - fe.show);
+      show('THE FEAST!', money((fe.from + (fe.to - fe.from) * E.out(c)) / 10 * r.bet), (c < 0.999 ? 'COUNTING THE FEAST' : (fe.to >= 249990 ? 'MAX WIN · ' : 'ROUND TOTAL · ') + Math.round(fe.to / 10).toLocaleString('en-US') + 'x BET')   /* v20 (QB v19 item 9): the x-bet line names the figure only once the count has reached it */, key(u, [[0, 0.2], [0.08, 1.4, 'out'], [0.18, 1.12], [0.92, 1.12], [1, 0, 'in']]) * (1 + 0.03 * Math.sin(t * 9)), undefined, 2); }
+    return; }
+}
+
+// the gust: on every blow it bursts out of his mouth (unrolling from the lips), then the whole gust sweeps across the reels and away
+function drawGust(r, t) {
+  gustS.visible = false; if (!r) return;
+  for (const b of r.EV) { if (b.type !== 'breath') continue; const v = t - (b.t0 + 0.82 * (b.k || 1)); if (v < -0.04 || v > 0.62) continue;
+    // v15b (Dave, phone: the gust came out of his cheek and shot up through his skull): its base is AT THE PUCKERED LIPS of the blow
+    // face (head art 858,236; the food entry point is on the cheek); it leaves along the snout, then curves up and over to the board
+    const Hm = wolf.M[wolf.bi.head], Ew = apply(Hm, ...LIPS), mx = wolf.view.position.x + ws * Ew[0], my = wolf.view.position.y + ws * Ew[1];
+    const hl = Math.hypot(Hm[0], Hm[1]), fx = Hm[0] / hl, fy = Hm[1] / hl;            // the snout's direction on screen
+    const tx = gx + cell * 3.4, ty = gy + cell * (portrait ? 3.2 : 2.6), D = Math.hypot(tx - mx, ty - my);
+    const ex = mx + (tx - mx) * 1.25, ey = my + (ty - my) * 1.25, Ln = D * 1.25;
+    const cx = mx + fx * D * 0.55, cy = my + fy * D * 0.55 - D * 0.35;                // the bend: forward of the lips and up, clear of his head
+    const un = key(v, [[-0.04, 0.12], [0.16, 1, 'out']]), sl = key(v, [[0.16, 0], [0.62, 1500, 'in']]);
+    const sw = (tx - mx) / D * sl, sh = (ty - my) / D * sl;                            // then the whole gust sweeps on across the reels and away
+    // full width as the painting's proportions at this length; it unrolls in width too (a small puff at the lips first)
+    const half = 0.5 * Ln * gustS.texture.height / gustS.texture.width * 0.8 * (0.22 + 0.78 * un) * (1 + 0.25 * key(v, [[0, 0], [0.5, 1]])) * (1 + 0.06 * Math.sin(v * 40));
+    const P = q => { const o = 1 - q; return [o * o * mx + 2 * o * q * cx + q * q * ex, o * o * my + 2 * o * q * cy + q * q * ey]; };
+    const T = q => { const o = 1 - q; return [2 * o * (cx - mx) + 2 * q * (ex - cx), 2 * o * (cy - my) + 2 * q * (ey - cy)]; };
+    const out = gustS.vertices;
+    for (let i = 0; i <= GN; i++) {
+      const q = un * i / GN, [px, py] = P(q), [dx, dy] = T(q), dl = Math.hypot(dx, dy) || 1, nx = -dy / dl, ny = dx / dl;
+      const wob = 1 + 0.05 * Math.sin(v * 23 + i * 0.4);
+      out[4 * i] = px + sw - nx * half * wob; out[4 * i + 1] = py + sh - ny * half * wob; out[4 * i + 2] = px + sw + nx * half * wob; out[4 * i + 3] = py + sh + ny * half * wob;
+    }
+    gustS.vertices = out; gustS.visible = true; gustS.alpha = key(v, [[-0.04, 0.6], [0.06, 1, 'out'], [0.3, 1], [0.6, 0, 'in']]);   // v17 (QB: 'cut off hard at the right edge'): it thins away as it sweeps on, gone before it reaches the edge
+    return; }
+}
+function camAt(r, t) {
+  const c = { z: 1, fx: gx + cell * 3, fy: gy + cell * 2.5 };
+  if (!r) return c;
+  let z = 0, w = 0, fx = c.fx, fy = c.fy;
+  const tq = evAt(r, 'tease', t);
+  if (tq) { const u = (t - tq.t0) / tq.D; const v = 0.045 * key(u, [[0, 0], [0.3, 1, 'out'], [0.9, 1], [1, 0.6]]); if (v > z) { z = v; fx = gx + cell * Math.min(5, tq.c2 + 2); fy = gy + cell * 2.5; } }   // v16: the camera leans toward the columns still to come
+  const tg = evAt(r, 'trigger', t);
+  if (tg) { const u = (t - tg.t0) / tg.D; z = Math.max(z, 0.07 * key(u, [[0, 0], [0.35, 1, 'out'], [0.8, 1], [1, 0, 'io']])); }
+  const gi = r.EV.find(x => x.type === 'bonusIntro' && x.house === 'granny' && t >= x.t0 && t < x.t0 + x.D);
+  if (gi) { const u = (t - gi.t0) / gi.k; const v = 0.1 * key(u, [[0.9, 0], [1.4, 1, 'out'], [3.8, 1], [4.6, 0, 'io']]); if (v > z) { z = v; fx = L.wolf[0]; fy = L.wolf[1] - 20; } }   /* v19 (QB: his feet on BALANCE in the bedroom): the push-in pivots at his feet, so he grows upward, never down onto the bar */
+  const fe = r.EV.find(x => x.type === 'feast' && t >= x.t0 && t < x.t0 + x.D);
+  if (fe) { const v = 0.1 * key(t - fe.t0, [[0, 0], [0.6, 1, 'out'], [fe.D - 0.7, 1], [fe.D, 0, 'io']]); if (v > z) { z = v; fx = (L.wolf[0] + gx + cell * 3) / 2; fy = gy + cell * 4; }   /* v19: pivot low, feet stay off the bar */ }
+  const bw = evAt(r, 'bigwin', t);
+  if (bw && bw.at) { const a = bw.at(t), env = key(a.u, [[0, 0], [0.15, 1, 'out'], [0.89, 1], [1, 0, 'io']]);   // v17 (QB: 'YUMMY appears large then small and off-centre'): the board is gone before the camera eases back
+    const v = (0.025 + 0.012 * a.tier) * env + (a.tier > 0 ? 0.05 * Math.exp(-a.since * 5) : 0) * env;
+    if (v > z) { z = v; fx = (L.wolf[0] + gx + cell * 3) / 2; fy = gy + cell * 4; }
+    if (a.tier > 0 && a.since < 0.35) { const s2 = (1 - a.since / 0.35) * (4 + 2 * a.tier); shake = [Math.sin(a.since * 83) * s2, Math.cos(a.since * 67) * s2 * 0.7]; } }
+  // every blow (the Deep Breath and the house blows): a punch-in at the moment of the blow, settling in half a second
+  for (const b of r.EV) { if (b.type !== 'breath') continue; const v = t - (b.t0 + 0.84 * (b.k || 1)); if (v < -0.1 || v > 0.7) continue;
+    const p = key(v, [[-0.1, 0], [0, 0.05, 'out'], [0.7, 0, 'io']]); if (p > z) { z = p; fx = c.fx; fy = c.fy; }
+    if (v >= 0 && v < 0.4 && !shake[0]) { const a = (1 - v / 0.4) * 6; shake = [Math.sin(v * 77) * a, Math.cos(v * 61) * a * 0.7]; } }
+  c.z = 1 + z; c.fx = fx; c.fy = fy; return c;
+}
+let restPose = null, sndT = 0, sndMus = '';
+function render(t) {
+  const r = current();
+  if (!CAPTURE) {
+    // sound: every cue the clock passed since the last frame (late ones skipped, so a skip-ahead never piles them up)
+    if (r && r.cues) for (const c of r.cues) if (c[0] > sndT && c[0] <= t && t - c[0] < 0.3) SND.play(c[1], c[2], c[3]);
+    const mu = musicAt(r && t >= r.T0 ? r : null, t); if (mu !== sndMus) { sndMus = mu; SND.music(mu); }
+    sndT = t;
+  }
+  if (r && t >= r.tEnd && !r.settled) {
+    settle(r);
+    if (!CAPTURE && G.auto > 0) { G.auto--; if (G.auto > 0 && G.balance >= bet()) setTimeout(() => pressSpin(true), 250); }
+    G.speed = 1;
+  }
+  let P;
+  if (r && t < r.tEnd + 6) P = r.pose(t);
+  else { if (!restPose) restPose = makeRound({ events: [] }, 0, { lookAt }); P = restPose.pose(t); }
+  const gr = drawGranny(r && t >= r.T0 ? r : null, t); drawHouseBg(r && t >= r.T0 ? r : null, t);
+  if (gr.cap) { P.earL = { rot: 0 }; P.earR = { rot: 0 }; }     // the ears sit in the cap's holes
+  wolf.update(P);
+  dressWolf(gr);
+  drawClip(r && t >= r.T0 ? r : null, t);   // v21: a HeyGen clip over the hidden rig at the key moments
+  drawReels(r && t >= r.T0 ? r : null, t);
+  drawBonusScene(r && t >= r.T0 ? r : null, t);
+  drawFood(r, t);
+  drawBursts(r && t >= r.T0 ? r : null, t);
+  drawPops(r, t);
+  drawGust(r && t >= r.T0 ? r : null, t);
+  drawBanners(r && t >= r.T0 ? r : null, t);
+  drawPlaque(r && t >= r.T0 ? r : null, t);
+  // the slot camera (Dave 8 Dec: "a slot game like Alice"): short push-ins on the house trigger, on entering Granny's Bed and on THE
+  // FEAST, a jolt on every blow; it always settles back to the fixed reel framing. The bet bar never moves.
+  const cam = camAt(r && t >= r.T0 ? r : null, t);
+  stage.scale.set(K * cam.z);
+  stage.position.set(ui.stageX + cam.fx * K * (1 - cam.z) + shake[0] * K, ui.stageY + cam.fy * K * (1 - cam.z) + shake[1] * K);
+  bar.scale.set(1 / cam.z); bar.position.set((ui.stageX - stage.position.x) / (K * cam.z), (ui.stageY - stage.position.y) / (K * cam.z));
+  // the logo stays put too (panel: the push-in cropped it at the top)
+  { const ox = (ui.stageX - stage.position.x) / (K * cam.z), oy = (ui.stageY - stage.position.y) / (K * cam.z);
+    title.scale.set(L.title[2] / titleT.width / cam.z); title.position.set(ox + L.title[0] / cam.z, oy + L.title[1] / cam.z);
+    ladder.scale.set(1 / cam.z); ladder.position.set(ox, oy);
+    gLad.scale.set(1 / cam.z); gLad.position.set(ox, oy); }   // v18 (QB: the climb ladder cut by the right edge): the Granny push-in no longer carries it off screen
+  drawLadder(r && t >= r.T0 ? r : null, t);
+  drawBar(r, t);
+  title.rotation = Math.sin(t / 5 * 6.283) * 0.006;
+  lampLight.alpha = 1 + 0.08 * Math.sin(t / 1.25 * 6.283) + 0.04 * Math.sin(t / 0.5 * 6.283);
+  app.render();
+}
+
+// ---------------- clock ----------------
+if (!CAPTURE) {
+  if (AUTH_ERR) rgsError(AUTH_ERR);
+  else if (REPLAY) replayPanel(false);
+  else if (AUTH?.round?.active) {
+    // resume: the round the RGS still holds plays out again from the start, then settles
+    const rr = AUTH.round, b = rr.amount / 1e6; let i = BETS.indexOf(b); if (i < 0) { BETS = [...BETS, b].sort((x, y) => x - y); i = BETS.indexOf(b); } G.betIdx = i;
+    const B = { mode: rr.mode, cost: costOf(rr.mode) || 1 }; G.balance += b * B.cost;
+    const r = startRound({ id: rr.betID, events: rr.state }, 0.6, B); r.rgs = rr;
+  }
+  let last = performance.now();
+  const loop = () => { const now = performance.now(); G.clock += Math.min(0.1, (now - last) / 1000) * G.speed; last = now; render(G.clock); requestAnimationFrame(loop); };
+  loop();
+} else {
+  // scripted session: ?capture&books=12,40,7&turbo=0,0,1 ; rounds start back to back with a short pause
+  if (qs.has('gentle')) G.gentle = true;
+  if (qs.has('menu')) { M.open = true; M.confirm = qs.get('confirm') || null; M.rules = qs.has('rules'); M.scroll = +(qs.get('rscroll') || 0); buildMenu(); }
+  const ids = (qs.get('books') || '').split(',').filter(Boolean).map(Number);
+  const tb = (qs.get('turbo') || '').split(',').map(x => x === '1');
+  let t0 = 1.0;
+  ids.forEach((id, i) => {
+    const book = BOOKS.books.find(b => b.id === id) || BOOKS.books[i];
+    G.turbo = !!tb[i];
+    const r = startRound(book, t0);
+    t0 = r.tEnd + (G.turbo ? 0.35 : 0.8);
+  });
+  const all = [...G.rounds];
+  window.__DUR = t0;
+  window.__cues = all.flatMap(r => r.cues);   // the session's sound track, for recording videos with sound
+  // v17 trailer (QB: 'the buy is not visible enough'): ?buyseq=GRANNY plays the menu, the confirm card, then the tick pressed in
+  const BUY = qs.get('buyseq'); let buySt = '';
+  if (BUY) { window.__DUR = Math.max(t0, 4.4); window.__cues.push([1.45, 'ui_open', 1, 1], [3.3, 'ui_confirm', 1, 1]); }
+  const buyAt = t => { if (!BUY) return; const st = t < 1.45 ? 'm' : t < 3.9 ? 'c' : 'x';
+    if (st !== buySt) { buySt = st; M.open = st !== 'x'; M.rules = false; M.confirm = st === 'c' ? BUY : null; buildMenu(); }
+    if (st === 'c' && M.yesBtn) M.yesBtn.scale.set(t < 2.9 ? 1 : t < 3.05 ? 1 + 0.12 * (t - 2.9) / 0.15 : t < 3.3 ? 0.88 : 1 + 0.1 * Math.exp(-(t - 3.3) * 9) * Math.cos((t - 3.3) * 30)); };
+  window.__musicAtT = t => { const r = all.filter(x => x.T0 <= t).at(-1); return musicAt(r && t >= r.T0 ? r : null, t); };
+  window.__render = t => {
+    // the round on screen at t: the last one started by t
+    G.rounds = all.filter(r => r.T0 <= t); if (!G.rounds.length) G.rounds = [];
+    for (const r of all) r.settled = t >= r.tEnd;
+    G.balance = START_BAL - all.filter(r => r.T0 <= t).reduce((a, r) => a + r.bet * r.cost, 0) + all.filter(r => r.settled).reduce((a, r) => a + r.total / 10 * r.bet, 0);
+    G.turbo = current() ? current().turbo : false;
+    buyAt(t); window.__lastT = t; render(t); return t;
+  };
+}
+window.__clipDbg = () => Object.values(CLIP).map(c => [c.name, c.video.readyState, c.video.currentTime, c.video.error && c.video.error.code, c.video.src.slice(-20)]);
+window.__clipAt = (r, t) => { const x = clipAt(r, t); return x && { n: x.c.name, u: x.u }; };
+window.__dress = g => dressWolf(g);   // v21 capture hook: tools/heygen_frames.mjs puts the cap on for the Granny start/end frame
+window.__G = G; window.__PIXI = PIXI; window.__app = app; window.__ui = ui; window.__wolf = wolf; window.__dlg = () => DLG;
+window.__texts = () => { const out = []; const walk = o => { if (o.visible === false) return; if (o instanceof PIXI.Text && o.text) out.push(o.text); (o.children || []).forEach(walk); }; walk(app.stage); return out; };
+window.__openRules = () => { M.open = true; M.rules = true; M.scroll = 0; buildMenu(); };
+window.__maxBet = () => { G.betIdx = BETS.length - 1; };
+window.__menu = c => { M.open = true; M.rules = false; M.confirm = c || null; buildMenu(); };
+window.__ready = true;
+</script>
+</body>
+</html>
