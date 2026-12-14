@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<script src="./demo-rgs.js"></script>
+<title>BAD FORTUNE</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: 'Bad Fortune'; src: url('./BadFortune.ttf'); }
+  @font-face { font-family: 'Rokkitt'; src: url('./Rokkitt-ExtraBold.ttf'); font-weight: 900; }
+  @font-face { font-family: 'Rokkitt'; src: url('./Rokkitt-Medium.ttf'); font-weight: 400; }
+  html, body { margin: 0; height: 100%; background: #120a14; overflow: hidden; touch-action: none; }
+  #stage { position: absolute; inset: 0; }
+  canvas { display: block; }
+  .menus { --u: clamp(8px, 1.95vh, 46px); display: none; position: absolute; inset: 0; z-index: 5; align-items: center; justify-content: center; background: rgba(11,6,16,.72); font: 400 calc(var(--u) * 1.15)/1.3 'Rokkitt'; color: #2a170e; touch-action: pan-y; }
+  .panel { display: flex; flex-direction: column; width: min(96vw, calc(var(--u) * 74)); max-height: 96%; box-sizing: border-box; border: calc(var(--u) * 1.5) solid transparent; border-image: url('./assets/c_readout.webp') 48 fill / 1 / 0 stretch; padding: calc(var(--u) * .4); }
+  .panel.small { width: min(94vw, calc(var(--u) * 40)); }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 0 .4em .5em; }
+  .head h1 { margin: 0; font: 400 calc(var(--u) * 2.6)/1.1 'Bad Fortune', 'Rokkitt'; color: #f6e8c4; }
+  .menus button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+  .head .close { font: 900 calc(var(--u) * 2.6)/1 'Rokkitt'; color: #f6e8c4; min-width: max(1.4em, 30px); min-height: max(1.2em, 30px); }
+  .body { overflow-y: auto; scrollbar-color: #c98a26 transparent; padding: 0 .4em .4em; }
+  .tabs, .row { display: flex; gap: .7em; margin: 0 0 .7em; justify-content: center; }
+  .menus .btn { font: 900 calc(var(--u) * 1.35)/1 'Rokkitt'; border: calc(var(--u) * 1.0) solid transparent; border-image: url('./assets/c_betframe.webp') 74 fill / 1 / 0 stretch; padding: .12em .6em; opacity: .72; }
+  .menus .btn.on, .menus .btn.red, .ask .btn { opacity: 1; color: #2a170e; } .menus .btn.red, .menus .btn.on { color: #a3201a; } .menus button:active { transform: scale(.96); }
+  .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7em; }
+  .menus .tile { display: grid; grid-template-rows: auto auto 1fr auto auto; justify-items: center; align-items: start; gap: .25em; text-align: center; border: calc(var(--u) * 1.0) solid transparent; border-image: url('./assets/card_blank.webp') 38 fill / 1 / 0 stretch; padding: .15em .1em; }
+  .tile img { height: calc(var(--u) * 4.6); } .tile .nm { font: 400 calc(var(--u) * 1.6)/1.05 'Bad Fortune', 'Rokkitt'; min-height: 2em; display: grid; align-items: center; } .tile .tx { line-height: 1.15; }
+  .tile .pr { font: 400 calc(var(--u) * 1.75)/1.1 'Bad Fortune', 'Rokkitt'; color: #a3201a; } .tile .ac { font-weight: 900; letter-spacing: .04em; color: #16564f; } .tile.on .ac { color: #a3201a; }
+  .ask { text-align: center; color: #f6e8c4; } .ask img { height: calc(var(--u) * 8); } .ask h2 { margin: .2em 0; font: 400 calc(var(--u) * 2.9)/1.1 'Bad Fortune', 'Rokkitt'; } .ask p { margin: .4em 0; font-size: calc(var(--u) * 1.35); } .ask .big { font: 400 calc(var(--u) * 3.8)/1 'Bad Fortune', 'Rokkitt'; color: #ffcf63; }
+  .sheets { display: grid; grid-template-columns: 1fr 1fr; gap: .6em; font-size: calc(var(--u) * 1.4); }
+  .sheet { border: calc(var(--u) * 1.1) solid transparent; border-image: url('./assets/card_blank.webp') 38 / 1 / 0 stretch; background: #f4d794 padding-box; padding: .1em .5em .3em; min-width: 0; } .sheet.wide { grid-column: 1 / -1; }
+  .rules h3 { font: 400 calc(var(--u) * 2.4)/1.1 'Bad Fortune', 'Rokkitt'; color: #a3201a; margin: .1em 0 .4em; text-align: center; } .rules p { margin: .4em 0; } .rules table { width: 100%; border-collapse: collapse; } .rules th { font-weight: 900; text-align: left; vertical-align: bottom; } .rules td, .rules th { padding: .22em .5em .22em 0; border-bottom: 1px solid #b98f55; } .rules tr:last-child td { border-bottom: 0; }
+  .modes td:first-child { display: flex; align-items: center; gap: .5em; font-weight: 900; } .modes td img { height: 2em; width: 2em; object-fit: contain; flex: none; }
+  .pays { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--u) * 11), 1fr)); gap: .5em; } .pays div { display: grid; grid-template-columns: calc(var(--u) * 5) 1fr; column-gap: .5em; align-items: center; } .pays img { width: 100%; grid-row: 1 / 3; } .pays b { align-self: end; line-height: 1.05; }
+  .pays dl { display: grid; grid-template-columns: 1em 1fr; margin: 0; align-self: start; line-height: 1.15; } .pays dt { color: #7a5128; } .pays dd { margin: 0; font-weight: 900; color: #a3201a; }
+  .cd { display: flex; gap: .7em; align-items: center; margin: .35em 0; } .cd img { height: calc(var(--u) * 6.2); flex: none; } .cd p { margin: 0; } .cd b { display: block; }
+  .pic { display: flex; justify-content: center; gap: .2em; } .pic img { height: calc(var(--u) * 4.6); }
+  .keys div { display: flex; align-items: center; gap: .6em; margin: .3em 0; } .keys img { height: calc(var(--u) * 2.9); flex: none; } .keys p { margin: 0; }
+  .rules .tabs { margin-top: 0 !important; }
+  #load { position: absolute; inset: 0; z-index: 9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vh; background: #1a0e12; color: #f6e8c4; font: 900 clamp(13px, 2.6vh, 34px)/1.2 'Rokkitt'; text-align: center; } #load > img { height: 42vh; max-width: 80vw; object-fit: contain; } #load div { display: flex; gap: 1.4vh; } #load .c { height: 11vh; filter: brightness(.28); } #load .c.on { filter: none; }
+  .strip { position: absolute; z-index: 4; left: 50%; bottom: 2.2%; transform: translateX(-50%); width: max-content; max-width: 94vw; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: center; gap: .1em 1.4em; border: clamp(9px, 2.2vh, 30px) solid transparent; border-image: url('./assets/card_blank.webp') 38 fill / 1 / 0 stretch; font: 400 clamp(11px, 2.7vh, 40px)/1.25 'Rokkitt'; color: #2a170e; } .strip b { color: #a3201a; }
+  .rep table td:last-child { text-align: right; font-weight: 900; } .rep tr:last-child td { color: #a3201a; } .rep .sheet { font-size: calc(var(--u) * 1.5); text-align: center; } .rep td { text-align: left; } .rep .row { margin: .6em 0 0; } .menus .btn.big { font-size: calc(var(--u) * 1.8); }
+  .ruled h1 { display: flex; align-items: center; gap: .6em; } .ruled h1 img { height: calc(var(--u) * 8); margin: calc(var(--u) * -.6) 0 0; } .ruled h1 span { font-size: .82em; }
+  .ask .warn { color: #ffcf63; font-weight: 900; }
+  @media (orientation: landscape) and (max-height: 330px) { .rep .sheet { font-size: calc(var(--u) * 1.3); padding: 0 .5em; } .rep.rules td { padding-top: .08em; padding-bottom: .08em; } .rep.rules p { margin: .15em 0 0; font-size: .85em; } .rep .row { margin: .25em 0 0; } .menus .rep .btn.big { font-size: calc(var(--u) * 1.5); } .strip { bottom: 1%; flex-wrap: nowrap; } .ask img { display: none; } .ask p, .ask h2 { margin: .15em 0; } .ask .big { font-size: calc(var(--u) * 2.7); } .ask h2 { font-size: calc(var(--u) * 2.2); } .ask .row { margin: .4em 0 0; } .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .head { padding-bottom: 0; } .tabs { margin-top: -2.2em; } }
+  @media (orientation: portrait) { .sheets { grid-template-columns: 1fr; } .menus { --u: clamp(9px, 2.75vw, 30px); } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .menus .tile { grid-template-columns: auto 1fr; grid-template-rows: auto 1fr auto; justify-items: start; text-align: left; column-gap: .5em; } .tile img { grid-row: 1 / 4; height: calc(var(--u) * 6); align-self: center; width: calc(var(--u) * 4.4); object-fit: contain; } .tile .pr { grid-column: 2; } .tile .ac { grid-column: 2; } .tile .nm { min-height: 0; } }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="load"><img src="./assets/logo.webp" alt="Bad Fortune"><div><img class="c" src="./assets/s_F.webp" alt=""><img class="c" src="./assets/s_F.webp" alt=""><img class="c" src="./assets/s_F.webp" alt=""><img class="c" src="./assets/s_F.webp" alt=""><img class="c" src="./assets/s_F.webp" alt=""></div><p>She is shuffling</p></div>
+<script>
+// a code file that did not arrive: try the page again, up to 4 times, then say so
+function bfRetry() { var n = 9; try { n = +(sessionStorage.getItem('bf_try') || 0); sessionStorage.setItem('bf_try', n + 1); } catch (e) {} if (n < 4) setTimeout(function () { location.reload(); }, 500 + 700 * n); else document.querySelector('#load p').textContent = 'Connection lost. Reload the game to try again.'; }
+</script>
+<script type="module" src="./game.js" onerror="bfRetry()"></script>
+</body>
+</html>

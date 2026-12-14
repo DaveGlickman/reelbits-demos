@@ -2,7 +2,7 @@
 
 Last updated: 29 November 2026
 
-Reelbit publishes 42 casino games: 8 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach, Big Fat Wolf and Grill Sergeant are 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
+Reelbit publishes 43 casino games: 9 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach, Big Fat Wolf, Grill Sergeant and Bad Fortune are 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
 
 | Game | Type | RTP | Max win | Features |
 |---|---|---|---|---|
@@ -20,6 +20,7 @@ Reelbit publishes 42 casino games: 8 slots, 33 burst games and 1 craps table gam
 | [Lights Out](https://reelbit.io/lights-out/) | Burst game | 96.50% | 20,000x | 3 opponents; Combo multipliers; 3 bonus bouts |
 | [Grill Sergeant](https://reelbit.io/grill-sergeant/) | Slot | 96.50% | 50,000x | 7x7 cluster tumble slot; Sear marks up to x256; Cook-Off and Inferno bonuses |
 | [Big Fat Wolf](https://reelbit.io/big-fat-wolf/) | Slot | 96.50% | 25,000x | 6x5 tumble slot; Wolf grows to x10; Granny's Bed ladder |
+| [Bad Fortune](https://reelbit.io/bad-fortune/) | Slot | 96.50% | 25,000x | 5x4 slot with 40 lines; Fortune cards leave wilds and multipliers; Friday the 13th and Seven Years' Bad Luck bonuses |
 | [Felony Beach](https://reelbit.io/felony-beach/) | Slot | 96.50% | 20,000x | Cascading slot; Rising heat; 3 bonus chases |
 | [Mower Derby](https://reelbit.io/mower-derby/) | Burst game | 96.50% | 15,000x | 5 racers to back; Golden Lap multipliers; Storm Race bonus |
 | [Lucky Fuse](https://reelbit.io/lucky-fuse/) | Burst game | 96.50% | 15,000x | 3 firework sets; Grand Finale bonus |

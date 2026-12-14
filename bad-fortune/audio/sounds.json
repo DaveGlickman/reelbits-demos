@@ -1,0 +1,317 @@
+{
+ "bed": {
+  "file": "bed.m4a",
+  "dur": 40.002,
+  "gain": 0.35,
+  "loop": true,
+  "group": "music"
+ },
+ "bed_storm": {
+  "file": "bed_storm.m4a",
+  "dur": 28.8,
+  "gain": 0.42,
+  "loop": true,
+  "group": "music"
+ },
+ "rain": {
+  "file": "rain.m4a",
+  "dur": 10.0,
+  "gain": 0.3,
+  "loop": true,
+  "group": "ambience"
+ },
+ "hum": {
+  "file": "hum.m4a",
+  "dur": 4.004,
+  "gain": 0.15,
+  "loop": true,
+  "group": "ambience"
+ },
+ "ticks": {
+  "file": "ticks.m4a",
+  "dur": 4.0,
+  "gain": 0.2,
+  "loop": true,
+  "group": "ambience"
+ },
+ "reelspin": {
+  "file": "reelspin.m4a",
+  "dur": 1.966,
+  "gain": 0.3,
+  "loop": true,
+  "group": "reels"
+ },
+ "rollup": {
+  "file": "rollup.m4a",
+  "dur": 2.383,
+  "gain": 0.4,
+  "loop": true,
+  "group": "wins"
+ },
+ "reelstop1": {
+  "file": "reelstop1.m4a",
+  "dur": 0.24,
+  "gain": 0.6,
+  "loop": false,
+  "group": "reels"
+ },
+ "reelstop2": {
+  "file": "reelstop2.m4a",
+  "dur": 0.24,
+  "gain": 0.6,
+  "loop": false,
+  "group": "reels"
+ },
+ "reelstop3": {
+  "file": "reelstop3.m4a",
+  "dur": 0.24,
+  "gain": 0.6,
+  "loop": false,
+  "group": "reels"
+ },
+ "reelstop4": {
+  "file": "reelstop4.m4a",
+  "dur": 0.24,
+  "gain": 0.6,
+  "loop": false,
+  "group": "reels"
+ },
+ "reelstop5": {
+  "file": "reelstop5.m4a",
+  "dur": 0.24,
+  "gain": 0.6,
+  "loop": false,
+  "group": "reels"
+ },
+ "scatter1": {
+  "file": "scatter1.m4a",
+  "dur": 1.3,
+  "gain": 0.6,
+  "loop": false,
+  "group": "reels"
+ },
+ "scatter2": {
+  "file": "scatter2.m4a",
+  "dur": 1.6,
+  "gain": 0.72,
+  "loop": false,
+  "group": "reels"
+ },
+ "scatter3": {
+  "file": "scatter3.m4a",
+  "dur": 2.3,
+  "gain": 0.88,
+  "loop": false,
+  "group": "reels"
+ },
+ "card_lift": {
+  "file": "card_lift.m4a",
+  "dur": 0.2,
+  "gain": 0.35,
+  "loop": false,
+  "group": "cards"
+ },
+ "card_flip": {
+  "file": "card_flip.m4a",
+  "dur": 0.25,
+  "gain": 0.45,
+  "loop": false,
+  "group": "cards"
+ },
+ "bolt": {
+  "file": "bolt.m4a",
+  "dur": 1.7,
+  "gain": 1.0,
+  "loop": false,
+  "group": "lightning"
+ },
+ "arc": {
+  "file": "arc.m4a",
+  "dur": 0.3,
+  "gain": 0.4,
+  "loop": false,
+  "group": "lightning"
+ },
+ "join": {
+  "file": "join.m4a",
+  "dur": 1.0,
+  "gain": 0.8,
+  "loop": false,
+  "group": "lightning"
+ },
+ "piano_fall": {
+  "file": "piano_fall.m4a",
+  "dur": 0.36,
+  "gain": 0.6,
+  "loop": false,
+  "group": "piano"
+ },
+ "piano_crash": {
+  "file": "piano_crash.m4a",
+  "dur": 2.2,
+  "gain": 1.0,
+  "loop": false,
+  "group": "piano"
+ },
+ "cat_meow": {
+  "file": "cat_meow.m4a",
+  "dur": 0.78,
+  "gain": 0.6,
+  "loop": false,
+  "group": "cat"
+ },
+ "cat_step": {
+  "file": "cat_step.m4a",
+  "dur": 0.12,
+  "gain": 0.22,
+  "loop": false,
+  "group": "cat"
+ },
+ "cat_leap": {
+  "file": "cat_leap.m4a",
+  "dur": 0.4,
+  "gain": 0.35,
+  "loop": false,
+  "group": "cat"
+ },
+ "jaw": {
+  "file": "jaw.m4a",
+  "dur": 0.15,
+  "gain": 0.35,
+  "loop": false,
+  "group": "her"
+ },
+ "whirr": {
+  "file": "whirr.m4a",
+  "dur": 0.6,
+  "gain": 0.25,
+  "loop": false,
+  "group": "her"
+ },
+ "windup": {
+  "file": "windup.m4a",
+  "dur": 1.0,
+  "gain": 0.45,
+  "loop": false,
+  "group": "her"
+ },
+ "rundown": {
+  "file": "rundown.m4a",
+  "dur": 3.88,
+  "gain": 0.5,
+  "loop": false,
+  "group": "her"
+ },
+ "tease": {
+  "file": "tease.m4a",
+  "dur": 4.0,
+  "gain": 0.55,
+  "loop": false,
+  "group": "tease"
+ },
+ "tease_hit": {
+  "file": "tease_hit.m4a",
+  "dur": 1.5,
+  "gain": 0.8,
+  "loop": false,
+  "group": "tease"
+ },
+ "tease_miss": {
+  "file": "tease_miss.m4a",
+  "dur": 0.9,
+  "gain": 0.5,
+  "loop": false,
+  "group": "tease"
+ },
+ "win_small": {
+  "file": "win_small.m4a",
+  "dur": 0.6,
+  "gain": 0.45,
+  "loop": false,
+  "group": "wins"
+ },
+ "win_big": {
+  "file": "win_big.m4a",
+  "dur": 1.5,
+  "gain": 0.75,
+  "loop": false,
+  "group": "wins"
+ },
+ "win_huge": {
+  "file": "win_huge.m4a",
+  "dur": 2.5,
+  "gain": 0.95,
+  "loop": false,
+  "group": "wins"
+ },
+ "win_mega": {
+  "file": "win_mega.m4a",
+  "dur": 5.3,
+  "gain": 1.0,
+  "loop": false,
+  "group": "wins"
+ },
+ "bonus_sting": {
+  "file": "bonus_sting.m4a",
+  "dur": 2.0,
+  "gain": 0.95,
+  "loop": false,
+  "group": "bonus"
+ },
+ "lights_out": {
+  "file": "lights_out.m4a",
+  "dur": 1.2,
+  "gain": 0.75,
+  "loop": false,
+  "group": "bonus"
+ },
+ "lights_on": {
+  "file": "lights_on.m4a",
+  "dur": 0.8,
+  "gain": 0.55,
+  "loop": false,
+  "group": "bonus"
+ },
+ "sign": {
+  "file": "sign.m4a",
+  "dur": 0.6,
+  "gain": 0.6,
+  "loop": false,
+  "group": "bonus"
+ },
+ "slot": {
+  "file": "slot.m4a",
+  "dur": 0.2,
+  "gain": 0.4,
+  "loop": false,
+  "group": "cards"
+ },
+ "plaque": {
+  "file": "plaque.m4a",
+  "dur": 2.5,
+  "gain": 0.85,
+  "loop": false,
+  "group": "bonus"
+ },
+ "click": {
+  "file": "click.m4a",
+  "dur": 0.08,
+  "gain": 0.35,
+  "loop": false,
+  "group": "ui"
+ },
+ "coin": {
+  "file": "coin.m4a",
+  "dur": 0.25,
+  "gain": 0.35,
+  "loop": false,
+  "group": "ui"
+ },
+ "mirror": {
+  "file": "mirror.m4a",
+  "dur": 2.25,
+  "gain": 1.0,
+  "loop": false,
+  "group": "cards"
+ }
+}
