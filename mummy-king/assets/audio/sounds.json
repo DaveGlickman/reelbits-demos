@@ -1,0 +1,242 @@
+{
+ "snore1": {
+  "file": "snore1.m4a",
+  "vol": 0.7,
+  "loop": false,
+  "dur": 4.16
+ },
+ "snore2": {
+  "file": "snore2.m4a",
+  "vol": 0.7,
+  "loop": false,
+  "dur": 2.878
+ },
+ "snore3": {
+  "file": "snore3.m4a",
+  "vol": 0.7,
+  "loop": false,
+  "dur": 4.438
+ },
+ "snore4": {
+  "file": "snore4.m4a",
+  "vol": 0.7,
+  "loop": false,
+  "dur": 2.631
+ },
+ "creak": {
+  "file": "creak.m4a",
+  "vol": 0.8,
+  "loop": false,
+  "dur": 2.389
+ },
+ "thud": {
+  "file": "thud.m4a",
+  "vol": 0.9,
+  "loop": false,
+  "dur": 1.059
+ },
+ "slam": {
+  "file": "slam.m4a",
+  "vol": 1.0,
+  "loop": false,
+  "dur": 1.205
+ },
+ "grind": {
+  "file": "grind.m4a",
+  "vol": 0.85,
+  "loop": false,
+  "dur": 1.35
+ },
+ "open1": {
+  "file": "open1.m4a",
+  "vol": 0.9,
+  "loop": false,
+  "dur": 1.385
+ },
+ "open2": {
+  "file": "open2.m4a",
+  "vol": 0.9,
+  "loop": false,
+  "dur": 1.713
+ },
+ "open3": {
+  "file": "open3.m4a",
+  "vol": 1.0,
+  "loop": false,
+  "dur": 0.9
+ },
+ "open4": {
+  "file": "open4.m4a",
+  "vol": 1.0,
+  "loop": false,
+  "dur": 0.63
+ },
+ "open5": {
+  "file": "open5.m4a",
+  "vol": 0.9,
+  "loop": false,
+  "dur": 0.619
+ },
+ "dust": {
+  "file": "dust.m4a",
+  "vol": 0.7,
+  "loop": false,
+  "dur": 1.32
+ },
+ "moth": {
+  "file": "moth.m4a",
+  "vol": 0.6,
+  "loop": false,
+  "dur": 2.3
+ },
+ "coin": {
+  "file": "coin.m4a",
+  "vol": 0.8,
+  "loop": false,
+  "dur": 0.457
+ },
+ "rollup": {
+  "file": "rollup.m4a",
+  "vol": 0.6,
+  "loop": true,
+  "dur": 2.42
+ },
+ "twang": {
+  "file": "twang.m4a",
+  "vol": 0.8,
+  "loop": false,
+  "dur": 0.5
+ },
+ "grunt": {
+  "file": "grunt.m4a",
+  "vol": 0.9,
+  "loop": false,
+  "dur": 0.68
+ },
+ "grunt2": {
+  "file": "grunt2.m4a",
+  "vol": 0.9,
+  "loop": false,
+  "dur": 0.611
+ },
+ "huff": {
+  "file": "huff.m4a",
+  "vol": 1.0,
+  "loop": false,
+  "dur": 1.188
+ },
+ "hiss": {
+  "file": "hiss.m4a",
+  "vol": 0.7,
+  "loop": false,
+  "dur": 2.65
+ },
+ "hiss2": {
+  "file": "hiss2.m4a",
+  "vol": 0.7,
+  "loop": false,
+  "dur": 1.35
+ },
+ "torch": {
+  "file": "torch.m4a",
+  "vol": 0.3,
+  "loop": true,
+  "dur": 8.0
+ },
+ "reelspin": {
+  "file": "reelspin.m4a",
+  "vol": 0.45,
+  "loop": true,
+  "dur": 2.0
+ },
+ "reelstop1": {
+  "file": "reelstop1.m4a",
+  "vol": 0.75,
+  "loop": false,
+  "dur": 0.937
+ },
+ "reelstop2": {
+  "file": "reelstop2.m4a",
+  "vol": 0.75,
+  "loop": false,
+  "dur": 0.869
+ },
+ "reelstop3": {
+  "file": "reelstop3.m4a",
+  "vol": 0.75,
+  "loop": false,
+  "dur": 0.813
+ },
+ "reelstop4": {
+  "file": "reelstop4.m4a",
+  "vol": 0.75,
+  "loop": false,
+  "dur": 0.992
+ },
+ "reelstop5": {
+  "file": "reelstop5.m4a",
+  "vol": 0.75,
+  "loop": false,
+  "dur": 0.83
+ },
+ "click": {
+  "file": "click.m4a",
+  "vol": 0.5,
+  "loop": false,
+  "dur": 0.083
+ },
+ "win_big": {
+  "file": "win_big.m4a",
+  "vol": 1.0,
+  "loop": false,
+  "dur": 1.7
+ },
+ "win_huge": {
+  "file": "win_huge.m4a",
+  "vol": 1.0,
+  "loop": false,
+  "dur": 4.35
+ },
+ "win_mega": {
+  "file": "win_mega.m4a",
+  "vol": 1.0,
+  "loop": false,
+  "dur": 10.25
+ },
+ "bonus_hit": {
+  "file": "bonus_hit.m4a",
+  "vol": 1.0,
+  "loop": false,
+  "dur": 3.6
+ },
+ "music_base": {
+  "file": "music_base.m4a",
+  "vol": 0.55,
+  "loop": true,
+  "dur": 33.633
+ },
+ "music_base2": {
+  "file": "music_base2.m4a",
+  "vol": 0.55,
+  "loop": false,
+  "dur": 42.7
+ },
+ "music_bonus": {
+  "file": "music_bonus.m4a",
+  "vol": 0.6,
+  "loop": true,
+  "dur": 35.997
+ },
+ "tap": {
+  "file": "tap.m4a",
+  "vol": 1.0,
+  "loop": false,
+  "dur": 0.36
+ },
+ "tss": {
+  "file": "tss.m4a",
+  "vol": 1.0,
+  "loop": false,
+  "dur": 0.42
+ }
+}

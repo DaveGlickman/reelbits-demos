@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<script src="./demo-rgs.js"></script>
+<title>MUMMY KING</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: Lilita; src: url(./assets/ui/LilitaOne.ttf); font-display: block; }
+  html, body { margin: 0; height: 100%; background: #2A1A0E url(./assets/scene/wall.webp) center / 420px; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; touch-action: none; }
+  #stage > canvas:not(#bug) { position: relative; z-index: 1; }
+  #out { position: absolute; inset: 0; opacity: 0; transition: opacity .4s; background: rgb(150, 148, 223) url(./assets/scene/wall.webp) center / 420px; background-blend-mode: multiply; }
+  #out.on { opacity: 1; }
+  #bug { position: absolute; left: 0; top: 0; visibility: hidden; }
+  #load { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vmin; background: #2A1A0E url(./assets/scene/wall.webp) center / 420px; transition: transform .35s ease-in; }
+  #load.off { transform: translateY(-105%); }
+  #load .t { width: min(62vw, 110vh); animation: br 2.4s ease-in-out infinite; }
+  #load .m { display: flex; gap: 1.6vmin; }
+  #load .m span { position: relative; width: 12vmin; height: 12vmin; }
+  #load .m img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  #load .m .on { opacity: 0; transform: scale(.6); transition: transform .28s cubic-bezier(.2, 1.9, .5, 1); }
+  #load .m .lit .on { opacity: 1; transform: scale(1.12); }
+  #load p { margin: 0; min-height: 1.3em; font: 5vmin/1.3 Lilita; color: #F6EACE; text-shadow: 0 .5vmin 0 #2A180E; }
+  @keyframes br { 50% { transform: scale(1.03) rotate(.4deg); } }
+</style>
+</head>
+<body>
+<div id="stage"><div id="out"></div><canvas id="bug"></canvas></div>
+<div id="load"><img class="t" src="./assets/s5/title.webp" alt=""><div class="m"></div><p></p></div>
+<script>
+  (function () {
+    var L = document.getElementById('load'), m = L.querySelector('.m'), p = L.querySelector('p');
+    for (var i = 1; i < 6; i++) m.insertAdjacentHTML('beforeend', '<span><img src="./assets/ui/lad_off' + i + '.webp" alt=""><img class="on" src="./assets/ui/lad_on' + i + '.webp" alt=""></span>');
+    window.__progress = function (v) { for (var i = 0; i < 5; i++) if (v >= (i + 1) * 0.195) m.children[i].classList.add('lit'); };
+    window.__loadmsg = function (s) { p.textContent = s + '. PRESS TO RELOAD'; L.style.cursor = 'pointer'; L.onclick = function () { location.reload(); }; };
+    window.__loaded = function () { window.__progress(1); if (/[?&]capture/.test(location.search)) { L.remove(); return; } setTimeout(function () { L.classList.add('off'); setTimeout(function () { L.remove(); }, 400); }, 180); };
+  })();
+</script>
+<script type="module" src="./slot.js"></script>
+</body>
+</html>

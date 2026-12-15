@@ -2,7 +2,7 @@
 
 Last updated: 29 November 2026
 
-Reelbit publishes 44 casino games: 10 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune and Fowl Mouth are 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
+Reelbit publishes 45 casino games: 11 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune, Fowl Mouth and Mummy King are 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
 
 | Game | Type | RTP | Max win | Features |
 |---|---|---|---|---|
@@ -20,6 +20,7 @@ Reelbit publishes 44 casino games: 10 slots, 33 burst games and 1 craps table ga
 | [Lights Out](https://reelbit.io/lights-out/) | Burst game | 96.50% | 20,000x | 3 opponents; Combo multipliers; 3 bonus bouts |
 | [Grill Sergeant](https://reelbit.io/grill-sergeant/) | Slot | 96.50% | 50,000x | 7x7 cluster tumble slot; Sear marks up to x256; Cook-Off and Inferno bonuses |
 | [Fowl Mouth](https://reelbit.io/fowl-mouth/) | Slot | 96.50% | 50,000x | 5x4 slot with 1,024 ways; A swearing parrot; swears land as multipliers; Smash the jar for the Vicar's Tea and Live on Air bonuses |
+| [Mummy King](https://reelbit.io/mummy-king/) | Slot | 96.50% | 30,000x | 5x4 slot with 20 lines; Coffins open into cash, Seals or deeper coffins; Wake the King free spins with multipliers up to x30 |
 | [Big Fat Wolf](https://reelbit.io/big-fat-wolf/) | Slot | 96.50% | 25,000x | 6x5 tumble slot; Wolf grows to x10; Granny's Bed ladder |
 | [Bad Fortune](https://reelbit.io/bad-fortune/) | Slot | 96.50% | 25,000x | 5x4 slot with 40 lines; Fortune cards leave wilds and multipliers; Friday the 13th and Seven Years' Bad Luck bonuses |
 | [Felony Beach](https://reelbit.io/felony-beach/) | Slot | 96.50% | 20,000x | Cascading slot; Rising heat; 3 bonus chases |
