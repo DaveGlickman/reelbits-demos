@@ -1,0 +1,256 @@
+{
+ "squawk1": {
+  "file": "squawk1.m4a",
+  "seconds": 0.498,
+  "loop": false,
+  "gain": 0.75
+ },
+ "squawk2": {
+  "file": "squawk2.m4a",
+  "seconds": 0.595,
+  "loop": false,
+  "gain": 0.75
+ },
+ "squawk3": {
+  "file": "squawk3.m4a",
+  "seconds": 0.918,
+  "loop": false,
+  "gain": 0.7
+ },
+ "mutter1": {
+  "file": "mutter1.m4a",
+  "seconds": 0.661,
+  "loop": false,
+  "gain": 0.8
+ },
+ "mutter2": {
+  "file": "mutter2.m4a",
+  "seconds": 0.911,
+  "loop": false,
+  "gain": 0.8
+ },
+ "mutter3": {
+  "file": "mutter3.m4a",
+  "seconds": 0.843,
+  "loop": false,
+  "gain": 0.8
+ },
+ "rant1": {
+  "file": "rant1.m4a",
+  "seconds": 1.622,
+  "loop": false,
+  "gain": 0.8
+ },
+ "rant2": {
+  "file": "rant2.m4a",
+  "seconds": 1.609,
+  "loop": false,
+  "gain": 0.8
+ },
+ "muffled": {
+  "file": "muffled.m4a",
+  "seconds": 1.713,
+  "loop": false,
+  "gain": 0.75
+ },
+ "bleep": {
+  "file": "bleep.m4a",
+  "seconds": 0.3,
+  "loop": false,
+  "gain": 0.45
+ },
+ "coin1": {
+  "file": "coin1.m4a",
+  "seconds": 0.639,
+  "loop": false,
+  "gain": 0.55
+ },
+ "coin2": {
+  "file": "coin2.m4a",
+  "seconds": 0.441,
+  "loop": false,
+  "gain": 0.55
+ },
+ "coin3": {
+  "file": "coin3.m4a",
+  "seconds": 0.398,
+  "loop": false,
+  "gain": 0.55
+ },
+ "coin4": {
+  "file": "coin4.m4a",
+  "seconds": 0.676,
+  "loop": false,
+  "gain": 0.55
+ },
+ "jarcrack": {
+  "file": "jarcrack.m4a",
+  "seconds": 0.19,
+  "loop": false,
+  "gain": 0.8
+ },
+ "jarsmash": {
+  "file": "jarsmash.m4a",
+  "seconds": 1.494,
+  "loop": false,
+  "gain": 1.0
+ },
+ "spinstart": {
+  "file": "spinstart.m4a",
+  "seconds": 0.457,
+  "loop": false,
+  "gain": 0.45
+ },
+ "land1": {
+  "file": "land1.m4a",
+  "seconds": 0.4,
+  "loop": false,
+  "gain": 0.5
+ },
+ "land2": {
+  "file": "land2.m4a",
+  "seconds": 0.433,
+  "loop": false,
+  "gain": 0.5
+ },
+ "land3": {
+  "file": "land3.m4a",
+  "seconds": 0.377,
+  "loop": false,
+  "gain": 0.5
+ },
+ "break1": {
+  "file": "break1.m4a",
+  "seconds": 0.491,
+  "loop": false,
+  "gain": 0.8
+ },
+ "break2": {
+  "file": "break2.m4a",
+  "seconds": 0.634,
+  "loop": false,
+  "gain": 0.8
+ },
+ "break3": {
+  "file": "break3.m4a",
+  "seconds": 0.564,
+  "loop": false,
+  "gain": 0.8
+ },
+ "sworn": {
+  "file": "sworn.m4a",
+  "seconds": 0.285,
+  "loop": false,
+  "gain": 0.7
+ },
+ "step": {
+  "file": "step.m4a",
+  "seconds": 0.893,
+  "loop": false,
+  "gain": 0.6
+ },
+ "cloth": {
+  "file": "cloth.m4a",
+  "seconds": 0.77,
+  "loop": false,
+  "gain": 0.75
+ },
+ "sip": {
+  "file": "sip.m4a",
+  "seconds": 0.678,
+  "loop": false,
+  "gain": 0.6
+ },
+ "spit": {
+  "file": "spit.m4a",
+  "seconds": 1.015,
+  "loop": false,
+  "gain": 0.85
+ },
+ "gasp": {
+  "file": "gasp.m4a",
+  "seconds": 0.475,
+  "loop": false,
+  "gain": 0.85
+ },
+ "gasp_f": {
+  "file": "gasp_f.m4a",
+  "seconds": 0.52,
+  "loop": false,
+  "gain": 0.8
+ },
+ "giggle_f": {
+  "file": "giggle_f.m4a",
+  "seconds": 1.422,
+  "loop": false,
+  "gain": 0.75
+ },
+ "thud": {
+  "file": "thud.m4a",
+  "seconds": 0.855,
+  "loop": false,
+  "gain": 0.9
+ },
+ "click": {
+  "file": "click.m4a",
+  "seconds": 0.07,
+  "loop": false,
+  "gain": 0.5
+ },
+ "card": {
+  "file": "card.m4a",
+  "seconds": 1.497,
+  "loop": false,
+  "gain": 0.75
+ },
+ "win_small": {
+  "file": "win_small.m4a",
+  "seconds": 1.0,
+  "loop": false,
+  "gain": 0.6
+ },
+ "win_big": {
+  "file": "win_big.m4a",
+  "seconds": 2.5,
+  "loop": false,
+  "gain": 0.75
+ },
+ "win_huge": {
+  "file": "win_huge.m4a",
+  "seconds": 4.137,
+  "loop": false,
+  "gain": 0.85
+ },
+ "count": {
+  "file": "count.m4a",
+  "seconds": 2.0,
+  "loop": true,
+  "gain": 0.4,
+  "loopStart": 0.05,
+  "loopEnd": 2.05
+ },
+ "music_base": {
+  "file": "music_base.m4a",
+  "seconds": 32.542,
+  "loop": true,
+  "gain": 0.3,
+  "loopStart": 0.1,
+  "loopEnd": 32.642381
+ },
+ "music_tea": {
+  "file": "music_tea.m4a",
+  "seconds": 24.0,
+  "loop": true,
+  "gain": 0.32,
+  "loopStart": 0.1,
+  "loopEnd": 24.1
+ },
+ "music_air": {
+  "file": "music_air.m4a",
+  "seconds": 17.441,
+  "loop": true,
+  "gain": 0.28,
+  "loopStart": 0.1,
+  "loopEnd": 17.540635
+ }
+}

@@ -2,7 +2,7 @@
 
 Last updated: 28 November 2026
 
-A crypto slot, often called a Bitcoin slot, is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes nine slots built for fiat and crypto play, all with free demos.
+A crypto slot, often called a Bitcoin slot, is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes ten slots built for fiat and crypto play, all with free demos.
 
 ## What is a crypto slot?
 A crypto slot is a normal online slot with a crypto balance. The game, its RTP and its max win are set by the studio. What changes is the cashier: deposits and withdrawals move over a blockchain instead of a card network.
@@ -17,6 +17,7 @@ A crypto slot is a normal online slot with a crypto balance. The game, its RTP a
 - [Big Fat Wolf](https://reelbit.io/big-fat-wolf/): A storybook slot with a hungry wolf beside the reels. Every win, he eats the winning symbols, chews, swallows and grows one size fatter, and his size multiplies the next win in the same spin, up to x10. Three, four or five houses start the Straw, Stick or Brick free spins, and Granny's Bed climbs a 22-rung ladder of multipliers to the 25,000x Feast. (6x5 tumble slot; Wolf grows to x10; Granny's Bed ladder; Max win 25,000x; RTP 96.50%)
 - [Grill Sergeant](https://reelbit.io/grill-sergeant/): A back-yard cook-out slot with a bulldog pitmaster beside a 7x7 grill of food. Five or more touching foods pay and tumble, and every square a win burns gets a sear mark that doubles, from x2 up to x256, for the rest of the round. He barks FALL IN! to flip a row and sets off flare-ups that sear a whole line. The Cook-Off and the night-time Inferno bonuses move him to his own brick grill, where every cleared food flies onto the coals, with wins up to 50,000x. (7x7 cluster tumble slot; Sear marks up to x256; Cook-Off and Inferno bonuses; Max win 50,000x; RTP 96.50%)
 - [Bad Fortune](https://reelbit.io/bad-fortune/): A broken fortune-telling machine sits beside the reels and deals only bad luck, and her bad luck pays. When a face-down card lands she turns it over: lightning leaves a wild with a multiplier, a falling piano turns the whole reel wild, and a black cat leaves wild paw prints. Friday the 13th gives 13 spins with lightning that stays on the reels, and Seven Years' Bad Luck gives 7 spins with piano reels that stay wild, with wins up to 25,000x. (5x4 slot with 40 lines; Fortune cards leave wilds and multipliers; Friday the 13th and Seven Years' Bad Luck bonuses; Max win 25,000x; RTP 96.50%)
+- [Fowl Mouth](https://reelbit.io/fowl-mouth/): A swearing parrot, a vicar and a presenter share the room, and every win makes the parrot swear: the swear lands on the winning square as a multiplier from x2 to x100 and climbs when sworn at again. Winners smash, new china drops in, and every smashed square drops a coin into the swear jar. Fill the jar and it smashes into a bonus: Vicar's Tea, where the squares and the jar stay, or Live on Air, where the parrot gets onto daytime television. Nine ways to play, with wins up to 50,000x. (5x4 slot with 1,024 ways; A swearing parrot; swears land as multipliers; Smash the jar for the Vicar's Tea and Live on Air bonuses; Max win 50,000x; RTP 96.50%)
 
 ## FAQ
 ### What are crypto slots?
@@ -32,10 +33,10 @@ That depends on the casino, not the game. Bitcoin, Ethereum, Litecoin and stable
 A slot's fairness comes from its maths model and its published RTP, not from the currency. Check the RTP in the game's rules page and check that the casino holds a gambling licence before you play.
 
 ### What RTP do Reelbit slots have?
-Storm Wheel, Book of Sekhara, Zoonatics, Harbour Haul and Comet Charmers each come in two RTP versions, from 94.00% to 96.65% depending on the game and the version the operator picks. Felony Beach, Big Fat Wolf, Grill Sergeant and Bad Fortune have an RTP of 96.50%.
+Storm Wheel, Book of Sekhara, Zoonatics, Harbour Haul and Comet Charmers each come in two RTP versions, from 94.00% to 96.65% depending on the game and the version the operator picks. Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune and Fowl Mouth have an RTP of 96.50%.
 
 ### What is the biggest max win on a Reelbit slot?
-Grill Sergeant has the highest max win at 50,000x the play amount, then Big Fat Wolf and Bad Fortune at 25,000x and Felony Beach at 20,000x. Harbour Haul goes up to 10,000x, Storm Wheel to 8,000x, and Book of Sekhara, Zoonatics and Comet Charmers to 5,000x.
+Grill Sergeant and Fowl Mouth have the highest max win at 50,000x the play amount, then Big Fat Wolf and Bad Fortune at 25,000x and Felony Beach at 20,000x. Harbour Haul goes up to 10,000x, Storm Wheel to 8,000x, and Book of Sekhara, Zoonatics and Comet Charmers to 5,000x.
 
 ### Can I play Reelbit slots for free?
 Yes. Every slot on this page has a free play-money demo that runs in your browser. No sign-up, no deposit and no crypto wallet needed.
