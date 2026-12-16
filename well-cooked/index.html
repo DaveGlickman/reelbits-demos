@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<script src="./demo-rgs.js"></script>
+<title>WELL COOKED</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: Lilita; src: url(./assets/ui/Lilita.ttf); font-display: block; }
+  html, body { margin: 0; height: 100%; background: #14110f; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  canvas { display: block; position: absolute; inset: 0; touch-action: none; }
+  #load { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3vmin; background: #14110f url(./assets/ui/load_land.webp) center top / cover; transition: opacity .35s; justify-content: flex-end; padding-bottom: 9vh; box-sizing: border-box; font-family: Lilita; color: #fff; }
+  #load.off { opacity: 0; pointer-events: none; }
+  #load .bar { width: min(60vw, 460px); height: 2.6vmin; min-height: 10px; border: .5vmin solid #1d1209; border-radius: 99px; background: #2b3a22; overflow: hidden; }
+  #load .bar i { display: block; height: 100%; width: 0; background: #9be26c; transition: width .2s; }
+  @media (orientation: portrait) { #load { background-image: url(./assets/ui/load_port.webp); padding-bottom: 14vh; } }
+  #load .msg { display: none; max-width: 80vw; text-align: center; font-size: 5vmin; color: #ffe066; border: 3vmin solid transparent; border-image: url(./assets/goodies/card.webp) 40 fill / 3vmin stretch; padding: 2vmin 3vmin; }
+  #load.err .msg { display: block; } #load.err .bar, #load.err p { display: none; }
+  #load p { margin: 0; font-size: 4vmin; letter-spacing: .05em; text-shadow: 0 .4vmin 0 #0c1a08; }
+</style>
+</head>
+<body>
+<div id="load"><div class="msg"></div><p>LOADING</p><div class="bar"><i></i></div></div>
+<script>
+  window.__progress = function (v) { document.querySelector('#load .bar i').style.width = Math.round(v * 100) + '%'; };
+  window.__loadmsg = function (m) { var L = document.getElementById('load'); if (!L) return; L.classList.add('err'); L.querySelector('.msg').textContent = m; };
+  window.__loaded = function () { var L = document.getElementById('load'); L.classList.add('off'); setTimeout(function () { L.remove(); }, 400); };
+</script>
+<script type="module" src="./slot.js"></script>
+</body>
+</html>
