@@ -13,7 +13,7 @@
   var MODES = [["BASE",1],["GAME_ON",45],["LAST_ORDERS",188],["AFTER_PARTY",415]];
   var s = { balance: 10000e6, round: null, betID: 1 }, cache = {}, realFetch = window.fetch.bind(window);
   function load(mode) {
-    if (!cache[mode]) cache[mode] = realFetch('./rounds/' + mode + '.json').then(function (r) { return r.json(); }).then(function (d) {
+    if (!cache[mode]) cache[mode] = realFetch('./rounds/' + mode + '.json?v=2').then(function (r) { return r.json(); }).then(function (d) {
       var c = [], a = 0; d.w.forEach(function (x) { a += x; c.push(a); }); d.cum = c; d.tot = a; return d;
     });
     return cache[mode];
