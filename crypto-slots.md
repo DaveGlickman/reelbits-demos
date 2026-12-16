@@ -2,7 +2,7 @@
 
 Last updated: 28 November 2026
 
-A crypto slot, often called a Bitcoin slot, is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes fifteen slots built for fiat and crypto play, all with free demos.
+A crypto slot, often called a Bitcoin slot, is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes sixteen slots built for fiat and crypto play, all with free demos.
 
 ## What is a crypto slot?
 A crypto slot is a normal online slot with a crypto balance. The game, its RTP and its max win are set by the studio. What changes is the cashier: deposits and withdrawals move over a blockchain instead of a card network.
@@ -23,6 +23,7 @@ A crypto slot is a normal online slot with a crypto balance. The game, its RTP a
 - [Well Cooked](https://reelbit.io/well-cooked/): A nervous cook and his scruffy cat run a basement lab. Three timers start THE BATCH: the shelves pour jars of potion, each worth 1x to 1,000x, into a glass tube, and rings on the tube light at 6, 9, 12, 14 and 15 jars to multiply the whole batch, up to x50 for a full tube. Three cooking styles and four batches to buy, with wins up to 50,000x. (5x3 slot with 20 lines; THE BATCH: jars of potion fill a glass tube; Rings on the tube multiply the whole batch up to x50; Max win 50,000x; RTP 96.50%)
 - [Pong Star](https://reelbit.io/pong-star/): Beer pong at the office party. Three balls on the reels start Game On: every ball is a throw at her cups, each sink pays and lifts the line multiplier, and clearing the table wins the last cup prize. After Party moves up to the rooftop with ten cups, with wins up to 50,000x. (5x3 slot with 20 lines; Beer pong bonus: every ball on the reels is a throw; Sinking cups climbs the line multiplier; Max win 50,000x; RTP 96.50%)
 - [Shieldmaiden](https://reelbit.io/shieldmaiden/): A shieldmaiden guards the valley. Three rune stones start The Elder's Runes: she strikes the ground, fire burns the valley away into the elder's hall, and every rune stone lights the next rune and adds a free spin. Two and four runes open a 5th and 6th row; light all five and The Elder's Blessing multiplies the bonus x10, with wins up to 50,000x. (5x4 ways slot, 1,024 ways; Rune stones light the elder's five runes; Bonus grows to 6 rows and 7,776 ways; all five lit is x10; Max win 50,000x; RTP 96.50%)
+- [Jungle Throne](https://reelbit.io/jungle-throne/): A ruined palace deep in an Indian jungle. The rhino is wild and doubles every win it joins; three temple-gate scatters open 15 free spins with every win tripled, and they can come again. After any win, gamble it on a card: colour for x2, suit for x4. (5x3 slot, 9 lines; Rhino wild doubles every win it is in; 15 free spins with all wins x3, retriggers; Card gamble: colour x2, suit x4; Max win 2,748x; RTP 96.10%)
 
 ## FAQ
 ### What are crypto slots?

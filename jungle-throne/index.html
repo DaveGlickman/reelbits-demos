@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#0b2b2a" />
+  <title>Jungle Throne | Reelbit play-money demo</title>
+  <link rel="icon" href="./art/sym-W.webp" />
+  <script type="module" crossorigin src="./assets/index-DrznLKh3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CzWTrQhb.css">
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <button id="menuBtn" class="icon" aria-label="Menu">☰</button>
+      <img class="logo-img" src="./art/logo.webp" alt="Jungle Throne" />
+      <button id="soundBtn" class="icon" aria-label="Sound">🔊</button>
+    </header>
+
+    <section id="bar" class="bar" role="button" tabindex="0" aria-label="Wagering progress. Tap for details." hidden>
+      <div class="bar-text"><span id="barLabel"></span><span id="barNumbers"></span></div>
+      <svg id="barSvg" viewBox="0 0 400 46" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+      <div id="barNext" class="bar-next"></div>
+    </section>
+
+    <main class="stage">
+      <div id="fsBanner" class="fs-banner" hidden></div>
+      <div class="frame">
+        <div id="reels" class="reels"></div>
+        <svg id="lineSvg" class="lines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg>
+      </div>
+      <div id="winBox" class="winbox"></div>
+    </main>
+
+    <section class="controls">
+      <div class="meters">
+        <div class="meter"><small id="balLabel">Promo credit</small><b id="balance">–</b></div>
+        <div class="meter"><small>Win</small><b id="win">–</b></div>
+        <div class="meter"><small>Total bet</small><b id="totalBet">–</b></div>
+      </div>
+      <div class="betrow">
+        <div class="stepper"><small>Lines</small><button data-step="lines" data-d="-1">−</button><b id="linesV"></b><button data-step="lines" data-d="1">+</button></div>
+        <div class="stepper"><small>Coins/line</small><button data-step="coins" data-d="-1">−</button><b id="coinsV"></b><button data-step="coins" data-d="1">+</button></div>
+        <div class="stepper"><small>Coin value</small><button data-step="cv" data-d="-1">−</button><b id="cvV"></b><button data-step="cv" data-d="1">+</button></div>
+      </div>
+      <div class="actions">
+        <button id="turboBtn" class="pill">TURBO</button>
+        <button id="autoBtn" class="pill">AUTO</button>
+        <button id="spinBtn" class="spin" aria-label="Spin">SPIN</button>
+        <button id="maxBtn" class="pill">BET MAX</button>
+        <button id="gambleBtn" class="pill gold" hidden>GAMBLE</button>
+        <button id="cashBtn" class="pill gold" hidden>CASH OUT</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="gamble" class="overlay" hidden>
+    <div class="panel gamble">
+      <h2>Gamble</h2>
+      <p>Stake <b id="gStake"></b> · Colour pays x2 · Suit pays x4</p>
+      <div id="gCard" class="card back"></div>
+      <div class="grow"><button data-g="colour:red" class="red">RED</button><button data-g="colour:black" class="black">BLACK</button></div>
+      <div class="grow suits"><button data-g="suit:hearts" class="red">♥</button><button data-g="suit:diamonds" class="red">♦</button><button data-g="suit:clubs" class="black">♣</button><button data-g="suit:spades" class="black">♠</button></div>
+      <p id="gMsg" class="gmsg"></p>
+      <button id="gCollect" class="pill gold wide">COLLECT</button>
+    </div>
+  </div>
+
+  <div id="modal" class="overlay" hidden><div class="panel"><div id="modalBody"></div><button id="modalClose" class="pill wide">CLOSE</button></div></div>
+  <div id="pin" class="overlay solid" hidden>
+    <div class="panel pinpanel">
+      <img class="logo-img big" src="./art/logo.webp" alt="Jungle Throne" />
+      <p>Enter your 4-digit PIN</p>
+      <div id="pinDots" class="pindots"><i></i><i></i><i></i><i></i></div>
+      <div class="pinpad"></div>
+      <p id="pinMsg" class="gmsg"></p>
+    </div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+  <canvas id="fx" class="fx"></canvas>
+</body>
+</html>
