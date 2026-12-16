@@ -112,9 +112,9 @@ const { rig, textures } = await loadWolf('./assets/');
 // symbol hierarchy (QB carry-over a): the pig is the premium symbol (bigger, gold glow); low pays sit smaller and a touch darker
 /* v19 (QB v18 item 5: 'all symbols the same size on the same pale tile'): the four characters fill and break out of a deep-coloured,
    gold-framed tile; the food sits smaller on pale plain tiles */
-const TIER = { P: { s: 1.24, glow: 0xffc850, ga: 0.62 }, S: { s: 1.22 }, G: { s: 1.22 }, R: { s: 1.22 }, E: { s: 0.76 }, H: { s: 0.76 },
-  B: { s: 0.74, tint: 0xe4e4e4 }, A: { s: 0.74, tint: 0xe4e4e4 }, C: { s: 0.74, tint: 0xe4e4e4 }, X: { s: 1.22, glow: 0xffc26a, ga: 0.6 },
-  K: { s: 1.06, glow: 0xff6a50, ga: 0.45 } };
+const TIER = { P: { s: 0.88, glow: 0xffc850, ga: 0.62 }, S: { s: 0.87 }, G: { s: 0.87 }, R: { s: 0.87 }, E: { s: 0.76 }, H: { s: 0.76 },
+  B: { s: 0.74, tint: 0xe4e4e4 }, A: { s: 0.74, tint: 0xe4e4e4 }, C: { s: 0.74, tint: 0xe4e4e4 }, X: { s: 0.88, glow: 0xffc26a, ga: 0.6 },
+  K: { s: 0.86, glow: 0xff6a50, ga: 0.45 } };   /* 16 Dec (Dave): characters, house and sausage were 1.22-1.24 / 1.06 and spilled over neighbouring cells; now they fit inside their own cell */
 // pre-rendered soft glows, one per symbol (no per-sprite filters at run time)
 const glowTex = {};
 for (const [l, t] of Object.entries(symTex)) {
