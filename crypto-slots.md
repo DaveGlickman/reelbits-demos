@@ -2,7 +2,7 @@
 
 Last updated: 28 November 2026
 
-A crypto slot, often called a Bitcoin slot, is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes eleven slots built for fiat and crypto play, all with free demos.
+A crypto slot, often called a Bitcoin slot, is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes twelve slots built for fiat and crypto play, all with free demos.
 
 ## What is a crypto slot?
 A crypto slot is a normal online slot with a crypto balance. The game, its RTP and its max win are set by the studio. What changes is the cashier: deposits and withdrawals move over a blockchain instead of a card network.
@@ -19,6 +19,7 @@ A crypto slot is a normal online slot with a crypto balance. The game, its RTP a
 - [Bad Fortune](https://reelbit.io/bad-fortune/): A broken fortune-telling machine sits beside the reels and deals only bad luck, and her bad luck pays. When a face-down card lands she turns it over: lightning leaves a wild with a multiplier, a falling piano turns the whole reel wild, and a black cat leaves wild paw prints. Friday the 13th gives 13 spins with lightning that stays on the reels, and Seven Years' Bad Luck gives 7 spins with piano reels that stay wild, with wins up to 25,000x. (5x4 slot with 40 lines; Fortune cards leave wilds and multipliers; Friday the 13th and Seven Years' Bad Luck bonuses; Max win 25,000x; RTP 96.50%)
 - [Fowl Mouth](https://reelbit.io/fowl-mouth/): A swearing parrot, a vicar and a presenter share the room, and every win makes the parrot swear: the swear lands on the winning square as a multiplier from x2 to x100 and climbs when sworn at again. Winners smash, new china drops in, and every smashed square drops a coin into the swear jar. Fill the jar and it smashes into a bonus: Vicar's Tea, where the squares and the jar stay, or Live on Air, where the parrot gets onto daytime television. Nine ways to play, with wins up to 50,000x. (5x4 slot with 1,024 ways; A swearing parrot; swears land as multipliers; Smash the jar for the Vicar's Tea and Live on Air bonuses; Max win 50,000x; RTP 96.50%)
 - [Mummy King](https://reelbit.io/mummy-king/): A grumpy old king is trying to sleep in his coffin beside the reels, and every win disturbs him. Coffins on the reels always open, into a cash prize, a Seal, dust or a deeper coffin worth more. Three Seals start Wake the King: each Seal found there moves him a step closer to climbing out and stamping at the reels, with every win multiplied by up to x30 and wins up to 30,000x. (5x4 slot with 20 lines; Coffins open into cash, Seals or deeper coffins; Wake the King free spins with multipliers up to x30; Max win 30,000x; RTP 96.50%)
+- [Till Debt Do Us Part](https://reelbit.io/till-debt/): A wedding has gone badly wrong. After every win the bride saws the winning pictures in half with a chainsaw; each half counts, and every cut raises the Lawyers' Bill, which multiplies the win. The groom grabs halves and turns them into wilds. Free spins rounds keep the bill climbing, with wins up to 30,000x. (5x4 slot with 1,024 ways; Winning pictures are sawn in half and then count double; Every cut raises the multiplier on the win; Max win 30,000x; RTP 96.50%)
 
 ## FAQ
 ### What are crypto slots?
@@ -34,10 +35,10 @@ That depends on the casino, not the game. Bitcoin, Ethereum, Litecoin and stable
 A slot's fairness comes from its maths model and its published RTP, not from the currency. Check the RTP in the game's rules page and check that the casino holds a gambling licence before you play.
 
 ### What RTP do Reelbit slots have?
-Storm Wheel, Book of Sekhara, Zoonatics, Harbour Haul and Comet Charmers each come in two RTP versions, from 94.00% to 96.65% depending on the game and the version the operator picks. Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune, Fowl Mouth and Mummy King have an RTP of 96.50%.
+Storm Wheel, Book of Sekhara, Zoonatics, Harbour Haul and Comet Charmers each come in two RTP versions, from 94.00% to 96.65% depending on the game and the version the operator picks. Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune, Fowl Mouth, Mummy King and Till Debt Do Us Part have an RTP of 96.50%.
 
 ### What is the biggest max win on a Reelbit slot?
-Grill Sergeant and Fowl Mouth have the highest max win at 50,000x the play amount, then Mummy King at 30,000x, Big Fat Wolf and Bad Fortune at 25,000x and Felony Beach at 20,000x. Harbour Haul goes up to 10,000x, Storm Wheel to 8,000x, and Book of Sekhara, Zoonatics and Comet Charmers to 5,000x.
+Grill Sergeant and Fowl Mouth have the highest max win at 50,000x the play amount, then Mummy King and Till Debt Do Us Part at 30,000x, Big Fat Wolf and Bad Fortune at 25,000x and Felony Beach at 20,000x. Harbour Haul goes up to 10,000x, Storm Wheel to 8,000x, and Book of Sekhara, Zoonatics and Comet Charmers to 5,000x.
 
 ### Can I play Reelbit slots for free?
 Yes. Every slot on this page has a free play-money demo that runs in your browser. No sign-up, no deposit and no crypto wallet needed.
