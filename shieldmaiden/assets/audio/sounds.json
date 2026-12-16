@@ -1,0 +1,170 @@
+{
+ "amb_fire": {
+  "file": "amb_fire.mp3",
+  "loop": true,
+  "gain": 0.55,
+  "dur": 14.0
+ },
+ "amb_wind": {
+  "file": "amb_wind.mp3",
+  "loop": true,
+  "gain": 0.35,
+  "dur": 16.0
+ },
+ "anticipation": {
+  "file": "anticipation.mp3",
+  "loop": false,
+  "gain": 0.8,
+  "dur": 1.979
+ },
+ "axe_chop": {
+  "file": "axe_chop.mp3",
+  "loop": false,
+  "gain": 1.0,
+  "dur": 0.741
+ },
+ "banner_slam": {
+  "file": "banner_slam.mp3",
+  "loop": false,
+  "gain": 0.85,
+  "dur": 0.949
+ },
+ "click": {
+  "file": "click.mp3",
+  "loop": false,
+  "gain": 0.6,
+  "dur": 0.217
+ },
+ "coin_tick": {
+  "file": "coin_tick.mp3",
+  "loop": true,
+  "gain": 0.5,
+  "dur": 1.0
+ },
+ "fire_whoosh": {
+  "file": "fire_whoosh.mp3",
+  "loop": false,
+  "gain": 0.85,
+  "dur": 2.187
+ },
+ "grid_grow": {
+  "file": "grid_grow.mp3",
+  "loop": false,
+  "gain": 0.8,
+  "dur": 2.19
+ },
+ "ground_strike": {
+  "file": "ground_strike.mp3",
+  "loop": false,
+  "gain": 1.0,
+  "dur": 2.178
+ },
+ "music_base": {
+  "file": "music_base.mp3",
+  "loop": true,
+  "gain": 0.55,
+  "dur": 49.389
+ },
+ "music_bonus": {
+  "file": "music_bonus.mp3",
+  "loop": true,
+  "gain": 0.6,
+  "dur": 29.35
+ },
+ "raven_caw": {
+  "file": "raven_caw.mp3",
+  "loop": false,
+  "gain": 0.8,
+  "dur": 1.701
+ },
+ "reel_spin": {
+  "file": "reel_spin.mp3",
+  "loop": true,
+  "gain": 0.45,
+  "dur": 2.044
+ },
+ "reel_stop": {
+  "file": "reel_stop1.mp3",
+  "loop": false,
+  "gain": 0.7,
+  "dur": 0.372
+ },
+ "reel_stop1": {
+  "file": "reel_stop1.mp3",
+  "loop": false,
+  "gain": 0.7,
+  "dur": 0.372
+ },
+ "reel_stop2": {
+  "file": "reel_stop2.mp3",
+  "loop": false,
+  "gain": 0.7,
+  "dur": 0.391
+ },
+ "reel_stop3": {
+  "file": "reel_stop3.mp3",
+  "loop": false,
+  "gain": 0.7,
+  "dur": 0.354
+ },
+ "reel_stop4": {
+  "file": "reel_stop4.mp3",
+  "loop": false,
+  "gain": 0.7,
+  "dur": 0.403
+ },
+ "reel_stop5": {
+  "file": "reel_stop5.mp3",
+  "loop": false,
+  "gain": 0.7,
+  "dur": 0.345
+ },
+ "rune_hum": {
+  "file": "rune_hum.mp3",
+  "loop": true,
+  "gain": 0.35,
+  "dur": 4.0
+ },
+ "rune_light": {
+  "file": "rune_light.mp3",
+  "loop": false,
+  "gain": 0.75,
+  "dur": 2.007
+ },
+ "shield_thump": {
+  "file": "shield_thump.mp3",
+  "loop": false,
+  "gain": 0.85,
+  "dur": 1.143
+ },
+ "total_win": {
+  "file": "total_win.mp3",
+  "loop": false,
+  "gain": 0.95,
+  "dur": 4.78
+ },
+ "war_horn": {
+  "file": "war_horn.mp3",
+  "loop": false,
+  "gain": 0.85,
+  "dur": 2.821
+ },
+ "win_big": {
+  "file": "win_big.mp3",
+  "loop": false,
+  "gain": 0.9,
+  "dur": 3.156
+ },
+ "win_medium": {
+  "file": "win_medium.mp3",
+  "loop": false,
+  "gain": 0.8,
+  "dur": 1.008
+ },
+ "win_small": {
+  "file": "win_small.mp3",
+  "loop": false,
+  "gain": 0.9,
+  "dur": 0.885
+ }
+}

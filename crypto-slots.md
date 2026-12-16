@@ -2,7 +2,7 @@
 
 Last updated: 28 November 2026
 
-A crypto slot, often called a Bitcoin slot, is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes fourteen slots built for fiat and crypto play, all with free demos.
+A crypto slot, often called a Bitcoin slot, is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes fifteen slots built for fiat and crypto play, all with free demos.
 
 ## What is a crypto slot?
 A crypto slot is a normal online slot with a crypto balance. The game, its RTP and its max win are set by the studio. What changes is the cashier: deposits and withdrawals move over a blockchain instead of a card network.
@@ -22,6 +22,7 @@ A crypto slot is a normal online slot with a crypto balance. The game, its RTP a
 - [Till Debt Do Us Part](https://reelbit.io/till-debt/): A wedding has gone badly wrong. After every win the bride saws the winning pictures in half with a chainsaw; each half counts, and every cut raises the Lawyers' Bill, which multiplies the win. The groom grabs halves and turns them into wilds. Free spins rounds keep the bill climbing, with wins up to 30,000x. (5x4 slot with 1,024 ways; Winning pictures are sawn in half and then count double; Every cut raises the multiplier on the win; Max win 30,000x; RTP 96.50%)
 - [Well Cooked](https://reelbit.io/well-cooked/): A nervous cook and his scruffy cat run a basement lab. Three timers start THE BATCH: the shelves pour jars of potion, each worth 1x to 1,000x, into a glass tube, and rings on the tube light at 6, 9, 12, 14 and 15 jars to multiply the whole batch, up to x50 for a full tube. Three cooking styles and four batches to buy, with wins up to 50,000x. (5x3 slot with 20 lines; THE BATCH: jars of potion fill a glass tube; Rings on the tube multiply the whole batch up to x50; Max win 50,000x; RTP 96.50%)
 - [Pong Star](https://reelbit.io/pong-star/): Beer pong at the office party. Three balls on the reels start Game On: every ball is a throw at her cups, each sink pays and lifts the line multiplier, and clearing the table wins the last cup prize. After Party moves up to the rooftop with ten cups, with wins up to 50,000x. (5x3 slot with 20 lines; Beer pong bonus: every ball on the reels is a throw; Sinking cups climbs the line multiplier; Max win 50,000x; RTP 96.50%)
+- [Shieldmaiden](https://reelbit.io/shieldmaiden/): A shieldmaiden guards the valley. Three rune stones start The Elder's Runes: she strikes the ground, fire burns the valley away into the elder's hall, and every rune stone lights the next rune and adds a free spin. Two and four runes open a 5th and 6th row; light all five and The Elder's Blessing multiplies the bonus x10, with wins up to 50,000x. (5x4 ways slot, 1,024 ways; Rune stones light the elder's five runes; Bonus grows to 6 rows and 7,776 ways; all five lit is x10; Max win 50,000x; RTP 96.50%)
 
 ## FAQ
 ### What are crypto slots?
@@ -37,10 +38,10 @@ That depends on the casino, not the game. Bitcoin, Ethereum, Litecoin and stable
 A slot's fairness comes from its maths model and its published RTP, not from the currency. Check the RTP in the game's rules page and check that the casino holds a gambling licence before you play.
 
 ### What RTP do Reelbit slots have?
-Storm Wheel, Book of Sekhara, Zoonatics, Harbour Haul and Comet Charmers each come in two RTP versions, from 94.00% to 96.65% depending on the game and the version the operator picks. Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune, Fowl Mouth, Mummy King, Till Debt Do Us Part, Well Cooked and Pong Star have an RTP of 96.50%.
+Storm Wheel, Book of Sekhara, Zoonatics, Harbour Haul and Comet Charmers each come in two RTP versions, from 94.00% to 96.65% depending on the game and the version the operator picks. Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune, Fowl Mouth, Mummy King, Till Debt Do Us Part, Well Cooked, Pong Star and Shieldmaiden have an RTP of 96.50%.
 
 ### What is the biggest max win on a Reelbit slot?
-Grill Sergeant, Fowl Mouth, Well Cooked and Pong Star have the highest max win at 50,000x the play amount, then Mummy King and Till Debt Do Us Part at 30,000x, Big Fat Wolf and Bad Fortune at 25,000x and Felony Beach at 20,000x. Harbour Haul goes up to 10,000x, Storm Wheel to 8,000x, and Book of Sekhara, Zoonatics and Comet Charmers to 5,000x.
+Grill Sergeant, Fowl Mouth, Well Cooked, Pong Star and Shieldmaiden have the highest max win at 50,000x the play amount, then Mummy King and Till Debt Do Us Part at 30,000x, Big Fat Wolf and Bad Fortune at 25,000x and Felony Beach at 20,000x. Harbour Haul goes up to 10,000x, Storm Wheel to 8,000x, and Book of Sekhara, Zoonatics and Comet Charmers to 5,000x.
 
 ### Can I play Reelbit slots for free?
 Yes. Every slot on this page has a free play-money demo that runs in your browser. No sign-up, no deposit and no crypto wallet needed.

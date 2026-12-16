@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<script src="./demo-rgs.js"></script>
+<title>SHIELDMAIDEN</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: Cinzel; src: url(./assets/ui/Cinzel.ttf); font-weight: 400 900; font-display: block; }
+  html, body { margin: 0; height: 100%; background: #0d0f14; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  canvas { display: block; position: absolute; inset: 0; touch-action: none; }
+  /* the loading card: the painted hall with both characters; title, max win and the bar sit in its stone plaque */
+  #load { position: absolute; inset: 0; z-index: 2; overflow: hidden; background: #120c08; transition: opacity .35s; font-family: Cinzel; font-weight: 900; color: #fff; }
+  #load .bg { position: absolute; inset: -40px; background: url(./assets/ui/load.webp) center / cover; filter: blur(18px) brightness(.45); }
+  #load .card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); aspect-ratio: 16 / 9; background: url(./assets/ui/load.webp) center / 100% 100%; }
+  #load .plq { position: absolute; left: 17%; right: 17%; top: 75.5%; height: 17%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9cqw; container-type: size; }
+  #load h1 { margin: 0; font-size: 34cqh; letter-spacing: .06em; color: #ffd27a; text-shadow: 0 .6cqh 0 #3a1a04, 0 0 3cqh #000; line-height: 1; }
+  #load p { margin: 0; font-size: 15cqh; letter-spacing: .08em; color: #f3e2c0; text-shadow: 0 .5cqh 0 #000; line-height: 1; }
+  #load .bar { width: 70%; height: 9cqh; border: .9cqh solid #2a1a0c; border-radius: 99px; background: #1b1f28; overflow: hidden; box-sizing: border-box; }
+  #load .bar i { display: block; height: 100%; width: 0; background: #f0a03a; transition: width .2s; }
+  #load .msg { display: none; font-size: 14cqh; color: #ffd36a; text-align: center; }
+  #load.err .msg { display: block; } #load.err .bar, #load.err p { display: none; }
+  #load.off { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="load"><div class="bg"></div><div class="card"><div class="plq"><h1>SHIELDMAIDEN</h1><p>WIN UP TO 50,000X</p><div class="bar"><i></i></div><div class="msg"></div></div></div></div>
+<script>
+  (function () {   // landscape: cover the screen; portrait: crop to the two characters (about the middle 64% of the picture)
+    var c = document.querySelector('#load .card');
+    function fit() { var W = innerWidth, H = innerHeight, w = H > W * 1.05 ? W / 0.64 : Math.max(W, H * 16 / 9); c.style.width = w + 'px'; c.style.left = (H > W * 1.05 ? W / 2 + w * 0.02 : W / 2) + 'px'; }
+    fit(); addEventListener('resize', fit);
+  })();
+  window.__progress = function (v) { document.querySelector('#load .bar i').style.width = Math.round(v * 100) + '%'; };
+  window.__loadmsg = function (m) { var L = document.getElementById('load'); if (!L) return; L.classList.add('err'); L.querySelector('.msg').textContent = m; };
+  window.__loaded = function () { var L = document.getElementById('load'); L.classList.add('off'); setTimeout(function () { L.remove(); }, 400); };
+</script>
+<script type="module" src="./slot.js"></script>
+</body>
+</html>

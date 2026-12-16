@@ -2,7 +2,7 @@
 
 Last updated: 29 November 2026
 
-Reelbit publishes 48 casino games: 14 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune, Fowl Mouth, Mummy King, Till Debt Do Us Part, Well Cooked and Pong Star are 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
+Reelbit publishes 49 casino games: 15 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune, Fowl Mouth, Mummy King, Till Debt Do Us Part, Well Cooked, Pong Star and Shieldmaiden are 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
 
 | Game | Type | RTP | Max win | Features |
 |---|---|---|---|---|
@@ -22,6 +22,7 @@ Reelbit publishes 48 casino games: 14 slots, 33 burst games and 1 craps table ga
 | [Fowl Mouth](https://reelbit.io/fowl-mouth/) | Slot | 96.50% | 50,000x | 5x4 slot with 1,024 ways; A swearing parrot; swears land as multipliers; Smash the jar for the Vicar's Tea and Live on Air bonuses |
 | [Well Cooked](https://reelbit.io/well-cooked/) | Slot | 96.50% | 50,000x | 5x3 slot with 20 lines; THE BATCH: jars of potion fill a glass tube; Rings on the tube multiply the whole batch up to x50 |
 | [Pong Star](https://reelbit.io/pong-star/) | Slot | 96.50% | 50,000x | 5x3 slot with 20 lines; Beer pong bonus: every ball on the reels is a throw; Sinking cups climbs the line multiplier |
+| [Shieldmaiden](https://reelbit.io/shieldmaiden/) | Slot | 96.50% | 50,000x | 5x4 ways slot, 1,024 ways; Rune stones light the elder's five runes; Bonus grows to 6 rows and 7,776 ways; all five lit is x10 |
 | [Mummy King](https://reelbit.io/mummy-king/) | Slot | 96.50% | 30,000x | 5x4 slot with 20 lines; Coffins open into cash, Seals or deeper coffins; Wake the King free spins with multipliers up to x30 |
 | [Till Debt Do Us Part](https://reelbit.io/till-debt/) | Slot | 96.50% | 30,000x | 5x4 slot with 1,024 ways; Winning pictures are sawn in half and then count double; Every cut raises the multiplier on the win |
 | [Big Fat Wolf](https://reelbit.io/big-fat-wolf/) | Slot | 96.50% | 25,000x | 6x5 tumble slot; Wolf grows to x10; Granny's Bed ladder |
