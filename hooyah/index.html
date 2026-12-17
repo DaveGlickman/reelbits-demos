@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<script src="./demo-rgs.js"></script>
+<title>HOOYAH!</title>
+<link rel="icon" href="data:,">
+<style>
+  @font-face { font-family: Stencil; src: url(./assets/BigShouldersStencil.ttf); font-weight: 100 900; font-display: block; }
+  html, body { margin: 0; height: 100%; background: #05070d; overflow: hidden; touch-action: none; user-select: none; }
+  #bg { position: absolute; object-fit: fill; pointer-events: none; }
+  canvas { display: block; position: absolute; inset: 0; }
+</style>
+<script type="importmap">{ "imports": { "pixi.js": "./pixi.min.mjs" } }</script>
+</head>
+<body>
+<video id="bg" muted loop playsinline preload="auto"></video>
+<script type="module" src="./play.js"></script>
+</body>
+</html>
