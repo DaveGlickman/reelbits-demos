@@ -1,0 +1,422 @@
+{
+"sym_G": [
+262,
+300,
+"sym/G.webp"
+],
+"sym_H": [
+300,
+284,
+"sym/H.webp"
+],
+"sym_P": [
+300,
+291,
+"sym/P.webp"
+],
+"sym_F": [
+300,
+300,
+"sym/F.webp"
+],
+"sym_O": [
+298,
+300,
+"sym/O.webp"
+],
+"sym_B": [
+299,
+300,
+"sym/B.webp"
+],
+"sym_S": [
+300,
+300,
+"sym/S.webp"
+],
+"sym_W": [
+293,
+300,
+"sym/W.webp"
+],
+"sym_X": [
+294,
+300,
+"sym/X.webp"
+],
+"sloth_open": [
+1022,
+1300,
+"sloth/open.webp"
+],
+"sloth_blink": [
+1022,
+1300,
+"sloth/blink.webp"
+],
+"sloth_wired": [
+1022,
+1300,
+"sloth/wired.webp"
+],
+"sloth_bite": [
+1022,
+1300,
+"sloth/bite.webp"
+],
+"sloth_chair": [
+1022,
+1300,
+"sloth/chair.webp"
+],
+"room_night": [
+3456,
+2304,
+"room/night.webp"
+],
+"room_warm": [
+3456,
+2304,
+"room/warm.webp"
+],
+"room_gold": [
+3456,
+2304,
+"room/gold.webp"
+],
+"fb_tl": [
+542,
+562,
+"frame/bar_tl.webp"
+],
+"fb_tr": [
+370,
+562,
+"frame/bar_tr.webp"
+],
+"fb_bl": [
+372,
+340,
+"frame/bar_bl.webp"
+],
+"fb_br": [
+370,
+340,
+"frame/bar_br.webp"
+],
+"fb_top": [
+342,
+219,
+"frame/bar_top.webp"
+],
+"fb_bottom": [
+345,
+219,
+"frame/bar_bottom.webp"
+],
+"fb_left": [
+211,
+352,
+"frame/bar_left.webp"
+],
+"fb_right": [
+212,
+352,
+"frame/bar_right.webp"
+],
+"frame_inner": [
+160,
+160,
+"frame/inner.webp"
+],
+"meter": [
+470,
+1200,
+"meter/meter.webp"
+],
+"tray_cup": [
+260,
+260,
+"frame/tray_cup.webp"
+],
+"ring_1": [
+212,
+220,
+"meter/ring_1.webp"
+],
+"ring_2": [
+208,
+220,
+"meter/ring_2.webp"
+],
+"ring_3": [
+208,
+220,
+"meter/ring_3.webp"
+],
+"ring_4": [
+209,
+220,
+"meter/ring_4.webp"
+],
+"ring_5": [
+214,
+220,
+"meter/ring_5.webp"
+],
+"bar_info": [
+243,
+260,
+"bar/info.webp"
+],
+"bar_plus": [
+238,
+260,
+"bar/plus.webp"
+],
+"bar_auto": [
+246,
+260,
+"bar/auto.webp"
+],
+"bar_turbo": [
+235,
+260,
+"bar/turbo.webp"
+],
+"bar_plaque_2": [
+900,
+236,
+"bar/plaque_2.webp"
+],
+"bar_minus": [
+238,
+260,
+"bar/minus.webp"
+],
+"bar_plaque_3": [
+764,
+260,
+"bar/plaque_3.webp"
+],
+"bar_menu": [
+244,
+260,
+"bar/menu.webp"
+],
+"bar_plaque_1": [
+900,
+215,
+"bar/plaque_1.webp"
+],
+"bar_spin_down": [
+673,
+635,
+"bar/spin_down.webp"
+],
+"bar_spin": [
+648,
+663,
+"bar/spin.webp"
+],
+"bar_strip_tile": [
+256,
+356,
+"bar/strip_tile.webp"
+],
+"moth_01": [
+200,
+200,
+"moth/moth_01.webp"
+],
+"moth_02": [
+200,
+200,
+"moth/moth_02.webp"
+],
+"moth_03": [
+200,
+200,
+"moth/moth_03.webp"
+],
+"moth_04": [
+200,
+200,
+"moth/moth_04.webp"
+],
+"moth_05": [
+200,
+200,
+"moth/moth_05.webp"
+],
+"moth_06": [
+200,
+200,
+"moth/moth_06.webp"
+],
+"moth_07": [
+200,
+200,
+"moth/moth_07.webp"
+],
+"moth_08": [
+200,
+200,
+"moth/moth_08.webp"
+],
+"moth_09": [
+200,
+200,
+"moth/moth_09.webp"
+],
+"moth_10": [
+200,
+200,
+"moth/moth_10.webp"
+],
+"moth_11": [
+200,
+200,
+"moth/moth_11.webp"
+],
+"moth_12": [
+200,
+200,
+"moth/moth_12.webp"
+],
+"mouse_01": [
+200,
+200,
+"mouse/mouse_01.webp"
+],
+"mouse_02": [
+200,
+200,
+"mouse/mouse_02.webp"
+],
+"mouse_03": [
+200,
+200,
+"mouse/mouse_03.webp"
+],
+"mouse_04": [
+200,
+200,
+"mouse/mouse_04.webp"
+],
+"mouse_05": [
+200,
+200,
+"mouse/mouse_05.webp"
+],
+"mouse_06": [
+200,
+200,
+"mouse/mouse_06.webp"
+],
+"mouse_07": [
+200,
+200,
+"mouse/mouse_07.webp"
+],
+"mouse_08": [
+200,
+200,
+"mouse/mouse_08.webp"
+],
+"mouse_09": [
+200,
+200,
+"mouse/mouse_09.webp"
+],
+"mouse_10": [
+200,
+200,
+"mouse/mouse_10.webp"
+],
+"mouse_11": [
+200,
+200,
+"mouse/mouse_11.webp"
+],
+"mouse_12": [
+200,
+200,
+"mouse/mouse_12.webp"
+],
+"logo": [
+900,
+632,
+"ui/logo.webp"
+],
+"tiers_mega": [
+744,
+540,
+"tiers/mega.webp"
+],
+"tiers_big": [
+715,
+500,
+"tiers/big.webp"
+],
+"tiers_rush": [
+750,
+510,
+"tiers/rush.webp"
+],
+"tiers_nice": [
+701,
+471,
+"tiers/nice.webp"
+],
+"buy_feast": [
+388,
+737,
+"buy/feast.webp"
+],
+"buy_dip": [
+381,
+737,
+"buy/dip.webp"
+],
+"buy_meltdown": [
+389,
+737,
+"buy/meltdown.webp"
+],
+"buy_wired": [
+378,
+737,
+"buy/wired.webp"
+],
+"ui_grand": [
+646,
+520,
+"ui/grand.webp"
+],
+"ui_switch_on": [
+301,
+162,
+"ui/switch_on.webp"
+],
+"ui_switch_off": [
+294,
+161,
+"ui/switch_off.webp"
+],
+"ui_panel": [
+800,
+433,
+"ui/panel.webp"
+],
+"ui_badge": [
+511,
+511,
+"ui/badge.webp"
+],
+"ui_close": [
+299,
+320,
+"ui/close.webp"
+]
+}

@@ -2,7 +2,7 @@
 
 Last updated: 29 November 2026
 
-Reelbit publishes 52 casino games: 18 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune, Fowl Mouth, Mummy King, Till Debt Do Us Part, Well Cooked, Pong Star and Shieldmaiden are 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
+Reelbit publishes 53 casino games: 19 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune, Fowl Mouth, Mummy King, Till Debt Do Us Part, Well Cooked, Pong Star and Shieldmaiden are 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
 
 | Game | Type | RTP | Max win | Features |
 |---|---|---|---|---|
@@ -24,6 +24,7 @@ Reelbit publishes 52 casino games: 18 slots, 33 burst games and 1 craps table ga
 | [Pong Star](https://reelbit.io/pong-star/) | Slot | 96.50% | 50,000x | 5x3 slot with 20 lines; Beer pong bonus: every ball on the reels is a throw; Sinking cups climbs the line multiplier |
 | [Shieldmaiden](https://reelbit.io/shieldmaiden/) | Slot | 96.50% | 50,000x | 5x4 ways slot, 1,024 ways; Rune stones light the elder's five runes; Bonus grows to 6 rows and 7,776 ways; all five lit is x10 |
 | [Miami Dice](https://reelbit.io/miami-dice/) | Slot | 96.50% | 50,000x | 6x5 pay-anywhere tumbling slot, 8 or more match; Wins raise police heat; heat events clear rows, drop dice and upgrade symbols; Dice on the reels multiply the spin win; three bonus rounds |
+| [Sugar High](https://reelbit.io/sugar-high/) | Slot | 96.50% | 20,000x | 6x5 cluster-pays tumbling slot, clusters of 5 or more; Winning tumbles fill a sugar meter that throws wilds and starts the feast; Free spins with a multiplier that never resets, up to x1000 |
 | [HOOYAH!](https://reelbit.io/hooyah/) | Slot | 96.50% | 25,000x | 6x4 ways slot with tumbles; Two operator wilds walk one reel left after every winning tumble; Extraction multiplies the whole Raid x2 to x50 |
 | [Jungle Throne](https://reelbit.io/jungle-throne/) | Slot | 96.10% | 2,748x | 5x3 slot, 9 lines; Rhino wild doubles every win it is in; 15 free spins with all wins x3, retriggers; Card gamble: colour x2, suit x4 |
 | [Mummy King](https://reelbit.io/mummy-king/) | Slot | 96.50% | 30,000x | 5x4 slot with 20 lines; Coffins open into cash, Seals or deeper coffins; Wake the King free spins with multipliers up to x30 |
