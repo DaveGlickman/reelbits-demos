@@ -1,0 +1,733 @@
+{
+ "game": "MIAMI DICE",
+ "money": "tenths of the base bet",
+ "pay": {
+  "A": [
+   12,
+   25,
+   50
+  ],
+  "B": [
+   6,
+   12,
+   25
+  ],
+  "C": [
+   5,
+   9,
+   18
+  ],
+  "D": [
+   3,
+   6,
+   12
+  ],
+  "e": [
+   2,
+   3,
+   4
+  ],
+  "f": [
+   1,
+   2,
+   4
+  ],
+  "g": [
+   1,
+   2,
+   4
+  ],
+  "h": [
+   1,
+   2,
+   3
+  ],
+  "i": [
+   1,
+   2,
+   3
+  ]
+ },
+ "spin": {
+  "BASE": {
+   "payScale": 0.4017,
+   "scN": {
+    "0": 73.6,
+    "1": 20,
+    "2": 5,
+    "3": 1.2,
+    "4": 0.27,
+    "5": 0.066,
+    "6": 0.04
+   },
+   "rv": {
+    "A": 2,
+    "B": 5,
+    "C": 6,
+    "D": 7,
+    "e": 15,
+    "f": 14,
+    "g": 13,
+    "h": 12,
+    "i": 11
+   },
+   "fill": [
+    {
+     "A": 2,
+     "B": 5,
+     "C": 6,
+     "D": 7,
+     "e": 15,
+     "f": 14,
+     "g": 13,
+     "h": 12,
+     "i": 11
+    }
+   ],
+   "fillS": 0.3,
+   "lam": [
+    8,
+    0.6,
+    0.5,
+    0.1,
+    0.15,
+    0.15
+   ],
+   "dice": [
+    34,
+    26,
+    17,
+    11,
+    7,
+    5
+   ],
+   "reroll": [
+    26,
+    22,
+    18,
+    14,
+    11,
+    9
+   ],
+   "rbTo": {
+    "A": 4,
+    "B": 3,
+    "C": 2,
+    "D": 1
+   },
+   "winX": 1
+  },
+  "HOT": {
+   "like": "BASE",
+   "winX": 2,
+   "scN": {
+    "0": 73.6,
+    "1": 20,
+    "2": 5,
+    "3": 1.2,
+    "4": 0.56599,
+    "5": 0.13835,
+    "6": 0.08385
+   },
+   "lam": [
+    8,
+    0.6,
+    0.5,
+    0.23,
+    0.15,
+    0.15
+   ],
+   "fillS": 0.6,
+   "scN0": {
+    "0": 73.6,
+    "1": 20,
+    "2": 5,
+    "3": 1.2,
+    "4": 0.54,
+    "5": 0.132,
+    "6": 0.08
+   },
+   "scNf": 1.048125
+  }
+ },
+ "bonus": {
+  "GETAWAY": {
+   "kind": "GETAWAY",
+   "scale": 0.27858,
+   "floor": 200,
+   "maxBlocks": 120,
+   "startHeat": 0,
+   "shortcut": false,
+   "block": [
+    {
+     "loot": 45,
+     "dice": 3,
+     "empty": 28,
+     "alley": 3,
+     "wash": 1.5,
+     "bridge": 1,
+     "patrol": 0,
+     "roadblock": 0,
+     "heli": 0
+    },
+    {
+     "loot": 42,
+     "dice": 3.5,
+     "empty": 26,
+     "alley": 3,
+     "wash": 1.5,
+     "bridge": 1,
+     "patrol": 20,
+     "roadblock": 0,
+     "heli": 0
+    },
+    {
+     "loot": 42,
+     "dice": 3.5,
+     "empty": 24,
+     "alley": 3,
+     "wash": 1.5,
+     "bridge": 1,
+     "patrol": 24,
+     "roadblock": 0,
+     "heli": 0
+    },
+    {
+     "loot": 40,
+     "dice": 4,
+     "empty": 22,
+     "alley": 3,
+     "wash": 1.5,
+     "bridge": 1,
+     "patrol": 19.2,
+     "roadblock": 21.2,
+     "heli": 0
+    },
+    {
+     "loot": 40,
+     "dice": 7,
+     "empty": 20,
+     "alley": 3,
+     "wash": 1.5,
+     "bridge": 1,
+     "patrol": 16,
+     "roadblock": 16,
+     "heli": 0
+    },
+    {
+     "loot": 40,
+     "dice": 9,
+     "empty": 18,
+     "alley": 3,
+     "wash": 1.5,
+     "bridge": 1,
+     "patrol": 9,
+     "roadblock": 9,
+     "heli": 9
+    }
+   ],
+   "loot": [
+    {
+     "4": 40,
+     "7": 30,
+     "15": 20,
+     "36": 8,
+     "73": 2
+    },
+    {
+     "4": 40,
+     "9": 30,
+     "18": 20,
+     "44": 8,
+     "88": 2
+    },
+    {
+     "7": 40,
+     "14": 30,
+     "28": 20,
+     "71": 8,
+     "143": 2
+    },
+    {
+     "10": 40,
+     "18": 30,
+     "36": 20,
+     "92": 8,
+     "185": 2
+    },
+    {
+     "17": 40,
+     "34": 30,
+     "67": 20,
+     "168": 8,
+     "336": 2,
+     "2000": 1
+    },
+    {
+     "19": 40,
+     "38": 30,
+     "77": 20,
+     "192": 8,
+     "385": 2,
+     "2000": 3
+    }
+   ],
+   "faces": [
+    [
+     30,
+     24,
+     18,
+     12,
+     9,
+     7
+    ],
+    [
+     28,
+     23,
+     18,
+     13,
+     10,
+     8
+    ],
+    [
+     26,
+     22,
+     18,
+     14,
+     11,
+     9
+    ],
+    [
+     22,
+     20,
+     18,
+     16,
+     13,
+     11
+    ],
+    [
+     14,
+     15,
+     16,
+     17,
+     18,
+     20
+    ],
+    [
+     10,
+     12,
+     15,
+     18,
+     21,
+     24
+    ]
+   ],
+   "forced": {
+    "alley": 5,
+    "wash": 3,
+    "bridge": 2
+   },
+   "startDice": 1,
+   "faceTilt": 1.00007
+  },
+  "HIGH_ROLLER": {
+   "like": "FREEWAY",
+   "faces": [
+    [
+     14,
+     15,
+     16,
+     17,
+     18,
+     20
+    ]
+   ],
+   "faceTilt": 0.72813,
+   "scale": 1.46,
+   "prize": {
+    "50": 22,
+    "100": 10,
+    "200": 5,
+    "500": 1.5,
+    "2500": 0.5,
+    "10000": 0.06
+   },
+   "floor": 250
+  },
+  "FREEWAY": {
+   "kind": "FREEWAY",
+   "scale": 1.49422,
+   "maxStretches": 40,
+   "prize": {
+    "10": 30,
+    "20": 30,
+    "50": 22,
+    "100": 10,
+    "200": 5,
+    "500": 1.5,
+    "2500": 0.35,
+    "10000": 0.14
+   },
+   "crash": [
+    0.2,
+    0.2,
+    0.2,
+    0.22,
+    0.24,
+    0.26,
+    0.28,
+    0.3
+   ],
+   "faces": [
+    [
+     24,
+     20,
+     18,
+     15,
+     12,
+     11
+    ]
+   ],
+   "faceTilt": 1.00703,
+   "floor": 100
+  },
+  "CHOP": {
+   "kind": "CHOP",
+   "scale": 0.5,
+   "floor": 150,
+   "open": 4,
+   "maxTries": 60,
+   "parts": [
+    {
+     "0": 42,
+     "1": 36,
+     "2": 16,
+     "3": 6
+    },
+    {
+     "0": 50,
+     "1": 32,
+     "2": 13,
+     "3": 5
+    },
+    {
+     "0": 60,
+     "1": 28,
+     "2": 9,
+     "3": 3
+    },
+    {
+     "0": 70,
+     "1": 22,
+     "2": 6,
+     "3": 2
+    }
+   ],
+   "value": {
+    "1": 40,
+    "2": 30,
+    "3": 15,
+    "5": 10,
+    "10": 6,
+    "20": 3.5,
+    "50": 1.17,
+    "100": 0.31,
+    "250": 0.073
+   },
+   "faces": [
+    30,
+    24,
+    18,
+    12,
+    9,
+    7
+   ],
+   "reroll": [
+    20,
+    18,
+    17,
+    16,
+    15,
+    14
+   ],
+   "nitro": 0.03,
+   "tow": 0.03,
+   "faceTilt": 0.95234
+  },
+  "CHOP_G": {
+   "like": "CHOP",
+   "faces": [
+    0,
+    20,
+    40,
+    40,
+    0,
+    0
+   ],
+   "reroll": [
+    0,
+    20,
+    40,
+    40,
+    0,
+    0
+   ],
+   "floor": 200,
+   "scale": 0.3,
+   "faceTilt": 0.875
+  },
+  "GETAWAY_G": {
+   "like": "GETAWAY",
+   "faces": [
+    [
+     6,
+     22,
+     30,
+     30,
+     10,
+     2
+    ],
+    [
+     6,
+     22,
+     30,
+     30,
+     10,
+     2
+    ],
+    [
+     6,
+     22,
+     30,
+     30,
+     10,
+     2
+    ],
+    [
+     6,
+     22,
+     30,
+     30,
+     10,
+     2
+    ],
+    [
+     6,
+     22,
+     30,
+     30,
+     10,
+     2
+    ],
+    [
+     6,
+     22,
+     30,
+     30,
+     10,
+     2
+    ]
+   ],
+   "floor": 300,
+   "startDice": 2,
+   "faceTilt": 0.60156,
+   "scale": 0.25,
+   "loot": [
+    {
+     "4": 40,
+     "7": 30,
+     "15": 20,
+     "36": 8,
+     "73": 2
+    },
+    {
+     "4": 40,
+     "9": 30,
+     "18": 20,
+     "44": 8,
+     "88": 2
+    },
+    {
+     "7": 40,
+     "14": 30,
+     "28": 20,
+     "71": 8,
+     "143": 2
+    },
+    {
+     "10": 40,
+     "18": 30,
+     "36": 20,
+     "92": 8,
+     "185": 2
+    },
+    {
+     "17": 40,
+     "34": 30,
+     "67": 20,
+     "168": 8,
+     "336": 2
+    },
+    {
+     "19": 40,
+     "38": 30,
+     "77": 20,
+     "192": 8,
+     "385": 2
+    }
+   ]
+  },
+  "HIGH_ROLLER_G": {
+   "like": "FREEWAY_G",
+   "faces": [
+    [
+     4,
+     14,
+     26,
+     32,
+     18,
+     6
+    ]
+   ],
+   "floor": 1000,
+   "prize": {
+    "50": 22,
+    "100": 10,
+    "200": 5,
+    "500": 1.5
+   },
+   "scale": 1.2,
+   "faceTilt": 0.8875
+  },
+  "FREEWAY_G": {
+   "like": "FREEWAY",
+   "faces": [
+    [
+     6,
+     22,
+     30,
+     30,
+     10,
+     2
+    ]
+   ],
+   "prize": {
+    "10": 30,
+    "20": 30,
+    "50": 22,
+    "100": 10,
+    "200": 5,
+    "500": 1.5
+   },
+   "floor": 400,
+   "faceTilt": 0.78438,
+   "scale": 1.46,
+   "crash": [
+    0.1,
+    0.12,
+    0.15,
+    0.18,
+    0.21,
+    0.24,
+    0.27,
+    0.3
+   ]
+  }
+ },
+ "modes": {
+  "BASE": {
+   "cost": 1,
+   "cap": 50000,
+   "kind": "spin",
+   "spin": "BASE",
+   "bonusFor": {
+    "CHOP": "CHOP",
+    "GETAWAY": "GETAWAY",
+    "FREEWAY": "FREEWAY"
+   },
+   "knob": "spin.BASE.payScale"
+  },
+  "HOT_STREAK": {
+   "cost": 2,
+   "cap": 50000,
+   "kind": "spin",
+   "spin": "HOT",
+   "bonusFor": {
+    "CHOP": "CHOP",
+    "GETAWAY": "GETAWAY",
+    "FREEWAY": "FREEWAY"
+   },
+   "knob": "spin.HOT.scN"
+  },
+  "CHOP_SHOP": {
+   "cost": 60,
+   "cap": 2295,
+   "kind": "bonus",
+   "bonus": "CHOP",
+   "bonusKind": "CHOP",
+   "knob": "bonus.CHOP.faceTilt",
+   "capFromBooks": true
+  },
+  "THE_GETAWAY": {
+   "cost": 100,
+   "cap": 13662,
+   "kind": "bonus",
+   "bonus": "GETAWAY",
+   "bonusKind": "GETAWAY",
+   "knob": "bonus.GETAWAY.faceTilt",
+   "capFromBooks": true
+  },
+  "FREEWAY": {
+   "cost": 250,
+   "cap": 50000,
+   "kind": "bonus",
+   "bonus": "FREEWAY",
+   "bonusKind": "FREEWAY",
+   "knob": "bonus.FREEWAY.faceTilt"
+  },
+  "HIGH_ROLLER": {
+   "cost": 500,
+   "cap": 50000,
+   "kind": "bonus",
+   "bonus": "HIGH_ROLLER",
+   "bonusKind": "FREEWAY",
+   "knob": "bonus.HIGH_ROLLER.faceTilt"
+  },
+  "CHOP_SHOP_GENTLE": {
+   "cost": 60,
+   "cap": 1761,
+   "kind": "bonus",
+   "bonus": "CHOP_G",
+   "bonusKind": "CHOP",
+   "knob": "bonus.CHOP_G.faceTilt",
+   "capFromBooks": true
+  },
+  "THE_GETAWAY_GENTLE": {
+   "cost": 100,
+   "cap": 3616,
+   "kind": "bonus",
+   "bonus": "GETAWAY_G",
+   "bonusKind": "GETAWAY",
+   "knob": "bonus.GETAWAY_G.faceTilt",
+   "capFromBooks": true
+  },
+  "FREEWAY_GENTLE": {
+   "cost": 250,
+   "cap": 13359,
+   "kind": "bonus",
+   "bonus": "FREEWAY_G",
+   "bonusKind": "FREEWAY",
+   "knob": "bonus.FREEWAY_G.faceTilt",
+   "capFromBooks": true
+  },
+  "HIGH_ROLLER_GENTLE": {
+   "cost": 500,
+   "cap": 13620,
+   "kind": "bonus",
+   "bonus": "HIGH_ROLLER_G",
+   "bonusKind": "FREEWAY",
+   "knob": "bonus.HIGH_ROLLER_G.faceTilt",
+   "capFromBooks": true
+  }
+ }
+}

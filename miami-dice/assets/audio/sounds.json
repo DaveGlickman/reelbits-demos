@@ -1,0 +1,152 @@
+{
+ "click": {
+  "file": "click.m4a",
+  "loop": false,
+  "gain": 0.5,
+  "dur": 0.12
+ },
+ "tap": {
+  "file": "tap.m4a",
+  "loop": false,
+  "gain": 0.45,
+  "dur": 0.08
+ },
+ "reelstop1": {
+  "file": "reelstop1.m4a",
+  "loop": false,
+  "gain": 0.7,
+  "dur": 0.11
+ },
+ "reelstop2": {
+  "file": "reelstop2.m4a",
+  "loop": false,
+  "gain": 0.7,
+  "dur": 0.111
+ },
+ "reelstop3": {
+  "file": "reelstop3.m4a",
+  "loop": false,
+  "gain": 0.7,
+  "dur": 0.114
+ },
+ "reelstop4": {
+  "file": "reelstop4.m4a",
+  "loop": false,
+  "gain": 0.7,
+  "dur": 0.115
+ },
+ "reelstop5": {
+  "file": "reelstop5.m4a",
+  "loop": false,
+  "gain": 0.7,
+  "dur": 0.107
+ },
+ "win_line": {
+  "file": "win_line.m4a",
+  "loop": false,
+  "gain": 0.8,
+  "dur": 0.341
+ },
+ "win_nice": {
+  "file": "win_nice.m4a",
+  "loop": false,
+  "gain": 0.85,
+  "dur": 0.682
+ },
+ "win_big": {
+  "file": "win_big.m4a",
+  "loop": false,
+  "gain": 0.95,
+  "dur": 1.822
+ },
+ "win_mega": {
+  "file": "win_mega.m4a",
+  "loop": false,
+  "gain": 1.0,
+  "dur": 3.644
+ },
+ "rollup": {
+  "file": "rollup.m4a",
+  "loop": true,
+  "gain": 0.5,
+  "dur": 1.3
+ },
+ "total": {
+  "file": "total.m4a",
+  "loop": false,
+  "gain": 0.9,
+  "dur": 1.19
+ },
+ "trigger": {
+  "file": "trigger.m4a",
+  "loop": false,
+  "gain": 0.95,
+  "dur": 0.818
+ },
+ "anticip": {
+  "file": "anticip.m4a",
+  "loop": false,
+  "gain": 0.8,
+  "dur": 1.154
+ },
+ "drop": {
+  "file": "drop.m4a",
+  "loop": false,
+  "gain": 0.8,
+  "dur": 0.249
+ },
+ "reelspin": {
+  "file": "reelspin.m4a",
+  "loop": true,
+  "gain": 0.45,
+  "dur": 3.042
+ },
+ "music_base": {
+  "file": "music_base.m4a",
+  "loop": true,
+  "gain": 0.55,
+  "dur": 40.403
+ },
+ "music_heat": {
+  "file": "music_heat.m4a",
+  "loop": true,
+  "gain": 0.55,
+  "dur": 51.2
+ },
+ "waves": {
+  "file": "waves.m4a",
+  "loop": true,
+  "gain": 0.5,
+  "dur": 15.999
+ },
+ "chopper": {
+  "file": "chopper.m4a",
+  "loop": true,
+  "gain": 0.7,
+  "dur": 4.783
+ },
+ "siren": {
+  "file": "siren.m4a",
+  "loop": false,
+  "gain": 0.55,
+  "dur": 1.848
+ },
+ "car": {
+  "file": "car.m4a",
+  "loop": false,
+  "gain": 0.8,
+  "dur": 1.5
+ },
+ "dice_roll": {
+  "file": "dice_roll.m4a",
+  "loop": false,
+  "gain": 0.9,
+  "dur": 0.632
+ },
+ "dice_shake": {
+  "file": "dice_shake.m4a",
+  "loop": false,
+  "gain": 0.6,
+  "dur": 1.481
+ }
+}
