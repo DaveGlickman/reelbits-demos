@@ -328,18 +328,18 @@ const LAB = 0xbeffa0;
 const TXT = (px, fill = 0xffffff, stroke = 0x142814) => { const t = new PIXI.Text({ text: '', style: { fontFamily: 'Lilita', fontSize: px, fill, stroke: { color: stroke, width: Math.max(2, px / 5.5), join: 'round' }, dropShadow: { color: 0x000000, alpha: 0.45, blur: 0, distance: px * 0.08, angle: Math.PI / 2 } } }); t.anchor.set(0.5); return t; };
 const barC = new PIXI.Container(); app.stage.addChild(barC);
 const modalC = new PIXI.Container(); app.stage.addChild(modalC);   // splash and intro cards: above everything, they wait for a tap
-const BTN = {};
+const BTN = {};   // 21 Dec 2026: the disabled flag is s.dis, not s.off (s.off is PixiJS's own off() method, always truthy, so SPIN, TURBO, AUTO and the menu icons ignored clicks)
 function button(name, tex, cx, cy, w, onTap) {
   const s = new PIXI.Sprite(U['ui_' + tex]); s.anchor.set(0.5); s.position.set(cx, cy); const k = w / s.texture.width, fx = name === 'spin' ? -1 : 1; s.scale.set(k * fx, k); s.k = k; barC.addChild(s);
   if (onTap) {
     s.eventMode = 'static'; s.cursor = 'pointer';
-    s.on('pointerdown', () => { if (s.off) return; s.scale.set(k * 0.92 * fx, k * 0.92); s.tint = 0xd8d8d8; if (name === 'spin') s.texture = U.ui_spin_down; });
-    const up = () => { s.scale.set(k * fx, k); s.tint = s.off ? 0x777777 : 0xffffff; if (name === 'spin') s.texture = U.ui_spin; };
-    s.on('pointerup', () => { up(); if (!s.off) { if (name !== 'spin' && name !== 'minus' && name !== 'plus') sfx('click', 0.5); onTap(); } }); s.on('pointerupoutside', up);
+    s.on('pointerdown', () => { if (s.dis) return; s.scale.set(k * 0.92 * fx, k * 0.92); s.tint = 0xd8d8d8; if (name === 'spin') s.texture = U.ui_spin_down; });
+    const up = () => { s.scale.set(k * fx, k); s.tint = s.dis ? 0x777777 : 0xffffff; if (name === 'spin') s.texture = U.ui_spin; };
+    s.on('pointerup', () => { up(); if (!s.dis) { if (name !== 'spin' && name !== 'minus' && name !== 'plus') sfx('click', 0.5); onTap(); } }); s.on('pointerupoutside', up);
   }
   BTN[name] = s; return s;
 }
-const enable = (name, on) => { const s = BTN[name]; if (!s) return; s.off = !on; s.tint = on ? 0xffffff : 0x777777; s.alpha = on ? 1 : 0.75; };
+const enable = (name, on) => { const s = BTN[name]; if (!s) return; s.dis = !on; s.tint = on ? 0xffffff : 0x777777; s.alpha = on ? 1 : 0.75; };
 const LBL = {};
 function label(key, s, x, y, px, fill = 0xffffff) { const t = TXT(px, fill); t.text = s; t.position.set(x, y); barC.addChild(t); LBL[key] = t; return t; }
 const MENU = { info: () => openRules(), cog: () => openSettings(), sound: () => setSound(!(SND.fx || SND.mu), !(SND.fx || SND.mu)) };
