@@ -769,7 +769,7 @@ const MODES = [
 const modalG = new PIXI.Container(); ui.addChild(modalG); modalG.visible = false;
 let modal = null, modalHits = [], modalT = 0;
 const dollars = v => money(v);
-const DISCLAIMER = 'Malfunction voids all wins and plays. A consistent internet connection is required. In the event of a disconnection, reload the game to finish any uncompleted rounds. The expected return is calculated over many plays. The game display is not representative of any physical device and is for illustrative purposes only. Winnings are settled according to the amount received from the Remote Game Server and not from events within the web browser. TM and © 2026 Engine.';
+const DISCLAIMER = 'Malfunction voids all wins and plays. A consistent internet connection is required. In the event of a disconnection, reload the game to finish any uncompleted rounds. The expected return is calculated over many plays. The game display is not representative of any physical device and is for illustrative purposes only. Winnings are settled according to the amount received from the Remote Game Server and not from events within the web browser. © 2026 Reelbit.';
 const PAYS = {"H": [5, 10, 25], "C": [5, 10, 20], "R": [5, 5, 15], "G": [5, 5, 15], "B": [5, 5, 15], "T": [5, 5, 15], "P": [5, 5, 15], "D": [30, 100, 300], "A": [10, 20, 40], "K": [10, 20, 40], "Q": [10, 10, 30], "J": [10, 10, 30]};
 const para = (g, t, x, y, w, size, fill = 0x5a2418, align = 'center') => { const o = mtx(t, size, fill, x, y, { wordWrap: true, wordWrapWidth: w, align, lineHeight: size * 1.18 }); o.anchor.set(0.5, 0); g.addChild(o); return o.height; };
 const RULES = [
