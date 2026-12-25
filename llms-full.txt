@@ -4,15 +4,15 @@
 
 ## Pages
 - [All games](https://reelbit.io/): every Reelbit game with a free demo
-- [Burst games](https://reelbit.io/burst-games/): what a burst game is, burst games vs slots, and all 29 Reelbit burst games ([markdown](https://reelbit.io/burst-games.md))
-- [Crypto slots](https://reelbit.io/crypto-slots/): how crypto slots work, what to check, and the 19 Reelbit slots ([markdown](https://reelbit.io/crypto-slots.md))
+- [Burst games](https://reelbit.io/burst-games/): what a burst game is, burst games vs slots, and all 33 Reelbit burst games ([markdown](https://reelbit.io/burst-games.md))
+- [Crypto slots](https://reelbit.io/crypto-slots/): how crypto slots work, what to check, and the 22 Reelbit slots ([markdown](https://reelbit.io/crypto-slots.md))
 - [Game data](https://reelbit.io/game-data/): RTP, max win and features for all 56 games in one table
 - [About](https://reelbit.io/about/): what Reelbit is, its founder (David Glickman), key facts and contact details
 - [Contact](https://reelbit.io/contact/): licensing, original builds and press. Email david@reelbit.io
 
 ## Key facts
 - Studio name: Reelbit. Website: https://reelbit.io/
-- Games: 56 (19 slots, 1 craps table game, 36 burst games)
+- Games: 56 (22 slots, 1 craps table game, 33 burst games)
 - Burst games: RTP 96.50%, max wins from 1,254x to 100,000x
 - Slots: max wins from 5,000x to 50,000x; five slots ship in two RTP versions
 - All demos on reelbit.io are play-money only
@@ -23,12 +23,12 @@
 
 Last updated: 29 November 2026
 
-A burst game is a fast, arcade-style casino game with no reels. You pick a play, tap once, and one short animated round (a kick, a throw, a race) decides the win in seconds. Reelbit makes 36 burst games, each with bonus rounds, a 96.50% RTP and max wins from 1,254x to 100,000x.
+A burst game is a fast, arcade-style casino game with no reels. You pick a play, tap once, and one short animated round (a kick, a throw, a race) decides the win in seconds. Reelbit makes 33 burst games, each with bonus rounds, a 96.50% RTP and max wins from 1,254x to 100,000x.
 
 ## What is a burst game?
 A burst game is a casino game that plays like a quick arcade game. There are no reels, paylines or symbols. Each round is one short event, such as a field-goal kick, a parcel bouncing down a street or a mower race. You choose a play, start the round and watch it resolve. What the ball hits and where it lands sets the win.
 
-## All 36 Reelbit burst games
+## All 33 Reelbit burst games
 - [Boxcars](https://reelbit.io/boxcars/): A dice game on a wool blanket in a rolling freight boxcar at golden hour. Two dice are thrown again and again until the second seven, while doubles and boxcars (double six) multiply a pot of gold and the gold die fills the GOLD meter. Pick your heat first, from Warm to Inferno: the hotter the stove, the bigger the swings. Every double six couples a boxcar to the train at the top: fill the train and the JACKPOT pays at once. (Burst game; 4 heats to choose; Jackpot train; Max win 50,000x; RTP 96.50%)
 - [DOINK!](https://reelbit.io/doink/): A stadium field-goal show. Pick your distance, boot the ball through the posts and chase the bounces off the uprights, with the crowd and the Doink Meter reacting to every kick. Golden Boot is a 100x bonus round. (Burst game; 30 / 45 / 60 yard kicks; Golden Boot bonus; Max win 25,000x; RTP 96.50%)
 - [Six Sixes](https://reelbit.io/six-sixes/): Six balls under the floodlights. Pick your batter, from the steady Anchor to the big-hitting Slogger, and swing for six sixes as the camera chases every boundary. The Super Over is a 100x bonus with a guaranteed Powerplay. (Burst game; 3 batters; Super Over bonus; Max win 25,000x; RTP 96.50%)
@@ -39,9 +39,6 @@ A burst game is a casino game that plays like a quick arcade game. There are no 
 - [Split Happens](https://reelbit.io/split-happens/): A neon bowling alley where every ball is a real physics roll. Every pin you knock down adds to your SCORE; strikes hand the frame back and raise the lane multiplier, and once the SCORE passes the line it is banked. Each round brings one special: Hot Lane sets the ball on fire so every pin scores x1.5, Bumpers raise the rails, a Bomb Pin blasts the rack, or the Cosmic Bowl turns the lights out so glowing pins fill a pot, with a rare gold pin worth up to 19x. Pick House, Hook or Cannonball, or go straight to Bumpers or Cosmic Night. A strong run ends on the Money Rack, x1 to x10, and twelve strikes in a row is the Perfect Game. (Burst game; 3 balls to choose; Cosmic Bowl gold pin; Max win 100,000x; RTP 96.50%)
 - [FLAT OUT!](https://reelbit.io/flat-out/): A monster truck rally where every run is a real physics drive. Pick one of three trucks and send it down the arena: every car it crushes adds to the haul, a camper, limo or bus pays big, and power-ups like Nitro and Monster Tyres change the run. At the end it climbs the container wall, flips in mid-air and drives back over the wreck, and it has to land clean to keep the show bonus. A rollover, a blown engine or a short run ends it early; the Car Pyramid bonus stacks the cars for a podium finish worth up to 100,000x. (Burst game; 3 trucks to choose; Car Pyramid bonus; Max win 100,000x; RTP 96.50%)
 - [Peace Talks](https://reelbit.io/peace-talks/): A first-person boxing game: you stand in the ring and throw the punches yourself against one of three caricature heavyweights, each a different risk level. Every punch that lands pays, combos pay more, and an uppercut or two hooks stuns him and starts the flurry, where every hit pays more than the last. Knock him down and the count sets the multiplier; count out all three for WORLD PEACE, a fixed 50,000x, or buy a Stunned Start and open in the flurry. (Burst game; 3 opponents to choose; Stunned Start bonus; Max win 50,000x; RTP 96.50%)
-- [RUNE SWIPE](https://reelbit.io/rune-swipe/): A swipe-to-match burst game in an ice cavern where a frost giant sleeps on his hoard. Swipe any two neighbouring runes that make a line: new runes drop in wave after wave, and every paying wave climbs the Giant's Breath, from x1 up to x233. Gather five gold coins in a round and the longship sails into the Hoard Voyage, eight swipes with a Hoard multiplier that never falls, for wins up to 50,000x. (Burst game; Swipe-to-match cascades; Giant's Breath multiplier to x233; Hoard Voyage bonus; Max win 50,000x; RTP 96.50%)
-- [Reel Big Cast](https://reelbit.io/reel-big-cast/): A tap-to-cast fishing burst game on a misty lake. Tap CAST and the lure board plays itself: lines of three or more matching lures pop, more drop in, and every chain builds line tension and a bigger multiplier. Clear enough lures and a fish takes the bait, starting a fish fight where the multiplier climbs as the fish nears the net. Choose Calm, Standard or Rough water for the big fights, for wins up to 25,000x. (Burst game; Tap-to-cast cascades; Line tension multiplier; Fish fight with Calm, Standard and Rough water; Max win 25,000x; RTP 96.50%)
-- [Easy Pickings](https://reelbit.io/easy-pickings/): A safe-cracking burst game with a raccoon who listens for the click. Pick the reel where the gold keys land: Brass brings the most keys, Diamond the biggest dial, up to x10. Winning lines hold while the rest respin, and three open padlocks swing the door onto a wall of 36 deposit boxes to drill, for wins up to 25,000x. (Burst game; Four reels to pick from; Gold keys turn a dial up to x10; 36-box Bank Vault bonus; Max win 25,000x; RTP 96.50%)
 - [Greedy Claw](https://reelbit.io/greedy-claw/): A velvet-and-brass claw machine. Aim the claw, survive the wobble and crack open the capsules you lift. The capsule heap and the swinging claw run on real physics, so no two grabs look the same. Four machines up to the 100x Golden Claw. (Burst game; Aim-and-drop claw; 4 machines; Golden Claw bonus; Max win 20,000x; RTP 96.50%)
 - [Lights Out](https://reelbit.io/lights-out/): A comic boxing bout. Pick your opponent, land punches to build the combo from x2 to x10, and go for the knockout. Title Fight, Main Event and One Punch are bought bonus bouts. (Burst game; 3 opponents; Combo multipliers; 3 bonus bouts; Max win 20,000x; RTP 96.50%)
 - [Mower Derby](https://reelbit.io/mower-derby/): A ride-on mower race at a village fete. Back one of five racers from the favourite to the rust bucket, then watch them barge through mud, ramps and sheep. A Golden Lap multiplies the prize, and the Storm Race is a bonus run under lightning. (Burst game; 5 racers to back; Golden Lap multipliers; Storm Race bonus; Max win 15,000x; RTP 96.50%)
@@ -86,7 +83,7 @@ Yes. Each Reelbit burst game has at least one bonus round, such as Golden Boot i
 In a crash game all players watch one rising multiplier and win by cashing out before it crashes. In a burst game each player has a private round, picks a play before it starts, and watches the result as a short animation. There is no cash-out decision in a burst game.
 
 ### Who makes burst games?
-Burst games are made by casino game studios. Reelbit is a studio that makes 36 of them, all listed on this page with free demos.
+Burst games are made by casino game studios. Reelbit is a studio that makes 33 of them, all listed on this page with free demos.
 
 ### Are burst games played with crypto?
 Burst games became popular at crypto casinos, and Reelbit games support both fiat and crypto currencies. The demos on this site use play money only.
@@ -100,7 +97,7 @@ Yes. Every game on this page has a free play-money demo that runs in the browser
 
 Last updated: 28 November 2026
 
-A crypto slot, often called a Bitcoin slot, is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes nineteen slots built for fiat and crypto play, all with free demos.
+A crypto slot, often called a Bitcoin slot, is an online slot played with cryptocurrency such as Bitcoin, Ethereum or USDT instead of a bank card. The game, its RTP and its max win stay the same; only the money going in and out changes. Reelbit makes twenty-two slots built for fiat and crypto play, all with free demos.
 
 ## What is a crypto slot?
 A crypto slot is a normal online slot with a crypto balance. The game, its RTP and its max win are set by the studio. What changes is the cashier: deposits and withdrawals move over a blockchain instead of a card network.
@@ -125,6 +122,9 @@ A crypto slot is a normal online slot with a crypto balance. The game, its RTP a
 - [Sugar High](https://reelbit.io/sugar-high/): A sloth in a dressing gown sits in his armchair at midnight, working through a box of chocolates. Clusters of five or more matching chocolates win, pop and tumble away. Each winning tumble fills the sugar meter, which throws wilds onto the board and starts Midnight Feast, and sugar orb scatters open Midnight Feast, Double Dip or Grand Feast, where the multiplier climbs and never resets, for wins up to 20,000x. (6x5 cluster-pays tumbling slot, clusters of 5 or more; Winning tumbles fill a sugar meter that throws wilds and starts the feast; Free spins with a multiplier that never resets, up to x1000; Max win 20,000x; RTP 96.50%)
 - [HOOYAH!](https://reelbit.io/hooyah/): A naval special-forces squad raids an offshore oil rig on a stormy night. Two operators land as wilds that stay on the grid and step one reel left after every winning tumble: the Leader adds +1 to the multiplier, Demolitions blows a 3x3 hole. GO symbols start The Raid inside the rig, and Extraction lifts off with the whole Raid win multiplied up to x50, for wins up to 25,000x. (6x4 ways slot with tumbles; Two operator wilds walk one reel left after every winning tumble; Extraction multiplies the whole Raid x2 to x50; Max win 25,000x; RTP 96.50%)
 - [Jungle Throne](https://reelbit.io/jungle-throne/): A ruined palace deep in an Indian jungle. The rhino is wild and doubles every win it joins; three temple-gate scatters open 15 free spins with every win tripled, and they can come again. After any win, gamble it on a card: colour for x2, suit for x4. (5x3 slot, 9 lines; Rhino wild doubles every win it is in; 15 free spins with all wins x3, retriggers; Card gamble: colour x2, suit x4; Max win 2,748x; RTP 96.10%)
+- [Reel Big Cast](https://reelbit.io/reel-big-cast/): A tap-to-cast fishing slot on a misty lake. Tap CAST and the lure board plays itself: lines of three or more matching lures pop, more drop in, and every chain builds line tension and a bigger multiplier. Clear enough lures and a fish takes the bait, starting a fish fight where the multiplier climbs as the fish nears the net. Choose Calm, Standard or Rough water for the big fights, for wins up to 25,000x. (Slot; Tap-to-cast cascades; Line tension multiplier; Fish fight with Calm, Standard and Rough water; Max win 25,000x; RTP 96.50%)
+- [Easy Pickings](https://reelbit.io/easy-pickings/): A safe-cracking slot with a raccoon who listens for the click. Pick the reel where the gold keys land: Brass brings the most keys, Diamond the biggest dial, up to x10. Winning lines hold while the rest respin, and three open padlocks swing the door onto a wall of 36 deposit boxes to drill, for wins up to 25,000x. (Slot; Four reels to pick from; Gold keys turn a dial up to x10; 36-box Bank Vault bonus; Max win 25,000x; RTP 96.50%)
+- [RUNE SWIPE](https://reelbit.io/rune-swipe/): A swipe-to-match slot in an ice cavern where a frost giant sleeps on his hoard. Swipe any two neighbouring runes that make a line: new runes drop in wave after wave, and every paying wave climbs the Giant's Breath, from x1 up to x233. Gather five gold coins in a round and the longship sails into the Hoard Voyage, eight swipes with a Hoard multiplier that never falls, for wins up to 50,000x. (Swipe slot; Swipe-to-match cascades; Giant's Breath multiplier to x233; Hoard Voyage bonus; Max win 50,000x; RTP 96.50%)
 
 ## FAQ
 ### What are crypto slots?
@@ -168,7 +168,7 @@ It depends on where you live. Gambling laws and rules on crypto payments differ 
 
 Last updated: 29 November 2026
 
-Reelbit publishes 56 casino games: 19 slots, 36 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune, Fowl Mouth, Mummy King, Till Debt Do Us Part, Well Cooked, Pong Star and Shieldmaiden are 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
+Reelbit publishes 56 casino games: 22 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune, Fowl Mouth, Mummy King, Till Debt Do Us Part, Well Cooked, Pong Star and Shieldmaiden are 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
 
 | Game | Type | RTP | Max win | Features |
 |---|---|---|---|---|
@@ -182,9 +182,9 @@ Reelbit publishes 56 casino games: 19 slots, 36 burst games and 1 craps table ga
 | [Split Happens](https://reelbit.io/split-happens/) | Burst game | 96.50% | 100,000x | 3 balls to choose; Cosmic Bowl gold pin |
 | [FLAT OUT!](https://reelbit.io/flat-out/) | Burst game | 96.50% | 100,000x | 3 trucks to choose; Car Pyramid bonus |
 | [Peace Talks](https://reelbit.io/peace-talks/) | Burst game | 96.50% | 50,000x | 3 opponents to choose; Stunned Start bonus |
-| [RUNE SWIPE](https://reelbit.io/rune-swipe/) | Burst game | 96.50% | 50,000x | Swipe-to-match cascades; Giant's Breath multiplier to x233; Hoard Voyage bonus |
-| [Reel Big Cast](https://reelbit.io/reel-big-cast/) | Burst game | 96.50% | 25,000x | Tap-to-cast cascades; Line tension multiplier; Fish fight with Calm, Standard and Rough water |
-| [Easy Pickings](https://reelbit.io/easy-pickings/) | Burst game | 96.50% | 25,000x | Four reels to pick from; Gold keys turn a dial up to x10; 36-box Bank Vault bonus |
+| [RUNE SWIPE](https://reelbit.io/rune-swipe/) | Swipe slot | 96.50% | 50,000x | Swipe-to-match cascades; Giant's Breath multiplier to x233; Hoard Voyage bonus |
+| [Reel Big Cast](https://reelbit.io/reel-big-cast/) | Slot | 96.50% | 25,000x | Tap-to-cast cascades; Line tension multiplier; Fish fight with Calm, Standard and Rough water |
+| [Easy Pickings](https://reelbit.io/easy-pickings/) | Slot | 96.50% | 25,000x | Four reels to pick from; Gold keys turn a dial up to x10; 36-box Bank Vault bonus |
 | [Greedy Claw](https://reelbit.io/greedy-claw/) | Burst game | 96.50% | 20,000x | Aim-and-drop claw; 4 machines; Golden Claw bonus |
 | [Lights Out](https://reelbit.io/lights-out/) | Burst game | 96.50% | 20,000x | 3 opponents; Combo multipliers; 3 bonus bouts |
 | [Grill Sergeant](https://reelbit.io/grill-sergeant/) | Slot | 96.50% | 50,000x | 7x7 cluster tumble slot; Sear marks up to x256; Cook-Off and Inferno bonuses |
