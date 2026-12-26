@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="data:,"><meta name="robots" content="noindex, nofollow">
+<script src="./demo-rgs.js"></script>
+<title>Easy Pickings Swipe</title>
+<link rel="preload" href="./a/logo.webp" as="image">
+<link rel="stylesheet" href="./style.css"></head>
+<body>
+<div id="stage"><canvas id="cv"></canvas></div>
+<div id="bar">
+  <div id="balBox" class="field"><span class="lb" id="lBal">BALANCE</span><b id="bal"></b></div>
+  <button id="minus" class="ic" aria-label="Lower"></button>
+  <div id="betBox" class="field"><span class="lb" id="lBet">BET</span><b id="bet"></b></div>
+  <button id="plus" class="ic" aria-label="Higher"></button>
+  <div id="winBox" class="field"><span class="lb" id="lWin">WIN</span><b id="win"></b></div>
+  <button id="turbo" class="ic"><span class="tg">TURBO</span></button>
+  <button id="vaultB" class="ic"><span class="tg" id="vaultT">BONUS</span></button>
+  <button id="auto" class="ic"><span class="tg" id="autoT">AUTO</span></button>
+</div>
+<button id="menuB" class="ic"><span class="tg">INFO</span></button>
+<button id="snd" class="ic"><span class="tg">SOUND</span></button>
+<div id="panel" hidden></div>
+<div id="load"><img id="llogo" src="./a/logo.webp" alt="Easy Pickings Swipe"><div id="ltxt">EASY PICKINGS SWIPE</div><img id="ldial" src="./a/dial.webp" alt=""><div id="lbar"><i id="lfill"></i></div></div>
+<script type="module" src="./main.js"></script>
+</body></html>

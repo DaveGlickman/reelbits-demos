@@ -2,7 +2,7 @@
 
 Last updated: 29 November 2026
 
-Reelbit publishes 58 casino games: 24 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune, Fowl Mouth, Mummy King, Till Debt Do Us Part, Well Cooked, Pong Star and Shieldmaiden are 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
+Reelbit publishes 59 casino games: 25 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune, Fowl Mouth, Mummy King, Till Debt Do Us Part, Well Cooked, Pong Star and Shieldmaiden are 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
 
 | Game | Type | RTP | Max win | Features |
 |---|---|---|---|---|
@@ -17,6 +17,7 @@ Reelbit publishes 58 casino games: 24 slots, 33 burst games and 1 craps table ga
 | [FLAT OUT!](https://reelbit.io/flat-out/) | Burst game | 96.50% | 100,000x | 3 trucks to choose; Car Pyramid bonus |
 | [Peace Talks](https://reelbit.io/peace-talks/) | Burst game | 96.50% | 50,000x | 3 opponents to choose; Stunned Start bonus |
 | [RUNE SWIPE](https://reelbit.io/rune-swipe/) | Swipe slot | 96.50% | 50,000x | Swipe-to-match cascades; Giant's Breath multiplier to x233; Hoard Voyage bonus |
+| [Easy Pickings Swipe](https://reelbit.io/easy-pickings-swipe/) | Swipe slot | 96.50% | 25,000x | Swipe-to-match cascades; Strongboxes that drop, smash and open; Bank Vault bonus with a multiplier that stays |
 | [Reel Big Cast](https://reelbit.io/reel-big-cast/) | Slot | 96.50% | 25,000x | Tap-to-cast cascades; Line tension multiplier; Fish fight with Calm, Standard and Rough water |
 | [Easy Pickings](https://reelbit.io/easy-pickings/) | Slot | 96.50% | 25,000x | Four reels to pick from; Gold keys turn a dial up to x10; 36-box Bank Vault bonus |
 | [Thunderstrike](https://reelbit.io/thunderstrike/) | Slot | 96.50% | 25,000x | 5x6 pay-anywhere slot with five reels to pick from; Wave ladder up to x4 and up to x25 in the bonus; Storm Temple bonus with locked lightning tiles |
