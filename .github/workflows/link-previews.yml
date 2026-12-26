@@ -1,0 +1,28 @@
+name: Link previews
+# After every push, make sure each game page still has its link-preview tags and image.
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: link-previews
+  cancel-in-progress: false
+jobs:
+  og:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow
+      - run: python3 tools/og_tags.py
+      - name: Commit if anything changed
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Link previews: restore tags on updated game pages"
+            git pull --rebase origin main
+            git push origin main
+          fi
