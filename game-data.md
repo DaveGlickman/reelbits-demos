@@ -2,7 +2,7 @@
 
 Last updated: 29 November 2026
 
-Reelbit publishes 60 casino games: 26 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune, Fowl Mouth, Mummy King, Till Debt Do Us Part, Well Cooked, Pong Star and Shieldmaiden are 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
+Reelbit publishes 61 casino games: 27 slots, 33 burst games and 1 craps table game. Every burst game has a 96.50% RTP. Five slots come in two RTP versions between 94.00% and 96.65%, and Felony Beach, Big Fat Wolf, Grill Sergeant, Bad Fortune, Fowl Mouth, Mummy King, Till Debt Do Us Part, Well Cooked, Pong Star and Shieldmaiden are 96.50%. Slot and burst max wins run from 1,254x to 100,000x the play amount. The full table is below and free to cite.
 
 | Game | Type | RTP | Max win | Features |
 |---|---|---|---|---|
@@ -22,6 +22,7 @@ Reelbit publishes 60 casino games: 26 slots, 33 burst games and 1 craps table ga
 | [Easy Pickings](https://reelbit.io/easy-pickings/) | Slot | 96.50% | 25,000x | Four reels to pick from; Gold keys turn a dial up to x10; 36-box Bank Vault bonus |
 | [Thunderstrike](https://reelbit.io/thunderstrike/) | Slot | 96.50% | 25,000x | 5x6 pay-anywhere slot with five reels to pick from; Wave ladder up to x4 and up to x25 in the bonus; Storm Temple bonus with locked lightning tiles |
 | [Lucky 7s ReelPick](https://reelbit.io/lucky-7s-reelpick/) | Slot | 96.50% | 25,000x | Five reels to pick from; Sevens land only on your reel; Hot Sevens bonus |
+| [Irish Luck ReelPick](https://reelbit.io/irish-luck-reelpick/) | Slot | 96.50% | 50,000x | Six reels to pick from; FREEZE holds your reel while the other five spin again; Hillside bonus where every coin raises the multiplier |
 | [Runaway Buffalo](https://reelbit.io/runaway-buffalo/) | Slot | 96.50% | 50,000x | Five trails to pick from; Gold prints are wild and multiply; Eight free runs at sunset where the gold stays and grows |
 | [Greedy Claw](https://reelbit.io/greedy-claw/) | Burst game | 96.50% | 20,000x | Aim-and-drop claw; 4 machines; Golden Claw bonus |
 | [Lights Out](https://reelbit.io/lights-out/) | Burst game | 96.50% | 20,000x | 3 opponents; Combo multipliers; 3 bonus bouts |

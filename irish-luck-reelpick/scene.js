@@ -1,0 +1,79 @@
+
+import { fetchPic } from './pict.js';
+const bmp = async (i) => { try { return window.createImageBitmap ? await createImageBitmap(i) : i; } catch (e) { return i; } };
+const ONCE = new Map(), once = (box, n, u) => { if (!ONCE.has(n)) ONCE.set(n, fetchPic(u, (l) => keep(box, n, l)).then((i) => (i ? keep(box, n, i) : null))); return ONCE.get(n); };   
+const I = {}, NAMES = ['bg_sky.webp', 'bg_land.webp', 'rainbow_p.webp', 'cl0.webp', 'cl1.webp', 'cl2.webp', 'cl3.webp', 'cl4.webp', 'cl5.webp', 'wide_sky.webp', 'wide_land.webp'];
+const wideNow = () => innerWidth > innerHeight, other = (n) => (/^wide_/.test(n) ? !wideNow() : /^bg_/.test(n) ? wideNow() : false) || /^(bird|yel|blue)_/.test(n);
+export const loadScene = () => Promise.all(NAMES.filter((n) => !other(n)).map((n) => once(I, n, './art/' + n)));
+const RAW = {}, side = (n) => (/^(wide_|hill_wide)/.test(n) ? 1 : /^(bg_|hill_port)/.test(n) ? 0 : -1); let held = null;   
+export function artFor(wide) { if (held === wide) return; held = wide; for (const n in RAW) { const [box, i] = RAW[n], here = side(n) === (wide ? 1 : 0); if (here && box[n] === i) bmp(i).then((b) => { if (side(n) === (held ? 1 : 0)) box[n] = b; else if (b.close && b !== i) b.close(); }); else if (!here && box[n] && box[n] !== i) { const b = box[n]; box[n] = i; if (b.close) b.close(); } } }
+const keep = (box, n, i) => { if (side(n) < 0) return bmp(i).then((b) => { box[n] = b; }); RAW[n] = [box, i]; if (side(n) === (wideNow() ? 1 : 0)) return bmp(i).then((b) => { box[n] = b; }); box[n] = i; return Promise.resolve(); };
+export const loadOther = () => Promise.all(NAMES.filter((n) => !I[n]).map((n) => once(I, n, './art/' + n)));
+export const haveScene = () => !!(I['bg_land.webp'] || I['wide_land.webp']);
+
+const CL = [['cl4.webp', 0.60, 0.15, 0.006, 0.30], ['cl5.webp', 0.72, 0.65, 0.007, 0.26], ['cl2.webp', 0.44, 0.40, 0.011, 0.36], ['cl3.webp', 0.30, 0.86, 0.013, 0.36], ['cl0.webp', 0.06, 0.02, 0.014, 0.42], ['cl1.webp', 0.14, 0.58, 0.016, 0.44]];
+export function drawScene(ctx, W, H, tt, kind) {
+  const land = I['bg_land.webp'], sky = I['bg_sky.webp']; const both = I['wide_land.webp'] && I['wide_sky.webp']; if (!(land && sky) && !both) { ctx.fillStyle = '#2f7fe0'; ctx.fillRect(0, 0, W, H); return; }
+  const wide = both && (kind !== 'port' || !(land && sky)), S = wide ? Math.max(W / I['wide_land.webp'].width, H / I['wide_land.webp'].height) : Math.max(W / 941, H / 1672), ox = (W - (wide ? I['wide_land.webp'].width : 941) * S) / 2, hz = wide ? I['wide_land.webp'].height * S * 0.42 : 372 * S;
+  if (wide) ctx.drawImage(I['wide_sky.webp'], ox, 0, W - 2 * ox, hz * 1.25); else ctx.drawImage(sky, ox - 10, 0, 941 * S + 20, 470 * S);
+  const sway = Math.sin(tt * 0.21) * 3 * S, u = wide ? W * 0.55 : W;
+  const cloud = ([n, y, p, v, z]) => { const i = I[n]; if (!i) return; const w = u * z, h = w * i.height / i.width, span = W + w * 1.4, x = ((p + tt * v) % 1) * span - w * 1.2; ctx.drawImage(i, x, y * hz + Math.sin(tt * 0.3 + p * 9) * 2, w, h); };
+  CL.slice(0, 4).forEach(cloud);
+  const rb = I['rainbow_p.webp']; if (rb) { const w = wide ? W * 1.04 : 941 * S * 0.98, h = w * rb.height / rb.width; ctx.drawImage(rb, (W - w) / 2, wide ? H * 0.035 : 4 * S, w, h); }
+  CL.slice(4).forEach(cloud);
+  if (wide) ctx.drawImage(I['wide_land.webp'], ox, 0, W - 2 * ox, I['wide_land.webp'].height * S); else ctx.drawImage(land, ox, 200 * S, 941 * S, 1472 * S);
+  if (false) { const P = wide ? [[1262, 566], [1400, 556], [1482, 590], [1536, 612], [1536, 706], [1440, 692], [1350, 642], [1256, 606]] : [[700, 548], [800, 502], [868, 494], [882, 514], [941, 560], [941, 632], [860, 606], [760, 582]], im = wide ? I['wide_land.webp'] : land, oy = wide ? 0 : 200, K = wide ? (W - 2 * ox) / im.width : S, ys = P.map((q) => q[1]), xs = P.map((q) => q[0]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys); ctx.save(); ctx.beginPath(); P.forEach(([x, y]) => ctx.lineTo(ox + x * K, y * K)); ctx.clip();
+    for (let y = y0; y < y1; y += 5) { const d = Math.sin(tt * 2.6 + y * 0.21) * 4 + Math.sin(tt * 4.1 + y * 0.09) * 3, e = Math.sin(tt * 3.3 + y * 0.13) * 1.6; ctx.drawImage(im, x0 - 12, y - oy + e, x1 - x0 + 12, 6, ox + (x0 - 12 + d) * K, y * K, (x1 - x0 + 12) * K, 6 * K); } ctx.restore(); }   
+  if (false) meadow(ctx, tt, wide, wide ? (W - 2 * ox) / I['wide_land.webp'].width : S, ox);
+  { const bd = I[`bird_${Math.floor(tt * 8) % 4}.webp`], k = (tt / 17 + 0.55) % 1; if (bd && k < 0.42 && false) { const u = k / 0.42, q = 0.22 * Math.max(0.7, S * 2), w = bd.width * q, h = bd.height * q, port = kind === 'port', R = port ? W * 0.40 : W * 0.55, back = u > 0.5, x = back ? R * (1 - (u - 0.5) * 2) - w * 2 * ((u - 0.5) * 2) : -w * 2 + (R + w * 2) * u * 2, y = (port ? H * 0.285 : hz * 0.75) - Math.sin(Math.PI * u) * H * 0.035 + Math.sin(tt * 2.2) * 3; ctx.save(); ctx.translate(x, y); if (back) ctx.scale(-1, 1); ctx.drawImage(bd, -w / 2, -h / 2, w, h); ctx.restore(); } }   
+  return { hz, S, ox, sway };
+}
+
+const MD = [[2, 2, 120, 92], [126, 2, 114, 102], [244, 2, 122, 101], [370, 2, 54, 56], [428, 2, 98, 90], [530, 2, 151, 146]];
+function meadow(c, tt, wide, K, ox) {
+  const M = I['meadow.webp']; if (!M) return; const put = (n, x, y, w, flip, al = 1) => { const q = MD[n], h = w * q[3] / q[2]; c.save(); c.globalAlpha = al; c.translate(x, y); if (flip) c.scale(-1, 1); c.drawImage(M, q[0], q[1], q[2], q[3], -w / 2, -h, w, h); c.restore(); };
+  const [cx, cy] = wide ? [88, 338] : [46, 306]; for (let i = 0; i < 4; i++) { const q = (tt / 7 + i / 4) % 1, w = (wide ? 1.15 : 1) * (18 + 62 * q) * K; put(3 + Math.min(2, Math.floor(q * 3)), ox + (cx + 12 * q + 46 * q * q + Math.sin(tt * 0.8 + i * 2) * 5 * q) * K, (cy - 104 * q) * K, w, false, Math.min(1, q * 8) * (1 - q) * 0.9); }
+  for (const [x0, y0, w, off] of wide ? [[700, 545, 46, 0], [800, 560, 52, 5.2], [1060, 548, 44, 9.1]] : [[300, 596, 70, 0], [455, 470, 36, 5.2], [560, 482, 40, 9.6]]) { const T = tt + off, n = Math.floor(T / 15), u = T % 15, back = n % 2 === 1, go = u > 11 ? (u - 11) / 4 : 0, far = w * 1.3, x = x0 - (back ? 1 - go : go) * far, walk = u > 11, up = u > 7 && u <= 11, f = walk ? (Math.floor(T * 4.5) % 2 ? 2 : 1) : up ? 1 : 0, y = y0 + (walk ? -Math.abs(Math.sin(T * 14)) * w * 0.03 : up ? Math.sin(T * 9) * w * 0.006 : Math.sin(T * 2.2) * w * 0.012); c.fillStyle = 'rgba(24,60,8,0.35)'; c.beginPath(); c.ellipse(ox + x * K, (y0 - w * 0.03) * K, w * 0.42 * K, w * 0.07 * K, 0, 0, 6.2832); c.fill(); put(f, ox + x * K, y * K, w * K, back && walk); }
+  const R = wide ? [[1330, 590], [1390, 612], [1440, 640], [1500, 655], [1420, 590], [1480, 622]] : [[772, 562], [812, 575], [850, 590], [890, 600], [840, 556], [905, 575]]; R.forEach(([x, y], i) => { const q = (tt * 0.9 + i * 0.37) % 1, a = Math.sin(Math.PI * q) ** 3, z = (wide ? 7 : 6) * a * K; if (z < 0.4) return; c.fillStyle = '#fffbe6'; c.beginPath(); c.moveTo(ox + x * K - z * 1.6, y * K); c.lineTo(ox + x * K, y * K - z * 0.55); c.lineTo(ox + x * K + z * 1.6, y * K); c.lineTo(ox + x * K, y * K + z * 0.55); c.fill(); });
+}
+
+export function drawNear(ctx, W, H, tt, kind) {
+  return; const g = I['grass.webp']; const S = kind === 'port' ? W / 941 : W / 1500, h = g.height * S, n = 24, w = g.width * S, rep = Math.ceil(W / w); for (let r = 0; r < rep; r++) for (let i = 0; i < n; i++) { const y0 = i / n, b = (1 - y0) * (1 - y0) * (Math.sin(tt * 1.1 + r) + 0.5 * Math.sin(tt * 2.3 + 1)) * 5 * S; ctx.drawImage(g, 0, g.height * y0, g.width, g.height / n + 0.6, r * w + b, H - h + h * y0, w, h / n + 0.7); }
+}
+
+
+const HN = ['hill_port', 'hill_wide', 'spiral_p', 'spiral_w', 'stone', 'padlock', 'tallsky'], HI = {}; let hillOk = false;
+export const loadHill = (port) => Promise.all(HN.filter((n) => !HI[n] && !(port ? /_wide$|_w$/ : /_port$|_p$/).test(n)).map((n) => once(HI, n, './art/' + n + '.webp'))).then(() => { hillOk = !!(HI.hill_port || HI.hill_wide); });
+export const haveHill = () => hillOk; export const hillImg = (n) => HI[n];
+const GEO = { port: { img: 'hill_port', sp: 'spiral_p', box: [80, 450, 220, 170], lobes: [[132, 488, 21], [105, 555, 20], [145, 550, 20], [260, 558, 13], [245, 593, 12], [270, 592, 12]], stones: [[[18, 665], [30, 540], [58, 432], [100, 402], [142, 406], [162, 470], [186, 665]], [[190, 662], [204, 540], [230, 503], [262, 503], [286, 560], [302, 665]]], sky: 330, sun: [84, 338], mist: [430, 560], zoom: 1 },
+  wide: { img: 'hill_wide', sp: 'spiral_w', box: [960, 280, 240, 170], lobes: [[1017, 320, 21], [995, 378, 20], [1033, 380, 20], [1145, 390, 14], [1133, 420, 13], [1160, 422, 13]], stones: [[[900, 490], [918, 330], [950, 255], [1010, 236], [1050, 262], [1066, 490]], [[1070, 500], [1090, 360], [1130, 330], [1170, 340], [1196, 500]]], sky: 285, sun: [130, 290], mist: [345, 440], zoom: 1.18 } };
+const here = (kind) => {   const k = kind === 'port' ? 'port' : 'wide', o = k === 'port' ? 'wide' : 'port'; return HI[GEO[k].img] || !HI[GEO[o].img] ? k : o; };
+const FLY = Array.from({ length: 22 }, (_, i) => ({ x: (i * 0.618) % 1, y: 0.30 + ((i * 0.377) % 1) * 0.66, p: i * 1.7, s: 0.6 + (i % 4) * 0.2 }));
+const HOT = {}; function hotHill(g, W, H, S) { const i = HI[g.img], R = Math.max(W, H) * 0.75 / S, k = g.img + Math.round(R); if (HOT.k === k) return HOT.c; const c = HOT.c || (HOT.c = document.createElement('canvas')); c.width = i.width; c.height = i.height; const x = c.getContext('2d'), [sx, sy] = g.sun, q = x.createRadialGradient(sx, sy, 4 / S, sx, sy, R); q.addColorStop(0, 'rgba(255,190,60,0.85)'); q.addColorStop(0.5, 'rgba(255,110,40,0.45)'); q.addColorStop(1, 'rgba(255,90,60,0)'); x.drawImage(i, 0, 0); x.globalCompositeOperation = 'soft-light'; x.fillStyle = q; x.fillRect(0, 0, c.width, c.height); HOT.k = k; return c; }
+export const warmHill = (W, H, kind) => { const g = GEO[here(kind)], i = HI[g.img]; if (i) { hotHill(g, W, H, Math.max(W / i.width, H / i.height) * g.zoom); for (const n of ['cl3.webp', 'cl4.webp', 'cl5.webp']) { warm(n); warm(n, '#ff9c50'); } } };
+
+export function drawHill(ctx, W, H, tt, kind, heat = 0, lit = 0, flash = 0) {
+  const g = GEO[here(kind)], i = HI[g.img], S = Math.max(W / i.width, H / i.height) * g.zoom, P = (x, y) => [x * S, y * S]; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); ctx.drawImage(i, 0, 0, i.width * S, i.height * S);
+  
+  if (heat > 0.01) { ctx.globalAlpha = Math.min(1, heat); ctx.drawImage(hotHill(g, W, H, S), 0, 0, i.width * S, i.height * S); ctx.globalAlpha = 1; }
+  
+  const behind = (y0, y1) => { ctx.save(); ctx.beginPath(); ctx.rect(0, y0, W, y1 - y0); ctx.clip(); ctx.beginPath(); ctx.rect(-9, -9, W + 18, H + 18); for (const q of g.stones) { ctx.moveTo(...P(...q[0])); for (const v of q.slice(1)) ctx.lineTo(...P(...v)); ctx.closePath(); } ctx.clip('evenodd'); };
+  behind(0, g.sky * S); for (const [n, y, p, v, z] of [['cl4.webp', 0.10, 0.2, 0.010, 0.42], ['cl5.webp', 0.42, 0.7, 0.014, 0.36], ['cl3.webp', 0.20, 0.55, 0.007, 0.34]]) { const c = warm(n); if (!c) continue; const w = i.width * S * z, h = w * c.height / c.width, span = W + w * 1.3, x = ((p + tt * v) % 1) * span - w * 1.15; ctx.globalAlpha = 0.92; ctx.drawImage(c, x, y * Math.max(0, g.sky * S - h) * 1.6, w, h); if (heat > 0.05) { ctx.globalAlpha = 0.5 * heat; ctx.drawImage(warm(n, '#ff9c50'), x, y * Math.max(0, g.sky * S - h) * 1.6, w, h); } } ctx.globalAlpha = 1; ctx.restore();
+  
+  behind(g.mist[0] * S, g.mist[1] * S); for (let k = 0; k < 3; k++) { const c = warm(k % 2 ? 'cl4.webp' : 'cl5.webp', '#ffd2c4'); if (!c) continue; const band = (g.mist[1] - g.mist[0]) * S, h = band * 0.62, w = h * c.width / c.height * 1.9, span = W + w * 1.4, x = ((k * 0.37 + tt * (0.012 + k * 0.005)) % 1) * span - w * 1.2; ctx.globalAlpha = 0.55; ctx.drawImage(c, x, g.mist[0] * S + (((g.mist[1] - g.mist[0]) * S - h) * k) / 2, w, h); } ctx.restore();
+  
+  const L = HI[g.sp]; if (L) g.lobes.forEach(([x, y, r], k) => { if (k >= lit) return; const newest = k === lit - 1 || lit >= 6, a = newest ? 1 : 0.86 + 0.14 * Math.sin(tt * 3 + k); ctx.save(); ctx.beginPath(); ctx.arc(x * S, y * S, r * S * (newest ? 1 + 0.25 * flash : 1), 0, 6.2832); ctx.clip(); ctx.globalAlpha = a; ctx.drawImage(L, g.box[0] * S, g.box[1] * S, g.box[2] * S, g.box[3] * S); if (newest && flash > 0) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = flash * 0.8; ctx.drawImage(L, g.box[0] * S, g.box[1] * S, g.box[2] * S, g.box[3] * S); } ctx.restore(); });
+  for (const f of FLY) { const on = Math.sin(tt * 1.6 * f.s + f.p); if (on < 0.1) continue; const x = (f.x + Math.sin(tt * 0.31 * f.s + f.p) * 0.05) * W, y = (f.y + Math.cos(tt * 0.43 * f.s + f.p) * 0.03) * H, z = Math.max(1.1, Math.min(W, H) * 0.0052) * f.s * (0.5 + on * 0.6); ctx.fillStyle = '#a85a00'; ctx.beginPath(); ctx.arc(x, y, z * 1.35, 0, 6.2832); ctx.fill(); ctx.fillStyle = '#fff2a0'; ctx.beginPath(); ctx.arc(x, y, z * 0.85, 0, 6.2832); ctx.fill(); }
+  ctx.restore();
+}
+export const lobeAt = (k, W, H, kind) => { const g = GEO[here(kind)], i = HI[g.img]; if (!i) return null; const S = Math.max(W / i.width, H / i.height) * g.zoom, l = g.lobes[k]; return [l[0] * S, l[1] * S]; };
+const WM = {}; function warm(n, col = '#ffb478') { const k = n + col; if (WM[k]) return WM[k]; const s = I[n]; if (!s) return null; const c = document.createElement('canvas'); c.width = s.width; c.height = s.height; const x = c.getContext('2d'); x.drawImage(s, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); x.globalCompositeOperation = 'destination-in'; x.drawImage(s, 0, 0); return (WM[k] = c); }
+
+ 
+const PASS = [[0.20, 0.05, 1.05, 0.30], [0.27, 0.86, 0.80, 0.24], [0.34, 0.30, 0.62, 0.34], [0.40, 0.98, 1.10, 0.26], [0.45, 0.02, 0.86, 0.22], [0.51, 0.62, 0.58, 0.34], [0.56, 0.06, 1.12, 0.27], [0.62, 0.92, 0.84, 0.23], [0.68, 0.34, 0.60, 0.33], [0.74, 0.96, 1.00, 0.28], [0.80, 0.08, 0.80, 0.25]];
+export function passClouds(ctx, W, H, p, d, up) { const N = ['cl0.webp', 'cl1.webp', 'cl2.webp', 'cl3.webp'], z = Math.max(W, H * 0.62) * 0.80; PASS.forEach(([t, x, s, u], k) => { const q = (p - t) / u; if (q < -0.6 || q > 0.6) return; const lit = up ? t > 0.5 : t < 0.5, i = lit ? warm(N[k % 4], '#ffcfa8') : I[N[k % 4]]; if (!i) return; const w = z * s, h = w * i.height / i.width; ctx.drawImage(i, x * W - w / 2, H / 2 + d * q * (H + h) - h / 2, w, h); }); }
+export function cloudWall(ctx, W, H, q, d, lit, tint = '#ffcfa8', big = 0) { if (q < -0.5 || q > 0.5) return; const N = ['cl0.webp', 'cl1.webp', 'cl2.webp', 'cl3.webp'], z = big ? (W > H ? W * 0.62 : Math.max(W * 1.15, H * 0.62)) : W > H ? W * 0.36 : Math.max(W * 0.74, H * 0.42), y0 = d * q * 2 * H * 1.72; for (let r = -4; r <= 4; r++) for (let c = 0; c < Math.ceil(W / (z * 0.5)) + 2; c++) { const k = Math.abs(r * 5 + c * 3 + lit), n = N[k % 4], i = lit && tint ? warm(n, tint) : I[n]; if (!i) continue; const w = z * (1 + (k % 3) * 0.12), h = w * i.height / i.width, par = 1 + ((k % 3) - 1) * 0.10; ctx.drawImage(i, (c - 1 + (r & 1) * 0.5) * z * 0.5 - z * 0.15, H / 2 + y0 * par + r * H * 0.17 - h / 2, w, h); } }
+
+export function cloudEdge(ctx, W, H, y, lit, a) { if (a <= 0 || y < -H * 0.05 || y > H * 1.05) return; ctx.save(); ctx.globalAlpha = Math.min(1, a * 1.4); const N = ['cl0.webp', 'cl1.webp', 'cl2.webp', 'cl3.webp'], z = W > H ? W * 0.46 : Math.max(W * 0.62, H * 0.34), n = Math.ceil(W / (z * 0.42)) + 2; for (let r = 0; r < 2; r++) for (let c = 0; c < n; c++) { const f = N[(c * 3 + r) % 4], i = lit ? warm(f, '#ffcfa8') : I[f]; if (!i) continue; const w = z * (1 + ((c + r) % 3) * 0.13), h = w * i.height / i.width; ctx.drawImage(i, (c - 0.8 + r * 0.45) * z * 0.42 - z * 0.1, y - h * 0.5 + (r - 0.5) * h * 0.22, w, h); } ctx.restore(); }
+
+export function meadowSheep(c, n, x, y, w) { const M = I['meadow.webp'], q = MD[n], h = w * q[3] / q[2]; if (M) c.drawImage(M, q[0], q[1], q[2], q[3], x - w / 2, y - h, w, h); }
