@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Reelbit">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/showcase/manifest.webmanifest">
+<title>Reelbit Showcase</title>
+<style>
+@font-face{font-family:Lilita;src:url(/fonts/lilita-one.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:#14041f;color:#fff;font-family:Lilita,system-ui,sans-serif}
+body{background:radial-gradient(ellipse at 50% -10%,#6b1d8f 0,#2a0842 40%,#14041f 75%) fixed;padding:calc(14px + env(safe-area-inset-top)) 18px 28px;text-align:center}
+h1{font-size:clamp(34px,6vw,64px);font-weight:400;letter-spacing:2px;color:#ffd23f;text-shadow:0 3px 0 #b3541e,0 0 28px #ff9d00}
+.sub{font-size:clamp(14px,2vw,20px);color:#ffb3f0;margin-bottom:6px}
+.bulbs{height:14px;background:radial-gradient(circle,#fff6c2 0 3px,#ffb300 4px 5px,transparent 7px) 0 0/30px 14px repeat-x;animation:blink .8s steps(2) infinite}
+@keyframes blink{to{background-position:30px 0}}
+h2{font-weight:400;font-size:26px;margin:18px 0 10px;color:#5ff5ff;text-shadow:0 0 14px #00c8ff;text-transform:uppercase}
+.row{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.tile{width:min(28vw,215px);min-width:140px;border:0;background:linear-gradient(160deg,#fff3a6,#ffb300 40%,#b3541e);border-radius:20px;padding:5px;box-shadow:0 8px 22px #0009,0 0 20px #ffb30055;cursor:pointer;font:inherit;color:#fff}
+.tile:active{transform:scale(.96)}
+.art{aspect-ratio:3/4;border-radius:15px 15px 0 0;background:#2a0842 center/cover}
+.name{display:block;font-size:clamp(16px,2.2vw,23px);padding:8px 4px;background:linear-gradient(#d4145a,#7a0536);border-radius:0 0 15px 15px;text-shadow:0 2px 0 #0007}
+.soon{cursor:default;filter:saturate(.7)}
+.soon .art{display:flex;align-items:center;justify-content:center;font-size:30px;color:#ffd23f;border:3px dashed #ffd23f}
+#bar{margin:14px auto 0;font-size:17px}
+#bar button{font:inherit;font-size:19px;border:0;border-radius:30px;padding:10px 26px;background:linear-gradient(#7dff7a,#14a83b);color:#062b0d;cursor:pointer}
+#status{display:block;margin-top:8px;color:#ffe9a8}
+#play{position:fixed;inset:0;display:none;flex-direction:column;background:#000;padding-top:env(safe-area-inset-top);z-index:9}
+#play.on{display:flex}
+#top{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#2a0842;border-bottom:2px solid #ffb300}
+#back{font:inherit;font-size:18px;border:0;border-radius:20px;padding:7px 18px;background:#ffd23f;color:#2a0842}
+#title{color:#ffd23f;font-size:19px}
+#frame{flex:1;width:100%;border:0}
+</style>
+</head>
+<body>
+<h1>REELBIT</h1>
+<div class="sub">Original games &middot; New games every week</div>
+<div class="bulbs"></div>
+<main id="lobby"></main>
+<div id="bar"><button id="save">Save games for offline</button><span id="status"></span></div>
+<div id="play"><div id="top"><button id="back">&#9664; All games</button><span id="title"></span><span style="width:110px"></span></div><iframe id="frame" allow="autoplay; fullscreen"></iframe></div>
+<script src="/showcase/games.js"></script>
+<script>
+var S = window.SHOWCASE, $ = function (i) { return document.getElementById(i); };
+S.groups.forEach(function (g) {
+  var h = document.createElement('h2'), row = document.createElement('div');
+  h.textContent = g[0]; row.className = 'row';
+  g[1].forEach(function (game) {
+    var slug = game[0], name = game[1], b = document.createElement('button');
+    b.className = 'tile' + (slug ? '' : ' soon');
+    b.innerHTML = '<div class="art"></div><span class="name"></span>';
+    b.lastChild.textContent = name;
+    if (slug) {
+      b.firstChild.style.backgroundImage = 'url(' + (slug === 'storm-wheel' ? '/showcase/storm-wheel-card.webp' : '/' + slug + '/card.webp') + ')';
+      b.onclick = function () { $('title').textContent = name; $('frame').src = '/' + slug + '/'; $('play').classList.add('on'); };
+    } else b.firstChild.textContent = 'COMING SOON';
+    row.appendChild(b);
+  });
+  $('lobby').appendChild(h); $('lobby').appendChild(row);
+});
+$('back').onclick = function () { $('play').classList.remove('on'); $('frame').src = 'about:blank'; };
+
+function status(t) { $('status').textContent = t; }
+function check() {
+  return Promise.all(S.files.map(function (f) { return caches.match(f); })).then(function (r) {
+    var missing = r.filter(function (x) { return !x; }).length;
+    if (!missing) { status('✅ All games saved on this device. Ready for offline.'); $('save').textContent = 'Update games'; }
+    else status('⚠️ Not saved for offline yet. Tap the button while on good Wi-Fi (about ' + S.mb + ' MB).');
+    return missing;
+  });
+}
+function save() {
+  $('save').disabled = true;
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
+  var name = 'showcase-' + Date.now(), queue = S.files.slice(), done = 0, failed = 0;
+  caches.open(name).then(function (cache) {
+    function next() {
+      var f = queue.shift();
+      if (!f) return Promise.resolve();
+      return fetch(f, { cache: 'reload' }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return cache.put(f, r);
+      }).catch(function () { failed++; }).then(function () {
+        status('Saving… ' + Math.round(++done / S.files.length * 100) + '%'); return next();
+      });
+    }
+    return Promise.all([next(), next(), next(), next(), next(), next()]);
+  }).then(function () {
+    if (failed) return caches.delete(name).then(function () { status('❌ ' + failed + ' files failed. Check the Wi-Fi and tap again.'); });
+    return caches.keys().then(function (k) {
+      return Promise.all(k.filter(function (n) { return n.indexOf('showcase-') === 0 && n !== name; }).map(function (n) { return caches.delete(n); }));
+    }).then(check);
+  }).catch(function () { status('❌ Could not save. The iPad may be low on space.'); })
+    .then(function () { $('save').disabled = false; });
+}
+$('save').onclick = save;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/showcase-sw.js', { scope: '/' }).then(check);
+else status('This browser cannot save games for offline.');
+</script>
+</body>
+</html>
