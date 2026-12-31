@@ -83,3 +83,5 @@ ul.facts{list-style:none;display:flex;flex-wrap:wrap;gap:7px}ul.facts li{font-si
 .about h3{font-size:20px;color:var(--cy);margin-bottom:6px}.about p{color:var(--muted);font-size:14.5px}
 
 .tscroll{overflow-x:auto;border-radius:14px}.tscroll table{min-width:640px}table.cmp td a{color:var(--cy);text-decoration:none}table.cmp th[data-k]:after{content:" \2195";opacity:.6}
+
+.acts{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.acts .play{margin-top:0}.review{color:#7fe9ff;font-family:Lilita,Impact,sans-serif;text-transform:uppercase;font-size:14px;letter-spacing:.03em;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.review:hover{color:#fff}.fbody .review{margin-left:14px}
